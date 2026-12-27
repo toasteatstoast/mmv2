@@ -1682,205 +1682,25 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
 }
 
 /* ==========================================================================
-   V8: 8-Game Deck, Scrollable Tab Bar & Landscape Layout Fixes
+   V10: Clean 8-Game Deck & Strict Bounded Mobile/Landscape Layout
+   - Every screen is locked to 100dvh; zero runaway canvas/flex growth.
+   - Menu grid scrolls smoothly vertically (2 cols portrait / 4 cols wide).
+   - Game canvases use position: absolute; inset: 0 so DPR pixels never
+     inflate their parent box on iOS Safari.
+   - Topbar 8-tab rail & crowded HUD bars scroll horizontally cleanly.
    ========================================================================== */
 
-/* Keep 8-game segmented switcher compact & scrollable without ever widening the page */
-.deck-topbar .seg-toggle {
-  overflow-x: auto;
-  overflow-y: hidden;
-  max-width: 100%;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-}
-.deck-topbar .seg-toggle::-webkit-scrollbar {
-  display: none;
-}
-
-/* 8-Bay Responsive Menu Grid */
-.menu-split.menu-split-8 {
-  grid-template-columns: repeat(4, 1fr);
-  max-width: 1380px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  align-content: start;
-  align-items: stretch;
-  gap: 12px;
-  padding: 12px;
-}
-
-.menu-split.menu-split-8 .game-card {
-  height: auto;
-  max-height: none;
-  padding: 10px;
-  gap: 8px;
-}
-
-.menu-split.menu-split-8 .card-well {
-  flex: 0 0 auto;
-  aspect-ratio: 16 / 10;
-  padding: 4px;
-}
-
-.menu-split.menu-split-8 .card-well canvas {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.menu-split.menu-split-8 .card-meta h2 {
-  font-size: clamp(0.84rem, 1.3vw, 1.05rem);
-}
-
-.menu-split.menu-split-8 .card-play-cta {
-  height: 32px;
-  font-size: 0.75rem;
-}
-
-/* Shared layout for new 2-button & 4-button Game & Watch consoles */
-.gw-console-layout {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: clamp(104px, 14vw, 168px) minmax(0, 1fr) clamp(104px, 14vw, 168px);
-  gap: clamp(8px, 1.4vw, 16px);
-  padding: clamp(8px, 1.2vw, 14px);
-  background: var(--bg);
-  align-items: stretch;
-  overflow: hidden;
-}
-
-.gw-console-layout canvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-  touch-action: none;
-  cursor: pointer;
-}
-
-/* Ensure ALL console frames behave cleanly in both portrait & landscape */
-.mh-screen-frame,
-.ch-screen-frame,
-.oc-screen-frame {
-  min-width: 0;
-  min-height: 0;
-  overflow: hidden;
-}
-
-.mh-lcd-bezel {
-  min-width: 0;
-  min-height: 0;
-}
-
-/* Tablet / Phone Portrait Menu (2 columns) */
-@media (max-width: 820px) {
-  .menu-split.menu-split-8 {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    padding: 10px;
-  }
-}
-
-@media (orientation: portrait) {
-  .gw-console-layout {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "stage stage"
-      "left  right";
-    gap: 10px;
-    padding: 10px;
-  }
-  .gw-console-layout .mh-screen-frame { grid-area: stage; }
-  .gw-console-layout .mh-col-left { grid-area: left; }
-  .gw-console-layout .mh-col-right { grid-area: right; }
-  .gw-console-layout .mh-pad-btn {
-    flex-direction: row;
-    min-height: 64px;
-    max-height: 82px;
-  }
-}
-
-/* Phone Landscape Fix (short viewport height <= 520px): prevent clipping & squish */
-@media (orientation: landscape) and (max-height: 520px) {
-  .deck-topbar {
-    height: 40px;
-    min-height: 40px;
-    padding: 0 8px;
-  }
-  .game-hud {
-    height: 40px;
-    min-height: 40px;
-    padding: 0 8px;
-  }
-  .hw-btn,
-  .hw-select,
-  .readout-box {
-    height: 28px;
-    font-size: 0.68rem;
-  }
-  .seg-btn {
-    height: 24px;
-    padding: 0 7px;
-    font-size: 0.64rem;
-  }
-  .mh-console-layout,
-  .ch-console-layout,
-  .oc-console-layout,
-  .gw-console-layout {
-    grid-template-columns: 102px minmax(0, 1fr) 102px;
-    gap: 8px;
-    padding: 6px 8px;
-  }
-  .mh-pad-btn {
-    min-height: 52px;
-    max-height: 110px;
-    padding: 6px;
-    gap: 4px;
-  }
-  .mh-pad-btn .pad-arrow { font-size: 1.2rem; }
-  .mh-pad-btn .pad-text { font-size: 0.64rem; }
-  .menu-split.menu-split-8 {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-    padding: 8px;
-  }
-  .menu-split.menu-split-8 .card-well {
-    aspect-ratio: 16 / 9;
-  }
-  .menu-split.menu-split-8 .card-play-cta {
-    height: 26px;
-    font-size: 0.68rem;
-  }
-  .ms-bottom-bar {
-    padding: 4px 8px;
-  }
-  .ms-mode-switch .seg-btn,
-  .zoom-btn {
-    height: 30px;
-  }
-}
-
-/* Fix portrait mobile topbar clipping on game screens with 8-tab rail */
-@media (max-width: 600px) {
-  .screen:not(#screen-menu) .deck-topbar {
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 5px;
-    padding: 0 6px;
-  }
-}
-
-/* ==========================================================================
-   V9: Comprehensive Portrait & Landscape Overflow / Scroll Fixes
-   ========================================================================== */
-
-/* 1. Never let the 8-tab switcher push .deck-topbar wider than the viewport */
+/* Topbar: left/right shrink-to-fit, center 8-tab rail scrolls horizontally */
 .deck-topbar {
   grid-template-columns: auto minmax(0, 1fr) auto;
   width: 100%;
   max-width: 100%;
   overflow: hidden;
+}
+
+.deck-bar-left,
+.deck-bar-right {
+  flex-shrink: 0;
 }
 
 .deck-topbar .seg-toggle {
@@ -1893,60 +1713,25 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   -webkit-overflow-scrolling: touch;
 }
 
+.deck-topbar .seg-toggle::-webkit-scrollbar {
+  display: none;
+}
+
 .deck-topbar .seg-toggle .seg-btn {
   flex: 0 0 auto;
 }
 
-/* 2. Prevent grid blowout on ALL console layouts & menu grids */
-.mh-console-layout,
-.ch-console-layout,
-.oc-console-layout,
-.gw-console-layout {
-  width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  grid-template-columns: clamp(104px, 14vw, 168px) minmax(0, 1fr) clamp(104px, 14vw, 168px);
-}
-
-.mh-btn-col,
-.mh-screen-frame,
-.ch-screen-frame,
-.oc-screen-frame,
-.mh-lcd-bezel,
-.ch-stage-frame,
-.game-card,
-.card-meta,
-.card-title-row {
-  min-width: 0;
-}
-
-.menu-split.menu-split-8 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  max-width: 1380px;
-  min-width: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-}
-
-.menu-split.menu-split-8 .card-meta h2 {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  max-width: 100%;
-}
-
-/* 3. Prevent HUD horizontal overflow on ANY viewport width */
+/* HUD: strictly bounded width, horizontal scroll fallback if very narrow */
 .game-hud {
   width: 100%;
   max-width: 100%;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
-  grid-template-columns: auto minmax(0, 1fr) auto;
 }
+
 .game-hud::-webkit-scrollbar {
   display: none;
 }
@@ -1955,7 +1740,6 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
 .hud-center,
 .hud-right {
   min-width: 0;
-  flex-shrink: 0;
 }
 
 .hud-left .seg-toggle {
@@ -1964,17 +1748,142 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
+
 .hud-left .seg-toggle::-webkit-scrollbar {
   display: none;
 }
+
 .hud-left .seg-btn {
   flex: 0 0 auto;
 }
 
-/* 4. Ensure modals & game start overlays never clip in short viewports */
-.ms-modal,
-.mh-start-overlay {
+/* 8-Bay Responsive Menu Grid (scrolls smoothly inside locked 100dvh screen) */
+.menu-split.menu-split-8 {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  max-width: 1380px;
+  min-width: 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-content: start;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px;
+  padding-bottom: calc(20px + var(--safe-bottom));
   overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.menu-split.menu-split-8 .game-card {
+  height: auto;
+  max-height: none;
+  min-width: 0;
+  padding: 10px;
+  gap: 8px;
+}
+
+.menu-split.menu-split-8 .card-well {
+  flex: 0 0 auto;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  padding: 4px;
+  overflow: hidden;
+}
+
+.menu-split.menu-split-8 .card-well canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.menu-split.menu-split-8 .card-meta,
+.menu-split.menu-split-8 .card-title-row {
+  min-width: 0;
+}
+
+.menu-split.menu-split-8 .card-meta h2 {
+  font-size: clamp(0.8rem, 1.3vw, 1.05rem);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.menu-split.menu-split-8 .card-play-cta {
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+/* ALL Game & Watch + Chef Console Layouts: strictly bounded flex: 1 1 0 */
+.mh-console-layout,
+.ch-console-layout,
+.oc-console-layout,
+.gw-console-layout {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: clamp(104px, 14vw, 168px) minmax(0, 1fr) clamp(104px, 14vw, 168px);
+  gap: clamp(8px, 1.4vw, 16px);
+  padding: clamp(8px, 1.2vw, 14px);
+  background: var(--bg);
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.mh-btn-col,
+.mh-screen-frame,
+.ch-screen-frame,
+.oc-screen-frame,
+.mh-lcd-bezel,
+.ch-stage-frame {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mh-screen-frame,
+.ch-screen-frame,
+.oc-screen-frame {
+  width: 100%;
+  height: 100%;
+}
+
+.mh-lcd-bezel,
+.ch-stage-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Crucial iOS Safari fix: take game canvas out of flow so 2x DPR buffer
+   dimensions can NEVER expand parent containers */
+#mh-canvas,
+#ch-canvas,
+#oc-canvas,
+#pr-canvas,
+#fa-canvas,
+#ln-canvas,
+#vm-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ms-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  overflow: auto;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -1984,41 +1893,40 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   overflow-x: auto;
   scrollbar-width: none;
 }
+
 .ms-bottom-bar::-webkit-scrollbar {
   display: none;
 }
 
-/* 5. Mobile & Tablet Portrait: allow smooth vertical scroll if content exceeds screen height */
-@media (orientation: portrait) and (max-width: 820px) {
-  .screen {
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
+.ms-modal,
+.mh-start-overlay {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 
-  .screen.active {
-    display: flex;
-  }
-
-  #screen-menu .menu-split.menu-split-8 {
+/* Tablet / Phone Portrait Menu (2 columns) */
+@media (max-width: 820px) {
+  .menu-split.menu-split-8 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    flex: 1 0 auto;
-    overflow-y: visible;
+    gap: 10px;
+    padding: 10px;
     padding-bottom: calc(20px + var(--safe-bottom));
   }
+}
 
+/* Portrait Console Layout: LCD on top, tactile buttons below */
+@media (orientation: portrait) {
   .mh-console-layout,
   .ch-console-layout,
   .oc-console-layout,
   .gw-console-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(220px, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
     grid-template-areas:
       "stage stage"
       "left  right";
-    flex: 1 0 auto;
-    overflow: visible;
-    padding-bottom: calc(12px + var(--safe-bottom));
+    gap: 8px;
+    padding: 8px;
   }
 
   .mh-console-layout .mh-screen-frame,
@@ -2026,7 +1934,6 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   .oc-console-layout .oc-screen-frame,
   .gw-console-layout .mh-screen-frame {
     grid-area: stage;
-    min-height: 220px;
   }
 
   .mh-console-layout .mh-col-left,
@@ -2034,6 +1941,7 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   .oc-console-layout .mh-col-left,
   .gw-console-layout .mh-col-left {
     grid-area: left;
+    gap: 8px;
   }
 
   .mh-console-layout .mh-col-right,
@@ -2041,32 +1949,62 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   .oc-console-layout .mh-col-right,
   .gw-console-layout .mh-col-right {
     grid-area: right;
+    gap: 8px;
   }
 
-  .mh-pad-btn {
-    min-height: 56px;
-    max-height: 76px;
-    padding: 8px 6px;
+  .mh-console-layout .mh-pad-btn,
+  .ch-console-layout .mh-pad-btn,
+  .oc-console-layout .mh-pad-btn,
+  .gw-console-layout .mh-pad-btn {
+    flex-direction: row;
+    flex: 0 0 auto;
     width: 100%;
     min-width: 0;
+    min-height: 54px;
+    max-height: 70px;
+    padding: 6px 8px;
+    gap: 6px;
   }
 
-  .ms-stage {
-    min-height: 260px;
+  .mh-pad-btn .pad-arrow {
+    font-size: 1.2rem;
+  }
+
+  .mh-pad-btn .pad-text {
+    font-size: 0.72rem;
+    white-space: nowrap;
   }
 }
 
-/* 6. Narrow Phone Portrait (<= 600px): clean wrapping HUD & zero clipped controls */
+/* Narrow Phone Portrait (<= 600px) */
 @media (max-width: 600px) {
-  .deck-bar-right {
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
   #screen-menu .deck-topbar {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 6px;
     padding: 0 8px;
+  }
+
+  .screen:not(#screen-menu) .deck-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 0 6px;
+  }
+
+  .deck-bar-right {
+    gap: 4px;
+  }
+
+  .hw-btn,
+  .hw-select {
+    height: 30px;
+    padding: 0 7px;
+    font-size: 0.68rem;
+  }
+
+  .seg-btn {
+    height: 26px;
+    padding: 0 7px;
+    font-size: 0.65rem;
   }
 
   .game-hud {
@@ -2075,9 +2013,9 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: auto auto;
-    row-gap: 6px;
+    row-gap: 5px;
     column-gap: 6px;
-    padding: 6px 8px;
+    padding: 5px 8px;
     overflow-x: hidden;
   }
 
@@ -2101,8 +2039,8 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
     width: 100%;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 5px;
-    padding-top: 5px;
+    gap: 4px;
+    padding-top: 4px;
     border-top: 1px solid var(--border);
   }
 
@@ -2110,17 +2048,17 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
     flex: 1 1 calc(50% - 4px);
     min-width: 0;
     justify-content: space-between;
-    height: 30px;
+    height: 28px;
     padding: 0 7px;
     gap: 4px;
   }
 
   .readout-lbl {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
   }
 
   .readout-val {
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     min-width: 0;
   }
 
@@ -2129,34 +2067,34 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
     align-items: flex-start;
     gap: 2px;
   }
+
+  .menu-split.menu-split-8 .card-play-cta {
+    height: 28px;
+    font-size: 0.7rem;
+  }
 }
 
-/* 7. Mobile Landscape (short viewport height <= 560px): compact, non-overflowing, scrollable fallback */
+/* Mobile Landscape (short viewport height <= 560px):
+   Everything fits strictly inside 100dvh with ZERO overflow or clipping. */
 @media (orientation: landscape) and (max-height: 560px) {
-  .screen {
-    overflow-y: auto;
-    overflow-x: hidden;
-    -webkit-overflow-scrolling: touch;
-  }
-
   .deck-topbar {
-    height: 38px;
-    min-height: 38px;
+    height: 36px;
+    min-height: 36px;
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: 6px;
     padding: 0 8px;
   }
 
   .game-hud {
-    height: auto;
-    min-height: 36px;
+    height: 34px;
+    min-height: 34px;
     display: flex;
     flex-direction: row;
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    padding: 4px 8px;
+    padding: 0 8px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
@@ -2176,54 +2114,52 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
 
   .game-hud .readout-box {
     flex: 0 0 auto;
-    height: 26px;
+    height: 24px;
     padding: 0 6px;
     gap: 4px;
   }
 
   .game-hud .readout-lbl {
-    font-size: 0.58rem;
+    font-size: 0.56rem;
   }
 
   .game-hud .readout-val {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     min-width: 0;
   }
 
-  .game-hud .hw-btn,
-  .game-hud .hw-select,
   .deck-topbar .hw-btn,
-  .deck-topbar .hw-select {
-    height: 26px;
-    padding: 0 7px;
-    font-size: 0.64rem;
-  }
-
-  .game-hud .seg-btn,
-  .deck-topbar .seg-btn {
+  .deck-topbar .hw-select,
+  .game-hud .hw-btn,
+  .game-hud .hw-select {
     height: 24px;
     padding: 0 7px;
     font-size: 0.62rem;
   }
 
-  .game-hud .led-display,
-  .game-hud .classic-smiley-btn {
-    height: 26px;
-    font-size: 0.82rem;
+  .deck-topbar .seg-btn,
+  .game-hud .seg-btn {
+    height: 22px;
+    padding: 0 6px;
+    font-size: 0.6rem;
   }
 
-  #screen-menu .menu-split.menu-split-8 {
+  .game-hud .led-display,
+  .game-hud .classic-smiley-btn {
+    height: 24px;
+    font-size: 0.8rem;
+  }
+
+  .menu-split.menu-split-8 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 8px;
     padding: 8px;
-    flex: 1 0 auto;
-    overflow-y: visible;
     padding-bottom: calc(16px + var(--safe-bottom));
   }
 
   .menu-split.menu-split-8 .game-card {
-    padding: 7px;
-    gap: 6px;
+    padding: 6px;
+    gap: 5px;
   }
 
   .menu-split.menu-split-8 .card-well {
@@ -2231,12 +2167,12 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   }
 
   .menu-split.menu-split-8 .card-title-row {
-    padding-bottom: 4px;
+    padding-bottom: 3px;
   }
 
   .menu-split.menu-split-8 .card-play-cta {
-    height: 26px;
-    font-size: 0.66rem;
+    height: 24px;
+    font-size: 0.64rem;
   }
 
   .mh-console-layout,
@@ -2244,62 +2180,65 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   .oc-console-layout,
   .gw-console-layout {
     grid-template-columns: 96px minmax(0, 1fr) 96px;
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-areas: none;
     gap: 6px;
     padding: 6px 8px;
-    flex: 1 0 auto;
-    min-height: 200px;
-    overflow: visible;
+  }
+
+  .mh-btn-col {
+    gap: 6px;
   }
 
   .mh-pad-btn {
-    min-height: 48px;
+    flex: 1 1 0;
+    min-height: 44px;
     max-height: 112px;
-    padding: 4px 4px;
+    padding: 4px;
     gap: 3px;
   }
 
   .mh-pad-btn .pad-arrow {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
   }
 
   .mh-pad-btn .pad-text {
-    font-size: 0.6rem;
+    font-size: 0.58rem;
     letter-spacing: 0.04em;
   }
 
   .mh-start-overlay {
-    padding: 8px;
+    padding: 6px;
   }
 
   .mh-overlay-pill {
-    padding: 10px 12px;
-    max-width: 280px;
+    padding: 8px 10px;
+    max-width: 260px;
   }
 
   .mh-overlay-pill p {
-    font-size: 0.72rem;
-    margin: 0 0 8px;
+    font-size: 0.68rem;
+    margin: 0 0 6px;
   }
 
   .ch-ov-head {
-    font-size: 0.8rem;
-    padding-bottom: 5px;
-    margin-bottom: 6px;
+    font-size: 0.76rem;
+    padding-bottom: 4px;
+    margin-bottom: 5px;
   }
 
   .ch-ov-stats {
-    gap: 6px;
-    margin-bottom: 6px;
-    font-size: 0.74rem;
-  }
-
-  .mh-start-cta {
-    height: 32px;
+    gap: 5px;
+    margin-bottom: 5px;
     font-size: 0.7rem;
   }
 
+  .mh-start-cta {
+    height: 28px;
+    font-size: 0.66rem;
+  }
+
   .ms-stage {
-    min-height: 180px;
     padding: 6px;
   }
 
@@ -2310,7 +2249,7 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
 
   .ms-mode-switch .seg-btn,
   .zoom-btn {
-    height: 28px;
-    font-size: 0.66rem;
+    height: 26px;
+    font-size: 0.64rem;
   }
 }
