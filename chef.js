@@ -425,7 +425,7 @@
       this.bestEl = document.getElementById('ch-best');
       this.heatEl = document.getElementById('ch-heat');
       this.heatBox = this.heatEl.closest('.heat-box');
-      this.missLeds = Array.from(document.querySelectorAll('#hud-misses .miss-led'));
+      this.missLeds = Array.from(document.querySelectorAll('#ch-misses .miss-led'));
       this.missWrap = document.getElementById('ch-misses');
 
       this.btnModeA = document.getElementById('btn-ch-mode-a');

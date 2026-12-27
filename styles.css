@@ -1592,3 +1592,19 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
     font-size: 0.66rem;
   }
 }
+
+/* Ensure Chef overlay & buttons always sit cleanly above canvas on iOS Safari */
+.mh-start-overlay {
+  z-index: 30;
+  pointer-events: auto;
+}
+.mh-overlay-pill {
+  position: relative;
+  z-index: 31;
+}
+#card-chef,
+[data-nav-target="chef"] {
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
+}

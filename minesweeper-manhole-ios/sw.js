@@ -1,13 +1,13 @@
-const CACHE_NAME = 'mines-manhole-chef-v5';
+const CACHE_NAME = 'mines-manhole-chef-v6';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=5',
-  './audio.js',
-  './minesweeper.js',
-  './manhole.js',
-  './chef.js',
-  './app.js',
+  './styles.css?v=6',
+  './audio.js?v=6',
+  './minesweeper.js?v=6',
+  './manhole.js?v=6',
+  './chef.js?v=6',
+  './app.js?v=6',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
