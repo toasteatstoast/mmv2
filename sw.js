@@ -1,0 +1,92 @@
+const CACHE_NAME = 'mines-manhole-chef-v5';
+const ASSETS = [
+  './',
+  './index.html',
+  './styles.css?v=5',
+  './audio.js',
+  './minesweeper.js',
+  './manhole.js',
+  './chef.js',
+  './app.js',
+  './manifest.json',
+  './icons/apple-touch-icon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './sounds/big_dig.mp3',
+  './sounds/dig_reveal_1.mp3',
+  './sounds/dig_reveal_2.mp3',
+  './sounds/dig_reveal_3.mp3',
+  './sounds/dig_reveal_4.mp3',
+  './sounds/dig_reveal_5.mp3',
+  './sounds/dig_reveal_6.mp3',
+  './sounds/dig_reveal_7.mp3',
+  './sounds/dig_reveal_8.mp3',
+  './sounds/mine_1.mp3',
+  './sounds/mine_2.mp3',
+  './sounds/mine_3.mp3',
+  './sounds/mine_4.mp3',
+  './sounds/mine_5.mp3',
+  './sounds/plant_flag.mp3',
+  './sounds/unplant_flag.mp3',
+  './sounds/lose_music.mp3',
+  './sounds/winner_music.mp3',
+  './sounds/win_water_harp.mp3',
+  './sounds/chef/bell-ding.wav',
+  './sounds/chef/cloth-1.wav',
+  './sounds/chef/coin-drop.wav',
+  './sounds/chef/footstep-wood-1.wav',
+  './sounds/chef/footstep-wood-2.wav',
+  './sounds/chef/glass-clink.wav',
+  './sounds/chef/metal-clang.wav',
+  './sounds/chef/punch-soft.wav'
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  const isMedia = url.pathname.endsWith('.mp3') || url.pathname.endsWith('.wav') || url.pathname.endsWith('.png');
+
+  if (isMedia) {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((response) => {
+          if (response && response.status === 200) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        }).catch(() => cached);
+      })
+    );
+    return;
+  }
+
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response && response.status === 200) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request))
+  );
+});
