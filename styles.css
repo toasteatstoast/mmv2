@@ -1680,3 +1680,194 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
     font-size: 0.65rem;
   }
 }
+
+/* ==========================================================================
+   V8: 8-Game Deck, Scrollable Tab Bar & Landscape Layout Fixes
+   ========================================================================== */
+
+/* Keep 8-game segmented switcher compact & scrollable without ever widening the page */
+.deck-topbar .seg-toggle {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.deck-topbar .seg-toggle::-webkit-scrollbar {
+  display: none;
+}
+
+/* 8-Bay Responsive Menu Grid */
+.menu-split.menu-split-8 {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1380px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  align-content: start;
+  align-items: stretch;
+  gap: 12px;
+  padding: 12px;
+}
+
+.menu-split.menu-split-8 .game-card {
+  height: auto;
+  max-height: none;
+  padding: 10px;
+  gap: 8px;
+}
+
+.menu-split.menu-split-8 .card-well {
+  flex: 0 0 auto;
+  aspect-ratio: 16 / 10;
+  padding: 4px;
+}
+
+.menu-split.menu-split-8 .card-well canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.menu-split.menu-split-8 .card-meta h2 {
+  font-size: clamp(0.84rem, 1.3vw, 1.05rem);
+}
+
+.menu-split.menu-split-8 .card-play-cta {
+  height: 32px;
+  font-size: 0.75rem;
+}
+
+/* Shared layout for new 2-button & 4-button Game & Watch consoles */
+.gw-console-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  display: grid;
+  grid-template-columns: clamp(104px, 14vw, 168px) minmax(0, 1fr) clamp(104px, 14vw, 168px);
+  gap: clamp(8px, 1.4vw, 16px);
+  padding: clamp(8px, 1.2vw, 14px);
+  background: var(--bg);
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.gw-console-layout canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+/* Ensure ALL console frames behave cleanly in both portrait & landscape */
+.mh-screen-frame,
+.ch-screen-frame,
+.oc-screen-frame {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.mh-lcd-bezel {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Tablet / Phone Portrait Menu (2 columns) */
+@media (max-width: 820px) {
+  .menu-split.menu-split-8 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 10px;
+  }
+}
+
+@media (orientation: portrait) {
+  .gw-console-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "stage stage"
+      "left  right";
+    gap: 10px;
+    padding: 10px;
+  }
+  .gw-console-layout .mh-screen-frame { grid-area: stage; }
+  .gw-console-layout .mh-col-left { grid-area: left; }
+  .gw-console-layout .mh-col-right { grid-area: right; }
+  .gw-console-layout .mh-pad-btn {
+    flex-direction: row;
+    min-height: 64px;
+    max-height: 82px;
+  }
+}
+
+/* Phone Landscape Fix (short viewport height <= 520px): prevent clipping & squish */
+@media (orientation: landscape) and (max-height: 520px) {
+  .deck-topbar {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 8px;
+  }
+  .game-hud {
+    height: 40px;
+    min-height: 40px;
+    padding: 0 8px;
+  }
+  .hw-btn,
+  .hw-select,
+  .readout-box {
+    height: 28px;
+    font-size: 0.68rem;
+  }
+  .seg-btn {
+    height: 24px;
+    padding: 0 7px;
+    font-size: 0.64rem;
+  }
+  .mh-console-layout,
+  .ch-console-layout,
+  .oc-console-layout,
+  .gw-console-layout {
+    grid-template-columns: 102px minmax(0, 1fr) 102px;
+    gap: 8px;
+    padding: 6px 8px;
+  }
+  .mh-pad-btn {
+    min-height: 52px;
+    max-height: 110px;
+    padding: 6px;
+    gap: 4px;
+  }
+  .mh-pad-btn .pad-arrow { font-size: 1.2rem; }
+  .mh-pad-btn .pad-text { font-size: 0.64rem; }
+  .menu-split.menu-split-8 {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 8px;
+  }
+  .menu-split.menu-split-8 .card-well {
+    aspect-ratio: 16 / 9;
+  }
+  .menu-split.menu-split-8 .card-play-cta {
+    height: 26px;
+    font-size: 0.68rem;
+  }
+  .ms-bottom-bar {
+    padding: 4px 8px;
+  }
+  .ms-mode-switch .seg-btn,
+  .zoom-btn {
+    height: 30px;
+  }
+}
+
+/* Fix portrait mobile topbar clipping on game screens with 8-tab rail */
+@media (max-width: 600px) {
+  .screen:not(#screen-menu) .deck-topbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 0 6px;
+  }
+}

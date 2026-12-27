@@ -12,6 +12,10 @@
   const screenManhole = document.getElementById('screen-manhole');
   const screenChef = document.getElementById('screen-chef');
   const screenOctopus = document.getElementById('screen-octopus');
+  const screenParachute = document.getElementById('screen-parachute');
+  const screenFireAttack = document.getElementById('screen-fire-attack');
+  const screenLion = document.getElementById('screen-lion');
+  const screenVermin = document.getElementById('screen-vermin');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shakeBtn = document.getElementById('btn-shake');
@@ -23,6 +27,23 @@
   const manhole = new window.ManholeGame();
   const chef = new window.ChefGame();
   const octopus = new window.OctopusGame();
+  const parachute = new window.ParachuteGame();
+  const fireAttack = new window.FireAttackGame();
+  const lion = new window.LionGame();
+  const vermin = new window.VerminGame();
+
+  const ALL_GAMES = { minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin };
+  const ALL_SCREENS = {
+    menu: screenMenu,
+    minesweeper: screenMinesweeper,
+    manhole: screenManhole,
+    chef: screenChef,
+    octopus: screenOctopus,
+    parachute: screenParachute,
+    'fire-attack': screenFireAttack,
+    lion: screenLion,
+    vermin: screenVermin
+  };
 
   let activeScreen = 'menu';
   let toastTimer = null;
@@ -82,34 +103,22 @@
   /* ---------------- NAVIGATION ---------------- */
   function showScreen(target) {
     activeScreen = target;
-    screenMenu.classList.toggle('active', target === 'menu');
-    screenMinesweeper.classList.toggle('active', target === 'minesweeper');
-    screenManhole.classList.toggle('active', target === 'manhole');
-    screenChef.classList.toggle('active', target === 'chef');
-    screenOctopus.classList.toggle('active', target === 'octopus');
+    Object.entries(ALL_SCREENS).forEach(([k, el]) => {
+      if (el) el.classList.toggle('active', k === target);
+    });
+    Object.entries(ALL_GAMES).forEach(([k, inst]) => {
+      if (k !== target && inst.onDeactivate) inst.onDeactivate();
+    });
 
-    if (target === 'minesweeper') {
-      manhole.onDeactivate(); chef.onDeactivate(); octopus.onDeactivate();
-      minesweeper.onActivate();
-    } else if (target === 'manhole') {
-      minesweeper.onDeactivate(); chef.onDeactivate(); octopus.onDeactivate();
-      manhole.onActivate();
-      updateMenuStats();
-    } else if (target === 'chef') {
-      minesweeper.onDeactivate(); manhole.onDeactivate(); octopus.onDeactivate();
-      chef.onActivate();
-      updateMenuStats();
-    } else if (target === 'octopus') {
-      minesweeper.onDeactivate(); manhole.onDeactivate(); chef.onDeactivate();
-      octopus.onActivate();
+    if (target !== 'menu' && ALL_GAMES[target]) {
+      if (ALL_GAMES[target].onActivate) ALL_GAMES[target].onActivate();
       updateMenuStats();
     } else {
-      minesweeper.onDeactivate(); manhole.onDeactivate(); chef.onDeactivate(); octopus.onDeactivate();
       window.SoundFX.stopMusic();
       updateMenuStats();
-      manhole.renderMenuPreview();
-      chef.renderMenuPreview();
-      octopus.renderMenuPreview();
+      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin'].forEach((k) => {
+        if (ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
+      });
     }
   }
 
@@ -142,27 +151,37 @@
     const ocPad = String(ocBest).padStart(3, '0');
     if (ocBestEl) ocBestEl.textContent = `HI ${ocPad}`;
     if (ocHudBestEl) ocHudBestEl.textContent = ocPad;
+
+    [
+      ['pr', 'menu-pr-best', 'pr-hud-best'],
+      ['fa', 'menu-fa-best', 'fa-hud-best'],
+      ['ln', 'menu-ln-best', 'ln-hud-best'],
+      ['vm', 'menu-vm-best', 'vm-hud-best']
+    ].forEach(([key, mId, hId]) => {
+      const v = String(parseInt(localStorage.getItem(`${key}_best`) || '0', 10) || 0).padStart(3, '0');
+      const mEl = document.getElementById(mId);
+      const hEl = document.getElementById(hId);
+      if (mEl) mEl.textContent = `HI ${v}`;
+      if (hEl) hEl.textContent = v;
+    });
   }
   window.updateMenuStats = updateMenuStats;
 
   /* ---------------- RESET ACTIVE GAME (R KEY & SHAKE) ---------------- */
   function isCurrentGameOver() {
     if (activeScreen === 'minesweeper') return minesweeper.state === 'lost';
-    if (activeScreen === 'manhole') return manhole.status === 'gameover';
-    if (activeScreen === 'chef') return chef.status === 'gameover';
-    if (activeScreen === 'octopus') return octopus.status === 'gameover';
-    return false;
+    const g = ALL_GAMES[activeScreen];
+    return !!(g && g.status === 'gameover');
   }
 
   function resetCurrentGame() {
     if (activeScreen === 'minesweeper') {
       minesweeper.newGame();
-    } else if (activeScreen === 'manhole') {
-      manhole.startGame(manhole.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
     } else if (activeScreen === 'chef') {
       chef.startGame(chef.mode);
-    } else if (activeScreen === 'octopus') {
-      octopus.startGame(octopus.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
+    } else if (ALL_GAMES[activeScreen]) {
+      const g = ALL_GAMES[activeScreen];
+      g.startGame(g.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
     }
   }
 
@@ -269,6 +288,15 @@
     window.SoundFX.unlock();
     showScreen('octopus');
   });
+  [
+    ['card-parachute', 'parachute'],
+    ['card-fire-attack', 'fire-attack'],
+    ['card-lion', 'lion'],
+    ['card-vermin', 'vermin']
+  ].forEach(([id, screen]) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
+  });
 
   document.querySelectorAll('[data-nav-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -299,6 +327,17 @@
   document.getElementById('btn-mh-home').addEventListener('click', () => showScreen('menu'));
   document.getElementById('btn-ch-home').addEventListener('click', () => showScreen('menu'));
   document.getElementById('btn-oc-home').addEventListener('click', () => showScreen('menu'));
+  [
+    ['btn-pr-home', 'btn-pr-reset', parachute],
+    ['btn-fa-home', 'btn-fa-reset', fireAttack],
+    ['btn-ln-home', 'btn-ln-reset', lion],
+    ['btn-vm-home', 'btn-vm-reset', vermin]
+  ].forEach(([hId, rId, inst]) => {
+    const h = document.getElementById(hId);
+    const r = document.getElementById(rId);
+    if (h) h.addEventListener('click', () => showScreen('menu'));
+    if (r) r.addEventListener('click', () => { window.SoundFX.unlock(); inst.startGame(inst.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A'); });
+  });
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -1,7 +1,7 @@
 {
-  "name": "Minesweeper · Manhole · Chef",
+  "name": "Classic Game & Watch Suite (8 Games)",
   "short_name": "Classic Suite",
-  "description": "Minesweeper (4 themes), Game & Watch Manhole (1981), and Chef FP-24 (Modern & Classic LCD) for iOS and iPadOS.",
+  "description": "Minesweeper, Manhole, Chef, Octopus, Parachute, Fire Attack, Lion & Vermin for iOS and iPadOS.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Minesweeper · Manhole · Chef · Octopus</title>
+  <title>Classic Arcade Deck (8 Games)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
   <div id="app">
@@ -29,6 +29,10 @@
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
           <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button" role="tab" aria-selected="false">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button" role="tab" aria-selected="false">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button" role="tab" aria-selected="false">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button" role="tab" aria-selected="false">VERMIN</button>
         </div>
 
         <div class="deck-bar-right">
@@ -47,8 +51,8 @@
         </div>
       </header>
 
-      <!-- 4-Bay Hardware Deck: 2x2 Balanced Grid -->
-      <main class="menu-split menu-split-4">
+      <!-- 8-Bay Hardware Deck -->
+      <main class="menu-split menu-split-8">
         <!-- BAY 1: MINESWEEPER -->
         <button id="card-minesweeper" class="game-card card-minesweeper" type="button" aria-label="Play Minesweeper">
           <div class="card-well visual-minesweeper" aria-hidden="true">
@@ -128,6 +132,62 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 5: PARACHUTE PR-21 -->
+        <button id="card-parachute" class="game-card card-parachute" type="button" aria-label="Play Game and Watch Parachute">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-parachute-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>PARACHUTE</h2>
+              <span class="card-stat mono" id="menu-pr-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 6: FIRE ATTACK ID-29 -->
+        <button id="card-fire-attack" class="game-card card-fire-attack" type="button" aria-label="Play Game and Watch Fire Attack">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-fire-attack-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>FIRE ATTACK</h2>
+              <span class="card-stat mono" id="menu-fa-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 7: LION LN-27 -->
+        <button id="card-lion" class="game-card card-lion" type="button" aria-label="Play Game and Watch Lion">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-lion-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>LION</h2>
+              <span class="card-stat mono" id="menu-ln-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 8: VERMIN MT-03 -->
+        <button id="card-vermin" class="game-card card-vermin" type="button" aria-label="Play Game and Watch Vermin">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-vermin-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>VERMIN</h2>
+              <span class="card-stat mono" id="menu-vm-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -145,6 +205,10 @@
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
           <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button" role="tab" aria-selected="false">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button" role="tab" aria-selected="false">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button" role="tab" aria-selected="false">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button" role="tab" aria-selected="false">VERMIN</button>
         </div>
 
         <div class="deck-bar-right">
@@ -244,6 +308,10 @@
           <button class="seg-btn active" data-nav-target="manhole" type="button" role="tab" aria-selected="true">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
           <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button" role="tab" aria-selected="false">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button" role="tab" aria-selected="false">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button" role="tab" aria-selected="false">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button" role="tab" aria-selected="false">VERMIN</button>
         </div>
 
         <div class="deck-bar-right">
@@ -330,6 +398,10 @@
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn active" data-nav-target="chef" type="button" role="tab" aria-selected="true">CHEF</button>
           <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button" role="tab" aria-selected="false">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button" role="tab" aria-selected="false">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button" role="tab" aria-selected="false">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button" role="tab" aria-selected="false">VERMIN</button>
         </div>
 
         <div class="deck-bar-right">
@@ -428,6 +500,10 @@
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
           <button class="seg-btn active" data-nav-target="octopus" type="button" role="tab" aria-selected="true">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button" role="tab" aria-selected="false">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button" role="tab" aria-selected="false">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button" role="tab" aria-selected="false">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button" role="tab" aria-selected="false">VERMIN</button>
         </div>
 
         <div class="deck-bar-right">
@@ -494,6 +570,210 @@
       </div>
     </section>
 
+    <!-- ==================== PARACHUTE (PR-21) SCREEN ==================== -->
+    <section id="screen-parachute" class="screen" aria-label="Game and Watch Parachute">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-pr-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn active" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-pr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle">
+            <button id="btn-pr-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-pr-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-pr-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">PR-21</span></div>
+          <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="pr-hud-best" class="readout-val mono">000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-pr-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="gw-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-pr-left" class="mh-pad-btn" type="button"><span class="pad-arrow">◀</span><span class="pad-text">LEFT</span></button>
+        </div>
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="pr-canvas" aria-label="Parachute LCD Screen"></canvas>
+          <div id="pr-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="pr-overlay-msg">CATCH PARACHUTISTS IN YOUR BOAT</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-pr-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+              <button id="btn-pr-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-pr-right" class="mh-pad-btn" type="button"><span class="pad-arrow">▶</span><span class="pad-text">RIGHT</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FIRE ATTACK (ID-29) SCREEN ==================== -->
+    <section id="screen-fire-attack" class="screen" aria-label="Game and Watch Fire Attack">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-fa-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn active" data-nav-target="fire-attack" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-fa-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle">
+            <button id="btn-fa-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-fa-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-fa-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">ID-29</span></div>
+          <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="fa-hud-best" class="readout-val mono">000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-fa-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="gw-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-fa-0" class="mh-pad-btn" type="button"><span class="pad-arrow">↖</span><span class="pad-text">HIT TL</span></button>
+          <button id="btn-fa-2" class="mh-pad-btn" type="button"><span class="pad-arrow">↙</span><span class="pad-text">HIT BL</span></button>
+        </div>
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="fa-canvas" aria-label="Fire Attack LCD Screen"></canvas>
+          <div id="fa-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="fa-overlay-msg">DEFEND THE 4 FORT CORNERS</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-fa-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+              <button id="btn-fa-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-fa-1" class="mh-pad-btn" type="button"><span class="pad-arrow">↗</span><span class="pad-text">HIT TR</span></button>
+          <button id="btn-fa-3" class="mh-pad-btn" type="button"><span class="pad-arrow">↘</span><span class="pad-text">HIT BR</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LION (LN-27) SCREEN ==================== -->
+    <section id="screen-lion" class="screen" aria-label="Game and Watch Lion">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-ln-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE</button>
+          <button class="seg-btn active" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-ln-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle">
+            <button id="btn-ln-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-ln-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-ln-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">LN-27</span></div>
+          <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="ln-hud-best" class="readout-val mono">000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-ln-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="gw-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-ln-0" class="mh-pad-btn" type="button"><span class="pad-arrow">▲</span><span class="pad-text">L UP</span></button>
+          <button id="btn-ln-2" class="mh-pad-btn" type="button"><span class="pad-arrow">▼</span><span class="pad-text">L DOWN</span></button>
+        </div>
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="ln-canvas" aria-label="Lion LCD Screen"></canvas>
+          <div id="ln-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="ln-overlay-msg">KEEP LIONS INSIDE THE CAGE</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-ln-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+              <button id="btn-ln-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-ln-1" class="mh-pad-btn" type="button"><span class="pad-arrow">▲</span><span class="pad-text">R UP</span></button>
+          <button id="btn-ln-3" class="mh-pad-btn" type="button"><span class="pad-arrow">▼</span><span class="pad-text">R DOWN</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VERMIN (MT-03) SCREEN ==================== -->
+    <section id="screen-vermin" class="screen" aria-label="Game and Watch Vermin">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-vm-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn active" data-nav-target="vermin" type="button">VERMIN</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-vm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle">
+            <button id="btn-vm-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-vm-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-vm-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">MT-03</span></div>
+          <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="vm-hud-best" class="readout-val mono">000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-vm-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="gw-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-vm-left" class="mh-pad-btn" type="button"><span class="pad-arrow">◀</span><span class="pad-text">LEFT</span></button>
+        </div>
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="vm-canvas" aria-label="Vermin LCD Screen"></canvas>
+          <div id="vm-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="vm-overlay-msg">BONK MOLES AT THE 5 HOLES</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-vm-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+              <button id="btn-vm-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-vm-right" class="mh-pad-btn" type="button"><span class="pad-arrow">▶</span><span class="pad-text">RIGHT</span></button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
 
@@ -517,11 +797,15 @@
 
   </div>
 
-  <script src="./audio.js?v=7"></script>
-  <script src="./minesweeper.js?v=7"></script>
-  <script src="./manhole.js?v=7"></script>
-  <script src="./chef.js?v=7"></script>
-  <script src="./octopus.js?v=7"></script>
-  <script src="./app.js?v=7"></script>
+  <script src="./audio.js?v=8"></script>
+  <script src="./minesweeper.js?v=8"></script>
+  <script src="./manhole.js?v=8"></script>
+  <script src="./chef.js?v=8"></script>
+  <script src="./octopus.js?v=8"></script>
+  <script src="./parachute.js?v=8"></script>
+  <script src="./fire-attack.js?v=8"></script>
+  <script src="./lion.js?v=8"></script>
+  <script src="./vermin.js?v=8"></script>
+  <script src="./app.js?v=8"></script>
 </body>
 </html>
