@@ -1608,3 +1608,75 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
   z-index: 2;
   touch-action: manipulation;
 }
+
+/* ==========================================================================
+   V7: 4-Bay 2x2 Menu Grid & Octopus (OC-22) Console Layout
+   ========================================================================== */
+
+.menu-split.menu-split-4 {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 980px;
+  overflow-y: auto;
+  align-content: start;
+}
+
+.menu-split.menu-split-4 .game-card {
+  max-height: 360px;
+}
+
+#menu-octopus-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border: 1px solid #303632;
+}
+
+.oc-console-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(118px, 15vw, 176px) 1fr clamp(118px, 15vw, 176px);
+  gap: clamp(10px, 1.5vw, 18px);
+  padding: clamp(10px, 1.4vw, 16px);
+  background: var(--bg);
+  align-items: stretch;
+}
+
+#oc-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+@media (orientation: portrait) {
+  .oc-console-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "stage stage"
+      "left  right";
+    gap: 10px;
+    padding: 10px;
+  }
+  .oc-screen-frame { grid-area: stage; }
+  .oc-console-layout .mh-col-left { grid-area: left; }
+  .oc-console-layout .mh-col-right { grid-area: right; }
+  .oc-console-layout .mh-pad-btn {
+    flex-direction: row;
+    min-height: 70px;
+    max-height: 86px;
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-split.menu-split-4 .game-card {
+    max-height: 290px;
+  }
+  .seg-btn {
+    padding: 0 7px;
+    font-size: 0.65rem;
+  }
+}

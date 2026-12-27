@@ -11,6 +11,7 @@
   const screenMinesweeper = document.getElementById('screen-minesweeper');
   const screenManhole = document.getElementById('screen-manhole');
   const screenChef = document.getElementById('screen-chef');
+  const screenOctopus = document.getElementById('screen-octopus');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shakeBtn = document.getElementById('btn-shake');
@@ -21,6 +22,7 @@
   const minesweeper = new window.MinesweeperGame();
   const manhole = new window.ManholeGame();
   const chef = new window.ChefGame();
+  const octopus = new window.OctopusGame();
 
   let activeScreen = 'menu';
   let toastTimer = null;
@@ -84,29 +86,30 @@
     screenMinesweeper.classList.toggle('active', target === 'minesweeper');
     screenManhole.classList.toggle('active', target === 'manhole');
     screenChef.classList.toggle('active', target === 'chef');
+    screenOctopus.classList.toggle('active', target === 'octopus');
 
     if (target === 'minesweeper') {
-      manhole.onDeactivate();
-      chef.onDeactivate();
+      manhole.onDeactivate(); chef.onDeactivate(); octopus.onDeactivate();
       minesweeper.onActivate();
     } else if (target === 'manhole') {
-      minesweeper.onDeactivate();
-      chef.onDeactivate();
+      minesweeper.onDeactivate(); chef.onDeactivate(); octopus.onDeactivate();
       manhole.onActivate();
       updateMenuStats();
     } else if (target === 'chef') {
-      minesweeper.onDeactivate();
-      manhole.onDeactivate();
+      minesweeper.onDeactivate(); manhole.onDeactivate(); octopus.onDeactivate();
       chef.onActivate();
       updateMenuStats();
+    } else if (target === 'octopus') {
+      minesweeper.onDeactivate(); manhole.onDeactivate(); chef.onDeactivate();
+      octopus.onActivate();
+      updateMenuStats();
     } else {
-      minesweeper.onDeactivate();
-      manhole.onDeactivate();
-      chef.onDeactivate();
+      minesweeper.onDeactivate(); manhole.onDeactivate(); chef.onDeactivate(); octopus.onDeactivate();
       window.SoundFX.stopMusic();
       updateMenuStats();
       manhole.renderMenuPreview();
       chef.renderMenuPreview();
+      octopus.renderMenuPreview();
     }
   }
 
@@ -132,6 +135,13 @@
     const chA = parseInt(localStorage.getItem('chef_best_A') || '0', 10) || 0;
     const chB = parseInt(localStorage.getItem('chef_best_B') || '0', 10) || 0;
     if (chBestEl) chBestEl.textContent = `HI ${String(Math.max(chA, chB)).padStart(4, '0')}`;
+
+    const ocBestEl = document.getElementById('menu-oc-best');
+    const ocHudBestEl = document.getElementById('oc-hud-best');
+    const ocBest = parseInt(localStorage.getItem('oc_best') || '0', 10) || 0;
+    const ocPad = String(ocBest).padStart(3, '0');
+    if (ocBestEl) ocBestEl.textContent = `HI ${ocPad}`;
+    if (ocHudBestEl) ocHudBestEl.textContent = ocPad;
   }
   window.updateMenuStats = updateMenuStats;
 
@@ -140,6 +150,7 @@
     if (activeScreen === 'minesweeper') return minesweeper.state === 'lost';
     if (activeScreen === 'manhole') return manhole.status === 'gameover';
     if (activeScreen === 'chef') return chef.status === 'gameover';
+    if (activeScreen === 'octopus') return octopus.status === 'gameover';
     return false;
   }
 
@@ -150,6 +161,8 @@
       manhole.startGame(manhole.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
     } else if (activeScreen === 'chef') {
       chef.startGame(chef.mode);
+    } else if (activeScreen === 'octopus') {
+      octopus.startGame(octopus.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
     }
   }
 
@@ -252,6 +265,10 @@
     if (window.ChefSFX) window.ChefSFX.unlock();
     showScreen('chef');
   });
+  document.getElementById('card-octopus').addEventListener('click', () => {
+    window.SoundFX.unlock();
+    showScreen('octopus');
+  });
 
   document.querySelectorAll('[data-nav-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -269,10 +286,19 @@
     });
   }
 
+  const ocResetBtn = document.getElementById('btn-oc-reset');
+  if (ocResetBtn) {
+    ocResetBtn.addEventListener('click', () => {
+      window.SoundFX.unlock();
+      octopus.startGame(octopus.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
+    });
+  }
+
   document.getElementById('btn-ms-home').addEventListener('click', () => showScreen('menu'));
   document.getElementById('btn-ms-classic-home').addEventListener('click', () => showScreen('menu'));
   document.getElementById('btn-mh-home').addEventListener('click', () => showScreen('menu'));
   document.getElementById('btn-ch-home').addEventListener('click', () => showScreen('menu'));
+  document.getElementById('btn-oc-home').addEventListener('click', () => showScreen('menu'));
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

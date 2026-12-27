@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Minesweeper · Manhole · Chef</title>
+  <title>Minesweeper · Manhole · Chef · Octopus</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <link rel="stylesheet" href="./styles.css?v=7">
 </head>
 <body>
   <div id="app">
@@ -25,9 +25,10 @@
         </div>
 
         <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
-          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINESWEEPER</button>
+          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINES</button>
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -46,8 +47,8 @@
         </div>
       </header>
 
-      <!-- 3-Bay Hardware Deck: Minesweeper | Manhole | Chef -->
-      <main class="menu-split menu-split-3">
+      <!-- 4-Bay Hardware Deck: 2x2 Balanced Grid -->
+      <main class="menu-split menu-split-4">
         <!-- BAY 1: MINESWEEPER -->
         <button id="card-minesweeper" class="game-card card-minesweeper" type="button" aria-label="Play Minesweeper">
           <div class="card-well visual-minesweeper" aria-hidden="true">
@@ -113,6 +114,20 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 4: OCTOPUS OC-22 -->
+        <button id="card-octopus" class="game-card card-octopus" type="button" aria-label="Play Game and Watch Octopus">
+          <div class="card-well visual-octopus" aria-hidden="true">
+            <canvas id="menu-octopus-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>OCTOPUS</h2>
+              <span class="card-stat mono" id="menu-oc-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -129,6 +144,7 @@
           <button class="seg-btn active" data-nav-target="minesweeper" type="button" role="tab" aria-selected="true">MINES</button>
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -227,6 +243,7 @@
           <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINES</button>
           <button class="seg-btn active" data-nav-target="manhole" type="button" role="tab" aria-selected="true">MANHOLE</button>
           <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -312,6 +329,7 @@
           <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINES</button>
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
           <button class="seg-btn active" data-nav-target="chef" type="button" role="tab" aria-selected="true">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button" role="tab" aria-selected="false">OCTOPUS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -398,6 +416,84 @@
       </div>
     </section>
 
+    <!-- ==================== OCTOPUS (GAME & WATCH OC-22) SCREEN ==================== -->
+    <section id="screen-octopus" class="screen" aria-label="Game and Watch Octopus">
+      <header class="deck-topbar">
+        <div class="deck-bar-left">
+          <button id="btn-oc-home" class="hw-btn" type="button" aria-label="Back to Menu">MENU</button>
+        </div>
+
+        <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
+          <button class="seg-btn active" data-nav-target="octopus" type="button" role="tab" aria-selected="true">OCTOPUS</button>
+        </div>
+
+        <div class="deck-bar-right">
+          <button id="btn-oc-sound" class="hw-btn sound-toggle-btn" type="button" aria-label="Toggle Sound">
+            <span class="sound-icon">SFX</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="game-hud oc-hud">
+        <div class="hud-left">
+          <div class="seg-toggle mh-mode-strip" role="group" aria-label="Octopus Mode">
+            <button id="btn-oc-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-oc-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-oc-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+
+        <div class="hud-center">
+          <div class="readout-box">
+            <span class="readout-lbl">UNIT</span>
+            <span class="readout-val mono">OC-22</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-lbl">HIGH</span>
+            <span id="oc-hud-best" class="readout-val mono">000</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-oc-reset" class="hw-btn accent-outline" type="button" title="Reset (R)">RESET</button>
+        </div>
+      </div>
+
+      <div class="oc-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-oc-left" class="mh-pad-btn" type="button" aria-label="Move Diver Left">
+            <span class="pad-arrow" aria-hidden="true">◀</span>
+            <span class="pad-text">LEFT</span>
+          </button>
+        </div>
+
+        <div class="mh-screen-frame oc-screen-frame">
+          <div class="mh-lcd-bezel">
+            <canvas id="oc-canvas" aria-label="Octopus LCD Screen"></canvas>
+            <div id="oc-start-overlay" class="mh-start-overlay">
+              <div class="mh-overlay-pill">
+                <p id="oc-overlay-msg">RIGHT: DIVE &amp; GRAB GOLD (+1) · LEFT: RETURN TO BOAT (+3)</p>
+                <div class="mh-overlay-btns">
+                  <button id="btn-oc-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+                  <button id="btn-oc-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-oc-right" class="mh-pad-btn" type="button" aria-label="Move Diver Right">
+            <span class="pad-arrow" aria-hidden="true">▶</span>
+            <span class="pad-text">RIGHT</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
 
@@ -421,10 +517,11 @@
 
   </div>
 
-  <script src="./audio.js?v=6"></script>
-  <script src="./minesweeper.js?v=6"></script>
-  <script src="./manhole.js?v=6"></script>
-  <script src="./chef.js?v=6"></script>
-  <script src="./app.js?v=6"></script>
+  <script src="./audio.js?v=7"></script>
+  <script src="./minesweeper.js?v=7"></script>
+  <script src="./manhole.js?v=7"></script>
+  <script src="./chef.js?v=7"></script>
+  <script src="./octopus.js?v=7"></script>
+  <script src="./app.js?v=7"></script>
 </body>
 </html>
