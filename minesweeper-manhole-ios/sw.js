@@ -1,8 +1,8 @@
-const CACHE_NAME = 'classic-deck-v8';
+const CACHE_NAME = 'classic-deck-v9';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=8',
+  './styles.css?v=9',
   './audio.js?v=8',
   './minesweeper.js?v=8',
   './manhole.js?v=8',
