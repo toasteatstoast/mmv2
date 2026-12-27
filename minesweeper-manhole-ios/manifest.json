@@ -1,7 +1,7 @@
 {
-  "name": "Minesweeper & Manhole",
-  "short_name": "Mine & Manhole",
-  "description": "Google & Classic Minesweeper + Nintendo Game & Watch Manhole (1981) for iOS and iPadOS.",
+  "name": "Minesweeper · Manhole · Chef",
+  "short_name": "Classic Suite",
+  "description": "Minesweeper (4 themes), Game & Watch Manhole (1981), and Chef FP-24 (Modern & Classic LCD) for iOS and iPadOS.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

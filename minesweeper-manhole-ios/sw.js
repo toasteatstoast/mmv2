@@ -1,11 +1,12 @@
-const CACHE_NAME = 'mines-manhole-v4';
+const CACHE_NAME = 'mines-manhole-chef-v5';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=4',
+  './styles.css?v=5',
   './audio.js',
   './minesweeper.js',
   './manhole.js',
+  './chef.js',
   './app.js',
   './manifest.json',
   './icons/apple-touch-icon.png',
@@ -29,7 +30,15 @@ const ASSETS = [
   './sounds/unplant_flag.mp3',
   './sounds/lose_music.mp3',
   './sounds/winner_music.mp3',
-  './sounds/win_water_harp.mp3'
+  './sounds/win_water_harp.mp3',
+  './sounds/chef/bell-ding.wav',
+  './sounds/chef/cloth-1.wav',
+  './sounds/chef/coin-drop.wav',
+  './sounds/chef/footstep-wood-1.wav',
+  './sounds/chef/footstep-wood-2.wav',
+  './sounds/chef/glass-clink.wav',
+  './sounds/chef/metal-clang.wav',
+  './sounds/chef/punch-soft.wav'
 ];
 
 self.addEventListener('install', (event) => {
@@ -51,10 +60,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const isMedia = url.pathname.endsWith('.mp3') || url.pathname.endsWith('.png');
+  const isMedia = url.pathname.endsWith('.mp3') || url.pathname.endsWith('.wav') || url.pathname.endsWith('.png');
 
   if (isMedia) {
-    // Cache-first for static audio & icons
     event.respondWith(
       caches.match(event.request).then((cached) => {
         if (cached) return cached;
@@ -70,7 +78,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first for HTML/CSS/JS so updates appear immediately, with full offline fallback
   event.respondWith(
     fetch(event.request)
       .then((response) => {

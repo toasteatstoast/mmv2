@@ -127,7 +127,9 @@
       });
 
       this.themeBtn.addEventListener('click', () => {
-        this.applyTheme(this.theme === 'google' ? 'classic' : 'google');
+        const order = ['google', 'classic', 'night', 'paper'];
+        const next = order[(order.indexOf(this.theme) + 1) % order.length];
+        this.applyTheme(next);
       });
 
       document.getElementById('btn-ms-restart').addEventListener('click', () => this.newGame());
@@ -182,16 +184,14 @@
     }
 
     applyTheme(theme) {
-      this.theme = theme === 'classic' ? 'classic' : 'google';
+      const valid = ['google', 'classic', 'night', 'paper'];
+      this.theme = valid.includes(theme) ? theme : 'google';
       localStorage.setItem('ms_theme', this.theme);
-      this.screenEl.classList.toggle('theme-google', this.theme === 'google');
-      this.screenEl.classList.toggle('theme-classic', this.theme === 'classic');
-      this.themeLabel.textContent = this.theme === 'google' ? 'Classic' : 'Google';
+      valid.forEach((t) => this.screenEl.classList.remove(`theme-${t}`));
+      this.screenEl.classList.add(`theme-${this.theme}`);
 
-      const metaTheme = document.getElementById('meta-theme-color');
-      if (metaTheme && this.screenEl.classList.contains('active')) {
-        metaTheme.content = this.theme === 'google' ? '#4a752c' : '#0054e3';
-      }
+      const nextLabels = { google: 'CLASSIC', classic: 'NIGHT', night: 'PAPER', paper: 'GOOGLE' };
+      this.themeLabel.textContent = nextLabels[this.theme];
 
       this._rerenderAllCells();
       this._computeLayout();

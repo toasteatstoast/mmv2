@@ -6,13 +6,13 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Mine & Manhole">
+  <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Minesweeper &amp; Manhole</title>
+  <title>Minesweeper · Manhole · Chef</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
   <div id="app">
@@ -21,15 +21,24 @@
     <section id="screen-menu" class="screen active" aria-label="Starting Menu">
       <header class="deck-topbar">
         <div class="deck-bar-left">
-          <h1 class="deck-wordmark">MINESWEEPER / MANHOLE</h1>
+          <h1 class="deck-wordmark">ARCADE DECK</h1>
         </div>
 
         <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
           <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINESWEEPER</button>
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
         </div>
 
         <div class="deck-bar-right">
+          <select id="suite-theme" class="hw-select" aria-label="Hardware Theme" title="UI Color Theme">
+            <option value="matte">MATTE</option>
+            <option value="amber">AMBER CRT</option>
+            <option value="phosphor">PHOSPHOR</option>
+            <option value="graphite">GRAPHITE</option>
+            <option value="paper">PAPER</option>
+          </select>
+          <button id="btn-shake" class="hw-btn hidden" type="button" title="Enable Shake to Reset on Game Over">SHAKE</button>
           <button id="btn-install-help" class="hw-btn" type="button" aria-label="Add to Home Screen guide">IOS</button>
           <button id="btn-menu-sound" class="hw-btn sound-toggle-btn" type="button" aria-label="Toggle Sound">
             <span class="sound-icon">SFX</span>
@@ -37,9 +46,9 @@
         </div>
       </header>
 
-      <!-- Dual Hardware Deck: Minesweeper LEFT | Manhole RIGHT -->
-      <main class="menu-split">
-        <!-- LEFT BAY: MINESWEEPER -->
+      <!-- 3-Bay Hardware Deck: Minesweeper | Manhole | Chef -->
+      <main class="menu-split menu-split-3">
+        <!-- BAY 1: MINESWEEPER -->
         <button id="card-minesweeper" class="game-card card-minesweeper" type="button" aria-label="Play Minesweeper">
           <div class="card-well visual-minesweeper" aria-hidden="true">
             <div class="ms-preview-grid">
@@ -77,7 +86,7 @@
           </div>
         </button>
 
-        <!-- RIGHT BAY: MANHOLE (CLASSIC NINTENDO GAME & WATCH) -->
+        <!-- BAY 2: MANHOLE -->
         <button id="card-manhole" class="game-card card-manhole" type="button" aria-label="Play Game and Watch Manhole">
           <div class="card-well visual-manhole" aria-hidden="true">
             <canvas id="menu-manhole-preview" width="320" height="210"></canvas>
@@ -90,23 +99,36 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 3: CHEF FP-24 -->
+        <button id="card-chef" class="game-card card-chef" type="button" aria-label="Play Chef FP-24">
+          <div class="card-well visual-chef" aria-hidden="true">
+            <canvas id="menu-chef-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>CHEF FP-24</h2>
+              <span class="card-stat mono" id="menu-ch-best">HI 0000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
     <!-- ==================== MINESWEEPER SCREEN ==================== -->
     <section id="screen-minesweeper" class="screen theme-google" aria-label="Minesweeper Game">
-      <!-- Hidden compatibility hook for Classic close button -->
       <button class="sr-only-hook" id="btn-ms-classic-home" type="button" tabindex="-1" aria-hidden="true">Menu</button>
 
-      <!-- Row 1: Unified Top Deck Bar (Identical across both games) -->
       <header class="deck-topbar">
         <div class="deck-bar-left">
           <button id="btn-ms-home" class="hw-btn" type="button" aria-label="Back to Menu">MENU</button>
         </div>
 
         <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
-          <button class="seg-btn active" data-nav-target="minesweeper" type="button" role="tab" aria-selected="true">MINESWEEPER</button>
+          <button class="seg-btn active" data-nav-target="minesweeper" type="button" role="tab" aria-selected="true">MINES</button>
           <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
         </div>
 
         <div class="deck-bar-right">
@@ -116,7 +138,6 @@
         </div>
       </header>
 
-      <!-- Row 2: Unified Game HUD Bar (Identical height & 3-zone alignment as Manhole) -->
       <div class="game-hud ms-hud">
         <div class="hud-left">
           <select id="ms-difficulty" class="hw-select" aria-label="Difficulty">
@@ -124,12 +145,11 @@
             <option value="medium" selected>MEDIUM</option>
             <option value="hard">HARD</option>
           </select>
-          <button id="btn-ms-theme" class="hw-btn" type="button" title="Switch Theme">
+          <button id="btn-ms-theme" class="hw-btn" type="button" title="Cycle Board Theme">
             <span id="ms-theme-label">CLASSIC</span>
           </button>
         </div>
 
-        <!-- Google Theme Monospace Counters -->
         <div class="hud-center ms-counters google-only">
           <div class="readout-box" title="Mines Remaining">
             <span class="readout-lbl">MINES</span>
@@ -141,7 +161,6 @@
           </div>
         </div>
 
-        <!-- Classic Theme LED Counters + Smiley Reset -->
         <div class="hud-center classic-hud classic-only">
           <div class="led-display mono" id="ms-led-flags" aria-label="Mines remaining">040</div>
           <button id="ms-smiley-btn" class="classic-smiley-btn" type="button" aria-label="Restart Game">🙂</button>
@@ -149,11 +168,10 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-ms-restart" class="hw-btn accent-outline" type="button" aria-label="Restart Game">RESET</button>
+          <button id="btn-ms-restart" class="hw-btn accent-outline" type="button" aria-label="Restart Game (R)" title="Reset (R)">RESET</button>
         </div>
       </div>
 
-      <!-- Recessed Board Well -->
       <div class="ms-stage" id="ms-stage">
         <div class="ms-board-wrap" id="ms-board-wrap">
           <div id="ms-board" class="ms-board" role="grid" aria-label="Minesweeper Board"></div>
@@ -161,12 +179,12 @@
         </div>
       </div>
 
-      <!-- Tactile Bottom Control Strip -->
       <footer class="ms-bottom-bar">
         <div class="seg-toggle ms-mode-switch" role="group" aria-label="Touch Action Mode">
           <button id="btn-mode-dig" class="seg-btn active" type="button">DIG</button>
           <button id="btn-mode-flag" class="seg-btn" type="button">FLAG</button>
         </div>
+        <div class="kb-hint mono">R = RESET</div>
         <div class="ms-zoom-controls">
           <button id="btn-zoom-out" class="hw-btn zoom-btn" type="button" aria-label="Zoom out">−</button>
           <button id="btn-zoom-fit" class="hw-btn zoom-btn zoom-fit-btn" type="button" aria-label="Fit board">FIT</button>
@@ -174,7 +192,6 @@
         </div>
       </footer>
 
-      <!-- Minesweeper Result Modal -->
       <div id="ms-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ms-modal-title">
         <div class="ms-modal-card">
           <div id="ms-modal-banner" class="ms-modal-banner">
@@ -201,15 +218,15 @@
 
     <!-- ==================== MANHOLE (GAME & WATCH) SCREEN ==================== -->
     <section id="screen-manhole" class="screen" aria-label="Game and Watch Manhole">
-      <!-- Row 1: Unified Top Deck Bar (Identical across both games) -->
       <header class="deck-topbar">
         <div class="deck-bar-left">
           <button id="btn-mh-home" class="hw-btn" type="button" aria-label="Back to Menu">MENU</button>
         </div>
 
         <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
-          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINESWEEPER</button>
+          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINES</button>
           <button class="seg-btn active" data-nav-target="manhole" type="button" role="tab" aria-selected="true">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button" role="tab" aria-selected="false">CHEF</button>
         </div>
 
         <div class="deck-bar-right">
@@ -219,7 +236,6 @@
         </div>
       </header>
 
-      <!-- Row 2: Unified Game HUD Bar (Identical height & 3-zone alignment as Minesweeper) -->
       <div class="game-hud mh-hud">
         <div class="hud-left">
           <div class="seg-toggle mh-mode-strip" role="group" aria-label="Game Mode">
@@ -241,13 +257,11 @@
         </div>
 
         <div class="hud-right">
-          <button id="btn-mh-reset" class="hw-btn accent-outline" type="button" aria-label="Reset Manhole">RESET</button>
+          <button id="btn-mh-reset" class="hw-btn accent-outline" type="button" aria-label="Reset Manhole (R)" title="Reset (R)">RESET</button>
         </div>
       </div>
 
-      <!-- Console Body: Giant Recessed LCD Screen + Matte Mechanical Corner Keys -->
       <div class="mh-console-layout">
-        <!-- Left Keys -->
         <div class="mh-btn-col mh-col-left">
           <button class="mh-pad-btn" data-pos="0" id="btn-mh-0" type="button" aria-label="Upper Left Manhole">
             <span class="pad-arrow" aria-hidden="true">↖</span>
@@ -259,7 +273,6 @@
           </button>
         </div>
 
-        <!-- Giant Recessed Classic Nintendo LCD Screen Well -->
         <div class="mh-screen-frame">
           <div class="mh-lcd-bezel">
             <canvas id="mh-canvas" aria-label="Manhole LCD Screen"></canvas>
@@ -275,7 +288,6 @@
           </div>
         </div>
 
-        <!-- Right Keys -->
         <div class="mh-btn-col mh-col-right">
           <button class="mh-pad-btn" data-pos="1" id="btn-mh-1" type="button" aria-label="Upper Right Manhole">
             <span class="pad-arrow" aria-hidden="true">↗</span>
@@ -289,6 +301,106 @@
       </div>
     </section>
 
+    <!-- ==================== CHEF // FP-24 SCREEN ==================== -->
+    <section id="screen-chef" class="screen" aria-label="Chef FP-24 Game">
+      <header class="deck-topbar">
+        <div class="deck-bar-left">
+          <button id="btn-ch-home" class="hw-btn" type="button" aria-label="Back to Menu">MENU</button>
+        </div>
+
+        <div class="seg-toggle" role="tablist" aria-label="Game Switcher">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button" role="tab" aria-selected="false">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button" role="tab" aria-selected="false">MANHOLE</button>
+          <button class="seg-btn active" data-nav-target="chef" type="button" role="tab" aria-selected="true">CHEF</button>
+        </div>
+
+        <div class="deck-bar-right">
+          <button id="btn-ch-sound" class="hw-btn sound-toggle-btn" type="button" aria-label="Toggle Sound">
+            <span class="sound-icon">SFX</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="game-hud ch-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Chef Mode">
+            <button id="btn-ch-mode-a" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-ch-mode-b" class="seg-btn" type="button">GAME B</button>
+          </div>
+          <button id="btn-ch-style" class="hw-btn" type="button" title="Toggle Classic LCD / Modern">CLASSIC</button>
+        </div>
+
+        <div class="hud-center">
+          <div class="readout-box">
+            <span class="readout-lbl">SCORE</span>
+            <span id="ch-score" class="readout-val mono">0000</span>
+          </div>
+          <div class="readout-box">
+            <span class="readout-lbl">BEST</span>
+            <span id="ch-best" class="readout-val mono">0000</span>
+          </div>
+          <div class="readout-box miss-box">
+            <span class="readout-lbl">MISS</span>
+            <div class="miss-leds" id="ch-misses" aria-label="Misses: 0 of 3">
+              <span class="miss-led" data-idx="0"></span>
+              <span class="miss-led" data-idx="1"></span>
+              <span class="miss-led" data-idx="2"></span>
+            </div>
+          </div>
+          <div class="readout-box heat-box">
+            <span class="readout-lbl">HEAT</span>
+            <span id="ch-heat" class="readout-val mono">1X</span>
+          </div>
+        </div>
+
+        <div class="hud-right">
+          <button id="btn-ch-pause" class="hw-btn" type="button">PAUSE</button>
+          <button id="btn-ch-reset" class="hw-btn accent-outline" type="button" title="Reset (R)">RESET</button>
+        </div>
+      </div>
+
+      <div class="ch-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-ch-left" class="mh-pad-btn" type="button" aria-label="Move Chef Left">
+            <span class="pad-arrow" aria-hidden="true">◀</span>
+            <span class="pad-text">LEFT</span>
+          </button>
+        </div>
+
+        <div class="mh-screen-frame ch-screen-frame">
+          <div class="mh-lcd-bezel ch-stage-frame">
+            <canvas id="ch-canvas" aria-label="Chef Kitchen Playfield"></canvas>
+            <div id="ch-overlay" class="mh-start-overlay">
+              <div class="mh-overlay-pill">
+                <div id="ch-overlay-banner" class="ch-ov-head">
+                  <strong id="ch-overlay-title">CHEF // FP-24</strong>
+                </div>
+                <div class="ch-ov-stats">
+                  <div><span class="readout-lbl">MODE</span> <span id="ch-ov-mode" class="mono">3 LANES</span></div>
+                  <div><span class="readout-lbl">SCORE</span> <span id="ch-ov-score" class="mono">0000</span></div>
+                </div>
+                <p id="ch-overlay-note">TAP LEFT / RIGHT OR ANY LANE TO FLIP. R OR SHAKE (GAME OVER) TO RESET.</p>
+                <div class="mh-overlay-btns">
+                  <button id="btn-ch-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+                  <button id="btn-ch-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-ch-right" class="mh-pad-btn" type="button" aria-label="Move Chef Right">
+            <span class="pad-arrow" aria-hidden="true">▶</span>
+            <span class="pad-text">RIGHT</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
+
     <!-- ==================== iOS ADD TO HOME SCREEN MODAL ==================== -->
     <div id="install-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
       <div class="ms-modal-card install-card">
@@ -299,6 +411,7 @@
           <li>Open in <strong>Safari</strong> on iPhone or iPad.</li>
           <li>Tap <strong>Share</strong>, then tap <strong>Add to Home Screen</strong>.</li>
           <li>Tap <strong>Add</strong> to launch full-screen offline.</li>
+          <li>On Game Over, shake your device (or press <strong>R</strong> on keyboard) to reset.</li>
         </ol>
         <div class="ms-modal-actions">
           <button id="btn-install-close" class="hw-btn primary modal-btn" type="button">CLOSE</button>
@@ -311,6 +424,7 @@
   <script src="./audio.js"></script>
   <script src="./minesweeper.js"></script>
   <script src="./manhole.js"></script>
+  <script src="./chef.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>

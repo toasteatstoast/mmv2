@@ -1296,3 +1296,299 @@ select:focus-visible {
     padding: 0 9px;
   }
 }
+
+/* ==========================================================================
+   V5 ADDITIONS: 5 Suite Hardware Themes, 2 Extra Minesweeper Themes,
+   3-Bay Starting Menu, Chef FP-24 Console & Shake-Reset Toast
+   ========================================================================== */
+
+/* Suite Theme: Amber CRT */
+html[data-suite-theme="amber"] {
+  --bg: #120D05;
+  --deck: #1D1508;
+  --deck-alt: #181106;
+  --well: #0A0702;
+  --key: #291E0B;
+  --key-hover: #35270F;
+  --border: #423114;
+  --border-strong: #5E451B;
+  --border-dark: #060401;
+  --text: #FFD584;
+  --muted: #B08B4A;
+  --accent: #FFA822;
+  --accent-border: #C97D0C;
+  --accent-ink: #120D05;
+}
+
+/* Suite Theme: Green Phosphor Terminal */
+html[data-suite-theme="phosphor"] {
+  --bg: #09120B;
+  --deck: #111E14;
+  --deck-alt: #0D170F;
+  --well: #050A06;
+  --key: #172B1C;
+  --key-hover: #203A26;
+  --border: #284730;
+  --border-strong: #376141;
+  --border-dark: #030604;
+  --text: #C8F7D2;
+  --muted: #6E9E78;
+  --accent: #4ADE6B;
+  --accent-border: #28A846;
+  --accent-ink: #071209;
+}
+
+/* Suite Theme: Cool Graphite Steel */
+html[data-suite-theme="graphite"] {
+  --bg: #1C1F24;
+  --deck: #282D35;
+  --deck-alt: #22262E;
+  --well: #13161B;
+  --key: #313742;
+  --key-hover: #3B424F;
+  --border: #434B59;
+  --border-strong: #586375;
+  --border-dark: #0D0F13;
+  --text: #E6EAF0;
+  --muted: #939DAA;
+  --accent: #7AA2F7;
+  --accent-border: #4D74C9;
+  --accent-ink: #0F131A;
+}
+
+/* Suite Theme: Light Drafting Paper */
+html[data-suite-theme="paper"] {
+  --bg: #EAE7DF;
+  --deck: #DDD8CC;
+  --deck-alt: #D3CEC2;
+  --well: #C7C2B6;
+  --key: #F2EFE8;
+  --key-hover: #FAF8F4;
+  --border: #ABA495;
+  --border-strong: #857E70;
+  --border-dark: #7A7366;
+  --text: #1F1D1A;
+  --muted: #5C574E;
+  --accent: #C83E2D;
+  --accent-border: #91291C;
+  --accent-ink: #FAF8F4;
+}
+
+html[data-suite-theme="paper"] .seg-btn { color: #4A463E; }
+html[data-suite-theme="paper"] .seg-btn:hover { background: #CFCAC0; color: #1F1D1A; }
+html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
+
+/* Extra Minesweeper Board Theme: NIGHT (dark matte tiles) */
+#screen-minesweeper.theme-night .ms-board {
+  background: #1B1F25;
+}
+#screen-minesweeper.theme-night .ms-cell.hidden-tile.even {
+  background: #2C323C;
+  border: 1px solid #3A4250;
+}
+#screen-minesweeper.theme-night .ms-cell.hidden-tile.odd {
+  background: #262B34;
+  border: 1px solid #343B47;
+}
+#screen-minesweeper.theme-night .ms-cell.revealed.even {
+  background: #13161B;
+  border: 1px solid #20252E;
+}
+#screen-minesweeper.theme-night .ms-cell.revealed.odd {
+  background: #111419;
+  border: 1px solid #20252E;
+}
+#screen-minesweeper.theme-night .ms-cell.n1 { color: #6CA8FF; }
+#screen-minesweeper.theme-night .ms-cell.n2 { color: #5BD485; }
+#screen-minesweeper.theme-night .ms-cell.n3 { color: #FF6B63; }
+#screen-minesweeper.theme-night .ms-cell.n4 { color: #C194FF; }
+#screen-minesweeper.theme-night .ms-cell.n5 { color: #F5B700; }
+#screen-minesweeper.theme-night .ms-cell.n6 { color: #4ED2DE; }
+#screen-minesweeper.theme-night .ms-cell.n7 { color: #ECEEF0; }
+#screen-minesweeper.theme-night .ms-cell.n8 { color: #9CA3AC; }
+#screen-minesweeper.theme-night .ms-cell.mine-triggered { background: #DC3E36 !important; }
+
+/* Extra Minesweeper Board Theme: PAPER (warm high-contrast drafting grid) */
+#screen-minesweeper.theme-paper .ms-board {
+  background: #D8D3C6;
+}
+#screen-minesweeper.theme-paper .ms-cell.hidden-tile.even {
+  background: #CFC9BA;
+  border: 1px solid #9F9888;
+}
+#screen-minesweeper.theme-paper .ms-cell.hidden-tile.odd {
+  background: #C5BFAF;
+  border: 1px solid #9F9888;
+}
+#screen-minesweeper.theme-paper .ms-cell.revealed.even,
+#screen-minesweeper.theme-paper .ms-cell.revealed.odd {
+  background: #F4F1EA;
+  border: 1px solid #B5AEA0;
+}
+#screen-minesweeper.theme-paper .ms-cell.n1 { color: #1E4E8C; }
+#screen-minesweeper.theme-paper .ms-cell.n2 { color: #246A3E; }
+#screen-minesweeper.theme-paper .ms-cell.n3 { color: #B42318; }
+#screen-minesweeper.theme-paper .ms-cell.n4 { color: #5B2C6F; }
+#screen-minesweeper.theme-paper .ms-cell.n5 { color: #9A5B00; }
+#screen-minesweeper.theme-paper .ms-cell.n6 { color: #0F6A73; }
+#screen-minesweeper.theme-paper .ms-cell.n7 { color: #1F1D1A; }
+#screen-minesweeper.theme-paper .ms-cell.n8 { color: #6B655B; }
+#screen-minesweeper.theme-paper .ms-cell.mine-triggered { background: #DC3E36 !important; }
+
+/* 3-Bay Starting Menu */
+.menu-split.menu-split-3 {
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1320px;
+}
+
+#menu-chef-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border: 1px solid #303632;
+}
+
+/* Chef FP-24 Console Layout */
+.ch-console-layout {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: clamp(118px, 15vw, 176px) 1fr clamp(118px, 15vw, 176px);
+  gap: clamp(10px, 1.5vw, 18px);
+  padding: clamp(10px, 1.4vw, 16px);
+  background: var(--bg);
+  align-items: stretch;
+}
+
+.ch-stage-frame {
+  background: #15181C;
+  border: 2px solid var(--border-dark);
+}
+
+#ch-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ch-ov-head {
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.ch-ov-head.gameover { color: var(--danger); }
+
+.ch-ov-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+.ch-ov-stats > div {
+  background: var(--well);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.miss-leds {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.miss-led {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--deck);
+  border: 1px solid var(--border-strong);
+}
+.miss-led.lit {
+  background: var(--danger);
+  border-color: #8F221D;
+}
+
+.kb-hint {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* Shake / Reset Toast */
+.suite-toast {
+  position: fixed;
+  bottom: calc(16px + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 7px 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 1px solid var(--accent-border);
+  border-radius: 3px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  z-index: 200;
+  pointer-events: none;
+}
+
+/* Responsive Chef Portrait & 3-Bay Mobile Menu */
+@media (orientation: portrait) {
+  .ch-console-layout {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr auto;
+    grid-template-areas:
+      "stage stage"
+      "left  right";
+    gap: 10px;
+    padding: 10px;
+  }
+  .ch-screen-frame { grid-area: stage; }
+  .ch-console-layout .mh-col-left { grid-area: left; }
+  .ch-console-layout .mh-col-right { grid-area: right; }
+  .ch-console-layout .mh-pad-btn {
+    flex-direction: row;
+    min-height: 70px;
+    max-height: 86px;
+  }
+}
+
+@media (max-width: 720px) {
+  .menu-split.menu-split-3 {
+    grid-template-columns: 1fr 1fr;
+    overflow-y: auto;
+    align-content: start;
+  }
+  .menu-split.menu-split-3 .card-chef {
+    grid-column: 1 / -1;
+  }
+  .kb-hint { display: none; }
+  .ch-hud .hud-center {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .ch-hud .hud-center .readout-box {
+    min-width: calc(50% - 4px);
+  }
+  .deck-bar-right #suite-theme {
+    max-width: 86px;
+    padding: 0 4px;
+    font-size: 0.66rem;
+  }
+}
