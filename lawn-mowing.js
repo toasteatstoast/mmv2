@@ -910,6 +910,8 @@
         this.earnedThisJob = basePay + this.tipThisJob;
 
         if (window.SuiteCurrency && typeof window.SuiteCurrency.add === 'function') {
+          const tipJar = typeof window.SuiteCurrency.getStack === 'function' ? window.SuiteCurrency.getStack('lawn_tip_jar') * 5 : 0;
+          this.earnedThisJob += tipJar;
           window.SuiteCurrency.add(this.earnedThisJob, 'lawn-mowing');
         }
 

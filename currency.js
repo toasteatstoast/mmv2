@@ -24,7 +24,16 @@
     { id: 'magnet_litter', name: 'LITTER MAGNET', game: 'lawn-mowing', cost: 60, desc: 'Auto-pulls nearby litter' },
     { id: 'heated_shovel', name: 'HEATED SHOVEL', game: 'snow-box', cost: 55, desc: 'Wider snow clear + melt' },
     { id: 'snow_blower', name: 'SNOW BLOWER', game: 'snow-box', cost: 95, desc: 'High-power drift clearing' },
-    { id: 'revive_pack', name: 'REVIVE TOKEN', game: 'global', cost: 25, desc: 'Spend 25 coins to revive in games' }
+    { id: 'revive_pack', name: 'REVIVE TOKEN', game: 'global', cost: 25, desc: 'Spend 25 coins to revive in games' },
+    // Repeatable / Infinite Marketplace Boosters
+    { id: 'growth_booster', name: 'GROWTH BOOSTER', game: 'agriculture', cost: 30, repeatable: true, desc: '+15% permanent crop growth speed' },
+    { id: 'yield_booster', name: 'YIELD BOOSTER', game: 'agriculture', cost: 45, repeatable: true, desc: '+10% permanent harvest coin yield' },
+    { id: 'golden_seed_pack', name: 'GOLDEN SEEDS', game: 'agriculture', cost: 35, repeatable: true, desc: '+12% lucky +5¢ harvest drop chance' },
+    { id: 'xp_booster', name: 'XP BOOSTER', game: 'agriculture', cost: 30, repeatable: true, desc: '+20% permanent farming XP gain' },
+    { id: 'lawn_tip_jar', name: 'LAWN TIP JAR', game: 'lawn-mowing', cost: 40, repeatable: true, desc: '+5¢ extra tip per mowed yard' },
+    { id: 'snow_scoop_pro', name: 'SNOW SCOOP +', game: 'snow-box', cost: 35, repeatable: true, desc: '+2 extra snow per shovel swipe' },
+    { id: 'revive_bundle', name: 'REVIVE +3 PACK', game: 'global', cost: 60, repeatable: true, desc: 'Stock 3 extra revive charges' },
+    { id: 'mystery_crate', name: 'LUCKY CRATE', game: 'global', cost: 25, repeatable: true, desc: 'Roll 10¢–65¢ instant coin payout!' }
   ];
 
   const GAME_META = {
@@ -43,7 +52,15 @@
     magnet_litter: '🧲',
     heated_shovel: '🔥',
     snow_blower: '🌬️',
-    revive_pack: '❤️'
+    revive_pack: '❤️',
+    growth_booster: '⏱️',
+    yield_booster: '💰',
+    golden_seed_pack: '🌾',
+    xp_booster: '⭐',
+    lawn_tip_jar: '🫙',
+    snow_scoop_pro: '🪣',
+    revive_bundle: '🎟️',
+    mystery_crate: '🎁'
   };
 
   /* -------------------- Storage Helpers -------------------- */
@@ -262,9 +279,40 @@
     return ownedTools.slice();
   }
 
+  const KEY_STACKS = 'mm_tool_stacks';
+  function readStacks() {
+    try {
+      const raw = window.localStorage.getItem(KEY_STACKS);
+      const obj = raw ? JSON.parse(raw) : {};
+      return obj && typeof obj === 'object' ? obj : {};
+    } catch (_) { return {}; }
+  }
+  let toolStacks = readStacks();
+  function getStack(id) {
+    return Math.max(0, parseInt(toolStacks[id], 10) || 0);
+  }
+  function addStack(id, delta) {
+    toolStacks[id] = Math.max(0, getStack(id) + (parseInt(delta, 10) || 0));
+    writeRaw(KEY_STACKS, JSON.stringify(toolStacks));
+    return toolStacks[id];
+  }
+
   function buyTool(id) {
     const item = findTool(id);
     if (!item) return false;
+    if (item.repeatable) {
+      if (!spend(item.cost, 'buy:' + id)) return false;
+      if (id === 'mystery_crate') {
+        const win = 10 + Math.floor(Math.random() * 56);
+        add(win, 'mystery-crate');
+      } else if (id === 'revive_bundle') {
+        addStack('revive_charges', 3);
+      }
+      addStack(id, 1);
+      playCoin();
+      emitChange(0, 'stack:' + id);
+      return true;
+    }
     if (hasTool(id)) return false;
     if (!spend(item.cost, 'buy:' + id)) return false;
     ownedTools.push(id);
@@ -352,10 +400,13 @@
     const cardsHtml = CATALOG.map(function (item) {
       const meta = GAME_META[item.game] || GAME_META.global;
       const icon = TOOL_ICONS[item.id] || '🪙';
-      const owned = hasTool(item.id);
+      const owned = !item.repeatable && hasTool(item.id);
+      const stack = item.repeatable ? getStack(item.id) : 0;
       const canAfford = coins >= item.cost;
 
-      let btnLabel = 'BUY • ' + item.cost + ' 🪙';
+      let btnLabel = item.repeatable
+        ? ('BUY • ' + item.cost + ' 🪙' + (stack > 0 ? ' (×' + stack + ')' : ''))
+        : ('BUY • ' + item.cost + ' 🪙');
       let btnClass = 'sc-buy-btn';
       let disabled = false;
 
@@ -372,7 +423,7 @@
         '<div class="sc-card' + (owned ? ' is-owned' : '') + '">' +
           '<div>' +
             '<div class="sc-card-top">' +
-              '<span class="sc-badge" style="background:' + meta.color + '">' + escapeHtml(meta.label) + '</span>' +
+              '<span class="sc-badge" style="background:' + meta.color + '">' + escapeHtml(meta.label) + (item.repeatable ? ' · ∞' : '') + '</span>' +
               '<span class="sc-icon" aria-hidden="true">' + icon + '</span>' +
             '</div>' +
             '<div class="sc-title">' + escapeHtml(item.name) + '</div>' +
@@ -431,6 +482,8 @@
     hasTool: hasTool,
     buyTool: buyTool,
     getOwned: getOwned,
+    getStack: getStack,
+    addStack: addStack,
     onChange: onChange,
     awardFromScore: awardFromScore,
     playCoin: playCoin,

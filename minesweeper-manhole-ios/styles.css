@@ -3038,3 +3038,73 @@ html[data-visual-style="modern"] .mh-lcd-bezel {
     height: 28px;
   }
 }
+
+/* ==========================================================================
+   V21: Menu Topbar / Coins Pill Overflow Fix (Zero Clipping at 320px–780px)
+   ========================================================================== */
+#screen-menu .deck-topbar .deck-bar-right {
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+#screen-menu .deck-topbar .deck-bar-right::-webkit-scrollbar {
+  display: none;
+}
+
+.coins-pill {
+  padding: 0 9px;
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  #screen-menu .deck-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 44px;
+    padding: 6px 8px;
+    gap: 5px 6px;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  #screen-menu .deck-topbar .deck-bar-left {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  #screen-menu .deck-topbar .seg-toggle {
+    display: none;
+  }
+
+  #screen-menu .deck-topbar .deck-bar-right {
+    flex: 1 1 100%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow: visible;
+  }
+
+  #screen-menu .deck-topbar .deck-bar-right .hw-btn,
+  #screen-menu .deck-topbar .deck-bar-right .hw-select {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 0.66rem;
+  }
+
+  #screen-menu .deck-topbar #btn-suite-shop {
+    order: -1;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 560px) {
+  #screen-menu .deck-topbar .coins-pill {
+    padding: 0 6px;
+    font-size: 0.62rem;
+  }
+}

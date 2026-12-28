@@ -648,12 +648,12 @@
       const cols = this.cols;
       const rows = this.rows;
 
-      // Squished tightly packed farm rows (minimal gaps & margins!)
-      const padX = this.isPortrait ? 10 : 14;
-      const topY = this.isPortrait ? 68 : 60;
-      const botPad = this.isPortrait ? 16 : 14;
-      const gapX = 3;
-      const gapY = 3;
+      // Plots flush edge-to-edge so crops sit densely touching in farm rows!
+      const padX = this.isPortrait ? 8 : 10;
+      const topY = this.isPortrait ? 64 : 56;
+      const botPad = this.isPortrait ? 12 : 10;
+      const gapX = 0;
+      const gapY = 0;
 
       const availW = vw - padX * 2 - gapX * (cols - 1);
       const availH = vh - topY - botPad - gapY * (rows - 1);
@@ -772,11 +772,15 @@
       p.moisture = Math.max(0.12, p.moisture - 0.18);
       p.bounce = 1.0;
 
-      // Coin reward (+ big bonus for golden_wheat + prestige scaling past Lv20 + lucky bonus coin drop!)
+      // Coin reward (+ golden_wheat + prestige past Lv20 + infinite shop boosters + lucky drop!)
       const coinBonus = isGolden ? 75 : 0;
       const prestigeMult = this.level > 20 ? (1 + (this.level - 20) * 0.05) : 1;
-      const luckyBonus = Math.random() < 0.25 ? 5 : 0;
-      const coinsEarned = Math.max(1, Math.round(((def.value || 4) + coinBonus) * prestigeMult) + luckyBonus);
+      const getStack = (id) => (window.SuiteCurrency && typeof window.SuiteCurrency.getStack === 'function')
+        ? window.SuiteCurrency.getStack(id) : 0;
+      const yieldMult = 1 + getStack('yield_booster') * 0.10;
+      const luckyChance = Math.min(0.95, 0.25 + getStack('golden_seed_pack') * 0.12);
+      const luckyBonus = Math.random() < luckyChance ? 5 : 0;
+      const coinsEarned = Math.max(1, Math.round(((def.value || 4) + coinBonus) * prestigeMult * yieldMult) + luckyBonus);
       if (window.SuiteCurrency && typeof window.SuiteCurrency.add === 'function') {
         window.SuiteCurrency.add(coinsEarned, isGolden ? 'golden-wheat-harvest' : 'agriculture-harvest');
       }
@@ -793,8 +797,9 @@
       this.harvestLog[def.id].lastAt = now;
       this._saveLog();
 
-      // XP & Level-Up progression
-      const xpEarned = Math.max(1, Math.round(def.xp || 8));
+      // XP & Level-Up progression (scaled by infinite XP booster!)
+      const xpMult = 1 + getStack('xp_booster') * 0.20;
+      const xpEarned = Math.max(1, Math.round((def.xp || 8) * xpMult));
       this._grantXP(xpEarned);
 
       // Audio & juicy visuals
@@ -1038,7 +1043,9 @@
 
       const hasFert = this._hasTool('fertilizer');
       const hasAuto = this._hasTool('auto_water');
-      const speedMult = hasFert ? 1.7 : 1.0;
+      const growthBoost = (window.SuiteCurrency && typeof window.SuiteCurrency.getStack === 'function')
+        ? (1 + window.SuiteCurrency.getStack('growth_booster') * 0.15) : 1;
+      const speedMult = (hasFert ? 1.7 : 1.0) * growthBoost;
 
       if (hasAuto) {
         this.autoWaterTick += dt;
@@ -1171,7 +1178,7 @@
           const ripe = p.progress >= 1;
           const sway = ripe ? Math.sin(this.time * 4.2 + i) * 0.05 : 0;
           const scaleBump = 1 + p.bounce * 0.16 + (ripe ? Math.sin(this.time * 3.5 + i * 0.8) * 0.04 : 0);
-          const cropSize = Math.min(r.w, r.h) * 0.88 * scaleBump;
+          const cropSize = Math.min(r.w, r.h) * 1.14 * scaleBump;
 
           ctx.save();
           ctx.translate(r.cx, r.cy + r.h * 0.06);

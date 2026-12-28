@@ -1,10 +1,10 @@
-const CACHE_NAME = 'classic-deck-v20';
+const CACHE_NAME = 'classic-deck-v21';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=20',
+  './styles.css?v=21',
   './audio.js?v=14',
-  './currency.js?v=19',
+  './currency.js?v=21',
   './modern-fx.js?v=18',
   './minesweeper.js?v=14',
   './manhole.js?v=13',
@@ -22,9 +22,9 @@ const ASSETS = [
   './flagman.js?v=18',
   './bishi-bashi.js?v=19',
   './agri-art.js?v=19',
-  './agriculture.js?v=20',
+  './agriculture.js?v=21',
   './lawn-art.js?v=19',
-  './lawn-mowing.js?v=20',
+  './lawn-mowing.js?v=21',
   './snow-box.js?v=19',
   './purr-brush.js?v=18',
   './stretch-slap.js?v=18',
