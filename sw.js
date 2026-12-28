@@ -1,4 +1,4 @@
-const CACHE_NAME = 'classic-deck-v16';
+const CACHE_NAME = 'classic-deck-v17';
 const ASSETS = [
   './',
   './index.html',
@@ -20,7 +20,7 @@ const ASSETS = [
   './purr-brush.js?v=15',
   './stretch-slap.js?v=16',
   './frost-fog.js?v=16',
-  './velvet-putty.js?v=16',
+  './velvet-putty.js?v=17',
   './app.js?v=16',
   './manifest.json',
   './icons/apple-touch-icon.png',
