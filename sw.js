@@ -1,8 +1,8 @@
-const CACHE_NAME = 'classic-deck-v11';
+const CACHE_NAME = 'classic-deck-v12';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=11',
+  './styles.css?v=12',
   './audio.js?v=8',
   './minesweeper.js?v=8',
   './manhole.js?v=8',
@@ -12,7 +12,11 @@ const ASSETS = [
   './fire-attack.js?v=8',
   './lion.js?v=8',
   './vermin.js?v=8',
-  './app.js?v=8',
+  './fire.js?v=12',
+  './ball.js?v=12',
+  './turtle-bridge.js?v=12',
+  './helmet.js?v=12',
+  './app.js?v=12',
   './manifest.json',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',

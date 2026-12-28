@@ -16,6 +16,10 @@
   const screenFireAttack = document.getElementById('screen-fire-attack');
   const screenLion = document.getElementById('screen-lion');
   const screenVermin = document.getElementById('screen-vermin');
+  const screenFire = document.getElementById('screen-fire');
+  const screenBall = document.getElementById('screen-ball');
+  const screenTurtleBridge = document.getElementById('screen-turtle-bridge');
+  const screenHelmet = document.getElementById('screen-helmet');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shakeBtn = document.getElementById('btn-shake');
@@ -31,8 +35,15 @@
   const fireAttack = new window.FireAttackGame();
   const lion = new window.LionGame();
   const vermin = new window.VerminGame();
+  const fire = new window.FireGame();
+  const ball = new window.BallGame();
+  const turtleBridge = new window.TurtleBridgeGame();
+  const helmet = new window.HelmetGame();
 
-  const ALL_GAMES = { minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin };
+  const ALL_GAMES = {
+    minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
+    fire, ball, 'turtle-bridge': turtleBridge, helmet
+  };
   const ALL_SCREENS = {
     menu: screenMenu,
     minesweeper: screenMinesweeper,
@@ -42,7 +53,11 @@
     parachute: screenParachute,
     'fire-attack': screenFireAttack,
     lion: screenLion,
-    vermin: screenVermin
+    vermin: screenVermin,
+    fire: screenFire,
+    ball: screenBall,
+    'turtle-bridge': screenTurtleBridge,
+    helmet: screenHelmet
   };
 
   let activeScreen = 'menu';
@@ -116,7 +131,7 @@
     } else {
       window.SoundFX.stopMusic();
       updateMenuStats();
-      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin'].forEach((k) => {
+      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet'].forEach((k) => {
         if (ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
       });
     }
@@ -156,7 +171,11 @@
       ['pr', 'menu-pr-best', 'pr-hud-best'],
       ['fa', 'menu-fa-best', 'fa-hud-best'],
       ['ln', 'menu-ln-best', 'ln-hud-best'],
-      ['vm', 'menu-vm-best', 'vm-hud-best']
+      ['vm', 'menu-vm-best', 'vm-hud-best'],
+      ['fi', 'menu-fi-best', 'fi-hud-best'],
+      ['bl', 'menu-bl-best', 'bl-hud-best'],
+      ['tb', 'menu-tb-best', 'tb-hud-best'],
+      ['hm', 'menu-hm-best', 'hm-hud-best']
     ].forEach(([key, mId, hId]) => {
       const v = String(parseInt(localStorage.getItem(`${key}_best`) || '0', 10) || 0).padStart(3, '0');
       const mEl = document.getElementById(mId);
@@ -292,7 +311,11 @@
     ['card-parachute', 'parachute'],
     ['card-fire-attack', 'fire-attack'],
     ['card-lion', 'lion'],
-    ['card-vermin', 'vermin']
+    ['card-vermin', 'vermin'],
+    ['card-fire', 'fire'],
+    ['card-ball', 'ball'],
+    ['card-turtle-bridge', 'turtle-bridge'],
+    ['card-helmet', 'helmet']
   ].forEach(([id, screen]) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
@@ -331,7 +354,11 @@
     ['btn-pr-home', 'btn-pr-reset', parachute],
     ['btn-fa-home', 'btn-fa-reset', fireAttack],
     ['btn-ln-home', 'btn-ln-reset', lion],
-    ['btn-vm-home', 'btn-vm-reset', vermin]
+    ['btn-vm-home', 'btn-vm-reset', vermin],
+    ['btn-fi-home', 'btn-fi-reset', fire],
+    ['btn-bl-home', 'btn-bl-reset', ball],
+    ['btn-tb-home', 'btn-tb-reset', turtleBridge],
+    ['btn-hm-home', 'btn-hm-reset', helmet]
   ].forEach(([hId, rId, inst]) => {
     const h = document.getElementById(hId);
     const r = document.getElementById(rId);

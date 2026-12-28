@@ -1868,7 +1868,11 @@ html[data-suite-theme="paper"] .readout-lbl { color: #4A463E; }
 #pr-canvas,
 #fa-canvas,
 #ln-canvas,
-#vm-canvas {
+#vm-canvas,
+#fi-canvas,
+#bl-canvas,
+#tb-canvas,
+#hm-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
