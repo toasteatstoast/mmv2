@@ -2973,3 +2973,68 @@ html[data-visual-style="modern"] .mh-lcd-bezel {
 .agri-log-summary {
   grid-column: 1 / -1;
 }
+
+/* ==========================================================================
+   V20: Lawn Mowing Portrait HUD Fix (MOW / LITTER always spacious & clear)
+   ========================================================================== */
+@media (max-width: 680px) {
+  #screen-lawn-mowing .game-hud {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    gap: 5px 6px;
+    padding: 6px 8px;
+    height: auto;
+    overflow-x: hidden;
+  }
+
+  #screen-lawn-mowing .hud-left {
+    display: contents;
+  }
+
+  #screen-lawn-mowing .hud-left .seg-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+
+  #screen-lawn-mowing .hud-left .seg-btn {
+    padding: 0 11px;
+    min-width: 54px;
+    font-size: 0.7rem;
+  }
+
+  #screen-lawn-mowing .hud-right {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    gap: 4px;
+  }
+
+  #screen-lawn-mowing #lm-yard-select {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: 100%;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+
+  #screen-lawn-mowing .hud-center {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    width: 100%;
+    display: flex;
+    gap: 6px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+  }
+
+  #screen-lawn-mowing .readout-box {
+    flex: 1 1 50%;
+    min-width: 0;
+    height: 28px;
+  }
+}

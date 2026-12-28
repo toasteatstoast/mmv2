@@ -872,7 +872,12 @@
       item.picked = true;
       this.audio.playLitterPickup(item.type);
       this._spawnPickupBurst(item.x, item.y, item.type === 'can' ? '#f87171' : '#fef08a');
-      this._addPopup(item.x, item.y - 10, '+1 CLEAN', '#bbf7d0');
+      if (window.SuiteCurrency && typeof window.SuiteCurrency.add === 'function') {
+        window.SuiteCurrency.add(3, 'lawn-litter-bonus');
+        this._addPopup(item.x, item.y - 10, '+3¢ CLEAN', '#fde047');
+      } else {
+        this._addPopup(item.x, item.y - 10, '+1 CLEAN', '#bbf7d0');
+      }
       this._updateHUD();
       this._checkComplete();
     }

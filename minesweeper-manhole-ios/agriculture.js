@@ -353,7 +353,7 @@
         }
         const data = JSON.parse(raw);
         if (data && typeof data === 'object') {
-          this.level = clamp(parseInt(data.level, 10) || 1, 1, MAX_LEVEL);
+          this.level = Math.max(1, parseInt(data.level, 10) || 1);
           this.xp = Math.max(0, parseInt(data.xp, 10) || 0);
           if (typeof data.selectedCrop === 'string') {
             this.selectedCrop = data.selectedCrop;
@@ -458,9 +458,7 @@
     _updateHUD() {
       if (this.levelValEl) {
         const need = xpForLevel(this.level);
-        this.levelValEl.textContent = this.level >= MAX_LEVEL
-          ? `LV ${this.level} MAX`
-          : `LV ${this.level} (${Math.floor(this.xp)}/${need})`;
+        this.levelValEl.textContent = `LV ${this.level} (${Math.floor(this.xp)}/${need})`;
       }
       this._syncCoinsUI();
     }
@@ -650,12 +648,12 @@
       const cols = this.cols;
       const rows = this.rows;
 
-      // Leave generous sunlit sky / fence margin at top & stone border at bottom
-      const padX = this.isPortrait ? 28 : 38;
-      const topY = this.isPortrait ? 86 : 74;
-      const botPad = this.isPortrait ? 34 : 28;
-      const gapX = this.isPortrait ? 12 : 11;
-      const gapY = this.isPortrait ? 12 : 12;
+      // Squished tightly packed farm rows (minimal gaps & margins!)
+      const padX = this.isPortrait ? 10 : 14;
+      const topY = this.isPortrait ? 68 : 60;
+      const botPad = this.isPortrait ? 16 : 14;
+      const gapX = 3;
+      const gapY = 3;
 
       const availW = vw - padX * 2 - gapX * (cols - 1);
       const availH = vh - topY - botPad - gapY * (rows - 1);
@@ -774,11 +772,16 @@
       p.moisture = Math.max(0.12, p.moisture - 0.18);
       p.bounce = 1.0;
 
-      // Coin reward (+ big bonus for golden_wheat!)
+      // Coin reward (+ big bonus for golden_wheat + prestige scaling past Lv20 + lucky bonus coin drop!)
       const coinBonus = isGolden ? 75 : 0;
-      const coinsEarned = Math.max(1, Math.round((def.value || 4) + coinBonus));
+      const prestigeMult = this.level > 20 ? (1 + (this.level - 20) * 0.05) : 1;
+      const luckyBonus = Math.random() < 0.25 ? 5 : 0;
+      const coinsEarned = Math.max(1, Math.round(((def.value || 4) + coinBonus) * prestigeMult) + luckyBonus);
       if (window.SuiteCurrency && typeof window.SuiteCurrency.add === 'function') {
         window.SuiteCurrency.add(coinsEarned, isGolden ? 'golden-wheat-harvest' : 'agriculture-harvest');
+      }
+      if (luckyBonus > 0) {
+        this._spawnPopup(r.cx + 12, r.cy - 28, 'LUCKY +5¢!', '#F5B700');
       }
 
       // Log harvest locally
@@ -805,21 +808,20 @@
     }
 
     _grantXP(amount) {
-      if (this.level >= MAX_LEVEL) {
-        this.xp += amount;
-        return;
-      }
+      // Infinite leveling! Every level grants bonus coins & prestige speed/yield past Lv20.
       this.xp += amount;
       let leveled = false;
       let newlyUnlocked = [];
+      let levelCoins = 0;
       const crops = this._getCrops();
 
-      while (this.level < MAX_LEVEL) {
+      while (true) {
         const need = xpForLevel(this.level);
         if (this.xp >= need) {
           this.xp -= need;
           this.level += 1;
           leveled = true;
+          levelCoins += 10 + Math.min(80, this.level * 2);
           crops.forEach((c) => {
             if (c.unlockLevel === this.level) newlyUnlocked.push(c.name);
           });
@@ -829,11 +831,14 @@
       }
 
       if (leveled) {
+        if (window.SuiteCurrency && typeof window.SuiteCurrency.add === 'function') {
+          window.SuiteCurrency.add(levelCoins, 'agriculture-level-up');
+        }
         this._populateCropSelect();
         this.audio.playLevelUp();
         const sub = newlyUnlocked.length > 0
-          ? `Unlocked: ${newlyUnlocked.join(', ')}`
-          : 'New harvest speed bonus!';
+          ? `Unlocked: ${newlyUnlocked.join(', ')} (+${levelCoins}¢)`
+          : `+${levelCoins}¢ · Prestige +5% yield!`;
         this.levelBanner = { text: `LEVEL UP! LV ${this.level}`, sub, timer: 3.2 };
         this._spawnHarvestBurst(this.vw * 0.5, this.vh * 0.42, true);
       }

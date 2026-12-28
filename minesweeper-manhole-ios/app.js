@@ -290,6 +290,12 @@
   }
 
   function resetCurrentGame() {
+    // Award small respawn bonus coins when retrying after Game Over
+    if (isCurrentGameOver() && window.SuiteCurrency && typeof window.SuiteCurrency.add === 'function') {
+      const g = ALL_GAMES[activeScreen];
+      const sc = activeScreen === 'minesweeper' ? (minesweeper.revealedCount || 0) : ((g && g.score) || 0);
+      if (sc > 0) window.SuiteCurrency.add(Math.min(15, Math.max(2, Math.floor(sc / 10))), `${activeScreen}-respawn`);
+    }
     if (activeScreen === 'minesweeper') {
       minesweeper.newGame();
     } else if (activeScreen === 'chef') {
