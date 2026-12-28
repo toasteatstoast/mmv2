@@ -1,10 +1,10 @@
-const CACHE_NAME = 'classic-deck-v17';
+const CACHE_NAME = 'classic-deck-v18';
 const ASSETS = [
   './',
   './index.html',
-  './styles.css?v=16',
+  './styles.css?v=18',
   './audio.js?v=14',
-  './modern-fx.js?v=13',
+  './modern-fx.js?v=18',
   './minesweeper.js?v=14',
   './manhole.js?v=13',
   './chef.js?v=13',
@@ -13,16 +13,24 @@ const ASSETS = [
   './fire-attack.js?v=13',
   './lion.js?v=13',
   './vermin.js?v=13',
-  './fire.js?v=13',
+  './fire.js?v=18',
   './ball.js?v=13',
   './turtle-bridge.js?v=13',
   './helmet.js?v=13',
-  './purr-brush.js?v=15',
-  './stretch-slap.js?v=16',
+  './egg.js?v=18',
+  './flagman.js?v=18',
+  './bishi-bashi.js?v=18',
+  './purr-brush.js?v=18',
+  './stretch-slap.js?v=18',
   './frost-fog.js?v=16',
   './velvet-putty.js?v=17',
-  './app.js?v=16',
+  './app.js?v=18',
   './manifest.json',
+  './images/cats/cat-1.jpg',
+  './images/cats/cat-2.jpg',
+  './images/cats/cat-3.jpg',
+  './images/cats/cat-4.jpg',
+  './images/cats/cat-5.jpg',
   './icons/apple-touch-icon.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -74,7 +82,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  const isMedia = url.pathname.endsWith('.mp3') || url.pathname.endsWith('.wav') || url.pathname.endsWith('.png');
+  const isMedia = url.pathname.endsWith('.mp3') || url.pathname.endsWith('.wav') || url.pathname.endsWith('.png') || url.pathname.endsWith('.jpg');
 
   if (isMedia) {
     event.respondWith(

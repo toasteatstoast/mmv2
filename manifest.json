@@ -1,7 +1,7 @@
 {
-  "name": "Classic Game & Watch Suite (16 Games)",
+  "name": "Classic Game & Watch Suite (19 Games)",
   "short_name": "Classic Suite",
-  "description": "Minesweeper, Manhole, Chef, Octopus, Parachute, Fire Attack, Lion & Vermin for iOS and iPadOS.",
+  "description": "Minesweeper, Manhole, Chef, Octopus, Parachute, Fire Attack, Lion, Vermin, Fire, Ball, Turtle Bridge, Helmet, Egg, Flagman, Bishi Bashi Special & ASMR decks.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

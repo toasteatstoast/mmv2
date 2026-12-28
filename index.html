@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Classic Arcade Deck (16 Games)</title>
+  <title>Classic Arcade Deck (19 Games)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=16">
+  <link rel="stylesheet" href="./styles.css?v=18">
 </head>
 <body>
   <div id="app">
@@ -41,6 +41,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
 
         <div class="deck-bar-right">
@@ -309,6 +312,48 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 17: EGG (EG-26) -->
+        <button id="card-egg" class="game-card card-egg" type="button" aria-label="Play Game and Watch Egg">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-egg-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>EGG</h2>
+              <span class="card-stat mono" id="menu-eg-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 18: FLAGMAN (FL-02) -->
+        <button id="card-flagman" class="game-card card-flagman" type="button" aria-label="Play Game and Watch Flagman">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-flagman-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>FLAGMAN</h2>
+              <span class="card-stat mono" id="menu-fm-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 19: BISHI BASHI SPECIAL -->
+        <button id="card-bishi-bashi" class="game-card card-bishi-bashi" type="button" aria-label="Play Bishi Bashi Special">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-bishi-bashi-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>BISHI BASHI</h2>
+              <span class="card-stat mono" id="menu-bb-best">HI 00000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -338,6 +383,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
 
         <div class="deck-bar-right">
@@ -449,6 +497,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
 
         <div class="deck-bar-right">
@@ -547,6 +598,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
 
         <div class="deck-bar-right">
@@ -657,6 +711,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
 
         <div class="deck-bar-right">
@@ -744,6 +801,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -802,6 +862,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fa-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -862,6 +925,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ln-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -922,6 +988,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -981,6 +1050,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fi-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -993,7 +1065,7 @@
           </div>
         </div>
         <div class="hud-center">
-          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">RC-04</span></div>
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">FR-27</span></div>
           <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="fi-hud-best" class="readout-val mono">000</span></div>
         </div>
         <div class="hud-right"><button id="btn-fi-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
@@ -1039,6 +1111,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bl-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1097,6 +1172,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-tb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1155,6 +1233,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-hm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1214,6 +1295,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1259,6 +1343,9 @@
           <button class="seg-btn active" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ss-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1301,6 +1388,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn active" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ff-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1347,6 +1437,9 @@
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
           <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
           <button class="seg-btn active" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vp-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1391,6 +1484,201 @@
       </div>
     </section>
 
+    <!-- ==================== EGG (EG-26) SCREEN ==================== -->
+    <section id="screen-egg" class="screen" aria-label="Game and Watch Egg">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-eg-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn active" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-eg-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle">
+            <button id="btn-eg-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-eg-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-eg-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">EG-26</span></div>
+          <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="eg-hud-best" class="readout-val mono">000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-eg-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="gw-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-eg-0" class="mh-pad-btn" data-pos="0" type="button" aria-label="Upper Left Chute"><span class="pad-arrow">↖</span><span class="pad-text">TOP LEFT</span></button>
+          <button id="btn-eg-2" class="mh-pad-btn" data-pos="2" type="button" aria-label="Lower Left Chute"><span class="pad-arrow">↙</span><span class="pad-text">BOTTOM LEFT</span></button>
+        </div>
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="eg-canvas" aria-label="Egg LCD Screen"></canvas>
+          <div id="eg-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="eg-overlay-msg">CATCH FALLING EGGS IN THE 4 CHUTES</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-eg-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+              <button id="btn-eg-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-eg-1" class="mh-pad-btn" data-pos="1" type="button" aria-label="Upper Right Chute"><span class="pad-arrow">↗</span><span class="pad-text">TOP RIGHT</span></button>
+          <button id="btn-eg-3" class="mh-pad-btn" data-pos="3" type="button" aria-label="Lower Right Chute"><span class="pad-arrow">↘</span><span class="pad-text">BOTTOM RIGHT</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FLAGMAN (FL-02) SCREEN ==================== -->
+    <section id="screen-flagman" class="screen" aria-label="Game and Watch Flagman">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-fm-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn active" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-fm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle">
+            <button id="btn-fm-gamea" class="seg-btn active" type="button">GAME A</button>
+            <button id="btn-fm-gameb" class="seg-btn" type="button">GAME B</button>
+            <button id="btn-fm-time" class="seg-btn" type="button">TIME</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">UNIT</span><span class="readout-val mono">FL-02</span></div>
+          <div class="readout-box"><span class="readout-lbl">HIGH</span><span id="fm-hud-best" class="readout-val mono">000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-fm-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="gw-console-layout">
+        <div class="mh-btn-col mh-col-left">
+          <button id="btn-fm-0" class="mh-pad-btn" data-pos="0" type="button" aria-label="Flag 1"><span class="pad-arrow mono">1</span><span class="pad-text">FLAG 1</span></button>
+          <button id="btn-fm-2" class="mh-pad-btn" data-pos="2" type="button" aria-label="Paddle 3"><span class="pad-arrow mono">3</span><span class="pad-text">FOOT 3</span></button>
+        </div>
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="fm-canvas" aria-label="Flagman LCD Screen"></canvas>
+          <div id="fm-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="fm-overlay-msg">REPEAT FLAGMAN&rsquo;S 1-2-3-4 SEQUENCE</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-fm-start-a" class="hw-btn primary mh-start-cta" type="button">GAME A</button>
+              <button id="btn-fm-start-b" class="hw-btn mh-start-cta" type="button">GAME B</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="mh-btn-col mh-col-right">
+          <button id="btn-fm-1" class="mh-pad-btn" data-pos="1" type="button" aria-label="Flag 2"><span class="pad-arrow mono">2</span><span class="pad-text">FLAG 2</span></button>
+          <button id="btn-fm-3" class="mh-pad-btn" data-pos="3" type="button" aria-label="Paddle 4"><span class="pad-arrow mono">4</span><span class="pad-text">FOOT 4</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BISHI BASHI SPECIAL SCREEN ==================== -->
+    <section id="screen-bishi-bashi" class="screen" aria-label="Bishi Bashi Special">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-bb-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn active" data-nav-target="bishi-bashi" type="button">BISHI</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-bb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud bb-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Bishi Bashi Mode">
+            <button id="btn-bb-gamea" class="seg-btn active" type="button">ARCADE</button>
+            <button id="btn-bb-gameb" class="seg-btn" type="button">ENDLESS</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">ROUND</span><span id="bb-round-val" class="readout-val mono">1/8</span></div>
+          <div class="readout-box"><span class="readout-lbl">LIVES</span><span id="bb-lives-val" class="readout-val mono">3</span></div>
+          <div class="readout-box"><span class="readout-lbl">BEST</span><span id="bb-hud-best" class="readout-val mono">00000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-bb-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="bb-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="bb-canvas" aria-label="Bishi Bashi Special Arcade Screen"></canvas>
+          <div id="bb-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="bb-overlay-msg">10 ICONIC 3-BUTTON MICROGAMES — SLAM RED, GREEN, BLUE!</p>
+            <div class="mh-overlay-btns">
+              <button id="btn-bb-start-a" class="hw-btn primary mh-start-cta" type="button">ARCADE</button>
+              <button id="btn-bb-start-b" class="hw-btn mh-start-cta" type="button">ENDLESS</button>
+            </div>
+          </div></div>
+        </div></div>
+        <div class="bb-dome-row" role="group" aria-label="Bishi Bashi Arcade Buttons">
+          <button id="btn-bb-red" class="bb-dome-btn" type="button" aria-label="Red Button (1 or A or Z)">
+            <span class="bb-dome-label">RED</span>
+            <span class="bb-dome-key">1 / A / Z</span>
+          </button>
+          <button id="btn-bb-green" class="bb-dome-btn" type="button" aria-label="Green Button (2 or S or X)">
+            <span class="bb-dome-label">GREEN</span>
+            <span class="bb-dome-key">2 / S / X</span>
+          </button>
+          <button id="btn-bb-blue" class="bb-dome-btn" type="button" aria-label="Blue Button (3 or D or C)">
+            <span class="bb-dome-label">BLUE</span>
+            <span class="bb-dome-key">3 / D / C</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== NOODLE CREATIONS CABINET MODAL ==================== -->
     <div id="ss-cabinet-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ss-cab-title">
       <div class="ms-modal-card cabinet-card">
@@ -1429,7 +1717,7 @@
   </div>
 
   <script src="./audio.js?v=14"></script>
-  <script src="./modern-fx.js?v=13"></script>
+  <script src="./modern-fx.js?v=18"></script>
   <script src="./minesweeper.js?v=14"></script>
   <script src="./manhole.js?v=13"></script>
   <script src="./chef.js?v=13"></script>
@@ -1438,14 +1726,17 @@
   <script src="./fire-attack.js?v=13"></script>
   <script src="./lion.js?v=13"></script>
   <script src="./vermin.js?v=13"></script>
-  <script src="./fire.js?v=13"></script>
+  <script src="./fire.js?v=18"></script>
   <script src="./ball.js?v=13"></script>
   <script src="./turtle-bridge.js?v=13"></script>
   <script src="./helmet.js?v=13"></script>
-  <script src="./purr-brush.js?v=15"></script>
-  <script src="./stretch-slap.js?v=16"></script>
+  <script src="./egg.js?v=18"></script>
+  <script src="./flagman.js?v=18"></script>
+  <script src="./bishi-bashi.js?v=18"></script>
+  <script src="./purr-brush.js?v=18"></script>
+  <script src="./stretch-slap.js?v=18"></script>
   <script src="./frost-fog.js?v=16"></script>
   <script src="./velvet-putty.js?v=17"></script>
-  <script src="./app.js?v=16"></script>
+  <script src="./app.js?v=18"></script>
 </body>
 </html>

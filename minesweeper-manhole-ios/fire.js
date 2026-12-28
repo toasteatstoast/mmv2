@@ -1,15 +1,25 @@
 /* ==========================================================================
-   Nintendo Game & Watch: FIRE (Silver / Wide Screen, RC-04, 1980)
-   - Burning building left, ambulance right. Two firemen hold a trampoline
-     at 3 positions (LEFT / RIGHT). Victims jump out and bounce 3 times
-     across the arcs into the ambulance (+1 per bounce, +1 bonus on save).
+   Nintendo Game & Watch: FIRE (Wide Screen FR-27, 1981)
+   - Multi-story red-balcony burning building left, rounded siren ambulance
+     with red cross right, green hedges along the ground beneath 3 red bounce
+     marks. Two firemen hold a trampoline across 3 positions (LEFT / RIGHT).
+   - Victims jump out and bounce 3 times across the arcs into the ambulance
+     (+1 per bounce, +1 bonus on save).
    - 3 misses = Game Over; 200 & 500 clear misses!
    ========================================================================== */
 (function () {
   const VW = 480, VH = 300;
   const LCD_INK = '#111615';
   const LCD_SHADOW = 'rgba(15, 22, 20, 0.16)';
-  const LCD_GHOST = 'rgba(15, 22, 20, 0.05)';
+  const LCD_GHOST = 'rgba(15, 22, 20, 0.055)';
+  const BALCONY_RED = '#c43b31';
+  const FLAME_PINK = '#d94858';
+  const FLAME_ORANGE = '#e38232';
+  const HEDGE_DARK = '#2c683d';
+  const HEDGE_MID = '#428f52';
+  const HEDGE_LIGHT = '#69b06c';
+  const SIREN_BLUE = '#2a6fd1';
+
   const TRAMP_X = [145, 240, 335];
   // 13-step arc positions (steps 2, 6, 10 are the 3 trampoline bounce slots)
   const ARC = [
@@ -60,7 +70,8 @@
     }
 
     _piezo(f, d, dl = 0, v = 0.09) {
-      if (window.SoundFX && window.SoundFX._piezo) window.SoundFX._piezo(f, d, dl, v);
+      if (!window.SoundFX || window.SoundFX.muted) return;
+      if (window.SoundFX._piezo) window.SoundFX._piezo(f, d, dl, v);
     }
 
     _bindUI() {
@@ -298,7 +309,7 @@
     _render() {
       const ctx = this.ctx;
       const cw = this.cw || VW, ch = this.ch || VH;
-      ctx.fillStyle = '#9aa99e';
+      ctx.fillStyle = '#a9b3a3';
       ctx.fillRect(0, 0, cw, ch);
       const s = Math.min(cw / VW, ch / VH);
       ctx.save();
@@ -307,7 +318,7 @@
       this._drawScene(ctx, {
         trampPos: this.trampPos, victims: this.victims, splat: this.splat,
         score: this.score, misses: this.misses, mode: this.mode, status: this.status,
-        blinkOn: Math.floor(this.blinkClock / 280) % 2 === 0
+        blinkOn: Math.floor(this.blinkClock / 260) % 2 === 0
       });
       ctx.restore();
     }
@@ -316,7 +327,7 @@
       if (!this.previewCanvas) return;
       const ctx = this.previewCanvas.getContext('2d');
       const cw = this.previewCanvas.width, ch = this.previewCanvas.height;
-      ctx.fillStyle = '#9aa99e';
+      ctx.fillStyle = '#a9b3a3';
       ctx.fillRect(0, 0, cw, ch);
       const s = Math.min(cw / VW, ch / VH);
       ctx.save();
@@ -332,87 +343,304 @@
 
     _drawScene(ctx, st) {
       if (window.ModernFX && window.ModernFX.draw('fire', ctx, st)) return;
-      const g = ctx.createLinearGradient(0, 0, VW, VH);
-      g.addColorStop(0, '#c0ccc2'); g.addColorStop(1, '#96a499');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
 
-      // Burning building left (curved silhouette like RC-04)
-      ctx.fillStyle = LCD_INK;
+      // Wide Screen FR-27 reflective olive-cream LCD panel
+      const g = ctx.createLinearGradient(0, 0, 0, VH);
+      g.addColorStop(0, '#c8d1c2');
+      g.addColorStop(0.65, '#b6c1b0');
+      g.addColorStop(1, '#9ca896');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, VW, VH);
+
+      // Subtle diagonal glass reflection
+      ctx.fillStyle = 'rgba(255, 255, 245, 0.09)';
       ctx.beginPath();
-      ctx.moveTo(0, 26); ctx.lineTo(54, 26); ctx.lineTo(74, 270); ctx.lineTo(0, 270); ctx.closePath();
-      ctx.fill();
-      // Windows
-      ctx.fillStyle = '#96a499';
-      for (let i = 0; i < 4; i++) ctx.fillRect(22 + i * 4, 52 + i * 48, 18, 22);
+      ctx.moveTo(0, 0); ctx.lineTo(175, 0); ctx.lineTo(80, VH); ctx.lineTo(0, VH);
+      ctx.closePath(); ctx.fill();
 
-      // Flame burst at top window
-      ctx.fillStyle = LCD_INK;
-      ctx.beginPath();
-      ctx.moveTo(56, 46);
-      ctx.lineTo(st.blinkOn ? 116 : 98, 36);
-      ctx.lineTo(90, 56);
-      ctx.lineTo(st.blinkOn ? 132 : 112, 62);
-      ctx.lineTo(84, 70);
-      ctx.lineTo(62, 64);
-      ctx.closePath();
-      ctx.fill();
+      // 1. MULTI-STORY BURNING BUILDING WITH RED BALCONIES (LEFT)
+      this._drawBuilding(ctx, st.blinkOn);
 
-      // Ground line
-      ctx.fillRect(0, 268, VW, 6);
+      // 2. BOLD PINK / RED / ORANGE FLAME CLOUD & SMOKE
+      this._drawFlames(ctx, st.blinkOn);
 
-      // Ambulance right
-      ctx.fillStyle = LCD_INK;
-      ctx.beginPath();
-      ctx.moveTo(392, 186); ctx.lineTo(446, 186); ctx.lineTo(458, 240); ctx.lineTo(392, 240); ctx.closePath();
-      ctx.fill();
-      ctx.fillStyle = '#b4c1b7';
-      ctx.fillRect(410, 198, 22, 24);
-      ctx.fillStyle = LCD_INK;
-      ctx.fillRect(419, 199, 5, 22);
-      ctx.fillRect(411, 207, 20, 5);
-      // Wheels
-      ctx.beginPath(); ctx.arc(406, 252, 11, 0, Math.PI * 2); ctx.arc(440, 252, 11, 0, Math.PI * 2); ctx.fill();
+      // 3. GREEN HEDGES & GROUND WITH 3 RED BOUNCE MARKS
+      this._drawHedgesAndGround(ctx, st.trampPos);
 
-      // Ghost arc positions
+      // 4. ICONIC ROUNDED AMBULANCE WITH RED CROSS & FLASHING RED/BLUE SIREN (RIGHT)
+      this._drawAmbulance(ctx, st.blinkOn);
+
+      // 5. Ghost arc positions
       ctx.fillStyle = LCD_GHOST;
       ARC.forEach((p) => { ctx.beginPath(); ctx.arc(p.x, p.y, 10, 0, Math.PI * 2); ctx.fill(); });
 
-      // Active victims
+      // 6. Active victims bouncing across arcs
       st.victims.forEach((v) => {
         const p = ARC[v.step];
         if (!p) return;
         this._drawVictim(ctx, p.x, p.y, v.step % 3);
       });
 
-      // Firemen + trampoline
+      // 7. Firemen + trampoline (flexes when a victim lands on that bounce!)
       TRAMP_X.forEach((x, idx) => {
         const on = idx === st.trampPos;
-        this._drawFiremen(ctx, x, 214, on);
+        const bounceHit = on && st.victims.some((v) => BOUNCE_STEP[v.step] === idx);
+        this._drawFiremen(ctx, x, 212, on, bounceHit);
       });
 
-      // Splat
+      // 8. Splat / miss puff
       if (st.splat) {
         const sx = TRAMP_X[st.splat.pos];
         ctx.fillStyle = LCD_INK;
-        ctx.fillRect(sx - 20, 254, 40, 10);
+        ctx.beginPath(); ctx.ellipse(sx, 258, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = BALCONY_RED;
         ctx.fillRect(sx - 12, 246, 24, 10);
+        ctx.fillStyle = '#fff5f0';
+        ctx.font = 'bold 9px monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('OH!', sx, 254);
       }
 
-      // Score & mode
-      this._drawScore(ctx, st.score);
+      // 9. Score or TIME clock & mode label
+      if (st.status === 'time') {
+        this._drawClock(ctx);
+      } else {
+        this._drawScore(ctx, st.score);
+      }
       ctx.fillStyle = LCD_INK;
       ctx.font = 'bold 12px monospace';
       ctx.textAlign = 'left';
-      ctx.fillText(st.mode === 'TIME' ? 'TIME' : (st.mode === 'GAME_B' ? 'GAME B' : 'GAME A'), 82, 256);
+      ctx.fillText(st.mode === 'TIME' ? 'TIME' : (st.mode === 'GAME_B' ? 'GAME B' : 'GAME A'), 94, 286);
 
       // Miss icons
       ctx.font = 'bold 11px monospace';
-      ctx.fillStyle = st.misses > 0 ? LCD_INK : LCD_GHOST;
-      ctx.fillText('MISS', 180, 44);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = st.misses > 0 ? LCD_INK : LCD_SHADOW;
+      ctx.fillText('MISS', 180, 40);
       for (let i = 0; i < 3; i++) {
-        ctx.fillStyle = i < st.misses ? LCD_INK : LCD_GHOST;
-        ctx.beginPath(); ctx.arc(224 + i * 20, 40, 6, 0, Math.PI * 2); ctx.fill();
+        const hit = i < st.misses;
+        const mx = 224 + i * 20;
+        ctx.fillStyle = hit ? BALCONY_RED : LCD_GHOST;
+        ctx.beginPath(); ctx.arc(mx, 36, 6, 0, Math.PI * 2); ctx.fill();
+        if (hit) {
+          ctx.strokeStyle = '#fffaf5'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.moveTo(mx - 2.6, 33.4); ctx.lineTo(mx + 2.6, 38.6);
+          ctx.moveTo(mx + 2.6, 33.4); ctx.lineTo(mx - 2.6, 38.6); ctx.stroke();
+        }
       }
+    }
+
+    _drawBuilding(ctx, blinkOn) {
+      // Main tall multi-story silhouette
+      ctx.fillStyle = '#242926';
+      ctx.beginPath();
+      ctx.moveTo(0, 22);
+      ctx.lineTo(66, 22);
+      ctx.lineTo(74, 266);
+      ctx.lineTo(0, 266);
+      ctx.closePath();
+      ctx.fill();
+
+      // Subtle brickwork edge highlight
+      ctx.fillStyle = '#363d39';
+      ctx.fillRect(0, 22, 16, 244);
+
+      // 4 stories of windows + iconic FR-27 red balconies!
+      for (let floor = 0; floor < 4; floor++) {
+        const wy = 48 + floor * 52;
+        const wx = 18 + floor * 2;
+        const balX = wx + 22;
+
+        // Recessed window pane (flickering warm glow on upper floors)
+        ctx.fillStyle = floor === 0
+          ? (blinkOn ? FLAME_ORANGE : FLAME_PINK)
+          : (floor === 1 ? (blinkOn ? '#e89d58' : '#734232') : '#9aa694');
+        ctx.fillRect(wx, wy, 20, 26);
+        ctx.strokeStyle = LCD_INK;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(wx, wy, 20, 26);
+        // Window mullion
+        ctx.beginPath();
+        ctx.moveTo(wx + 10, wy); ctx.lineTo(wx + 10, wy + 26);
+        ctx.moveTo(wx, wy + 13); ctx.lineTo(wx + 20, wy + 13);
+        ctx.stroke();
+
+        // Bold RED balcony deck & vertical railing jutting right!
+        ctx.fillStyle = BALCONY_RED;
+        ctx.fillRect(balX, wy + 24, 34, 6); // deck slab
+        ctx.fillRect(balX, wy + 12, 34, 3); // top rail
+        // Vertical iron pickets
+        for (let px = balX + 3; px <= balX + 31; px += 7) {
+          ctx.fillRect(px, wy + 12, 2.5, 13);
+        }
+        ctx.strokeStyle = LCD_INK;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(balX, wy + 24, 34, 6);
+      }
+
+      // Roof cornice ledge
+      ctx.fillStyle = BALCONY_RED;
+      ctx.fillRect(0, 18, 70, 7);
+      ctx.strokeStyle = LCD_INK;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(0, 18, 70, 7);
+    }
+
+    _drawFlames(ctx, blinkOn) {
+      // Soft dark smoke puff curling above the building
+      ctx.fillStyle = 'rgba(20, 24, 22, 0.22)';
+      ctx.beginPath();
+      ctx.arc(82, blinkOn ? 22 : 18, 16, 0, Math.PI * 2);
+      ctx.arc(104, blinkOn ? 18 : 24, 14, 0, Math.PI * 2);
+      ctx.arc(124, blinkOn ? 26 : 22, 10, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Bold outer pink/red flame cloud billowing from upper balcony
+      ctx.save();
+      ctx.fillStyle = FLAME_PINK;
+      ctx.beginPath();
+      ctx.moveTo(56, 62);
+      ctx.quadraticCurveTo(64, 30, 86, 34);
+      ctx.lineTo(blinkOn ? 104 : 96, 18);
+      ctx.lineTo(106, 40);
+      ctx.lineTo(blinkOn ? 132 : 118, 30);
+      ctx.lineTo(114, 52);
+      ctx.lineTo(blinkOn ? 136 : 120, 62);
+      ctx.lineTo(88, 70);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = LCD_INK;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Inner bright orange flame tongue
+      ctx.fillStyle = FLAME_ORANGE;
+      ctx.beginPath();
+      ctx.moveTo(62, 60);
+      ctx.lineTo(blinkOn ? 92 : 86, 38);
+      ctx.lineTo(94, 50);
+      ctx.lineTo(blinkOn ? 114 : 104, 48);
+      ctx.lineTo(86, 64);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    _drawHedgesAndGround(ctx, trampPos) {
+      // Lower earth / sidewalk strip
+      ctx.fillStyle = '#474f48';
+      ctx.fillRect(0, 264, VW, 36);
+      ctx.fillStyle = LCD_INK;
+      ctx.fillRect(0, 262, VW, 4);
+
+      // Iconic green hedges along the bottom row beneath the 3 bounce marks
+      const hedgeCenters = [98, 128, 160, 192, 224, 256, 288, 320, 352, 382];
+      hedgeCenters.forEach((hx, i) => {
+        const r = i % 2 === 0 ? 18 : 15;
+        ctx.fillStyle = HEDGE_DARK;
+        ctx.beginPath(); ctx.arc(hx, 262, r, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = HEDGE_MID;
+        ctx.beginPath(); ctx.arc(hx - 2, 260, r * 0.78, Math.PI, 0); ctx.fill();
+        ctx.fillStyle = HEDGE_LIGHT;
+        ctx.beginPath(); ctx.arc(hx - 4, 256, r * 0.38, Math.PI, 0); ctx.fill();
+      });
+
+      // 3 distinct RED bounce mark pads at TRAMP_X[0..2]
+      TRAMP_X.forEach((tx, idx) => {
+        const on = idx === trampPos;
+        ctx.fillStyle = on ? '#e04236' : BALCONY_RED;
+        ctx.fillRect(tx - 24, 264, 48, 8);
+        ctx.strokeStyle = LCD_INK;
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(tx - 24, 264, 48, 8);
+        // Little upward chevron highlight on active bounce mark
+        if (on) {
+          ctx.fillStyle = '#fff5e6';
+          ctx.beginPath();
+          ctx.moveTo(tx - 6, 270); ctx.lineTo(tx, 265.5); ctx.lineTo(tx + 6, 270);
+          ctx.closePath(); ctx.fill();
+        }
+      });
+    }
+
+    _drawAmbulance(ctx, blinkOn) {
+      ctx.save();
+      // Siren beacon on roof (alternates bright RED & BLUE flashes!)
+      const sx = 418;
+      const sy = 166;
+      // Flashing light rays
+      if (blinkOn) {
+        ctx.strokeStyle = '#e03e36';
+      } else {
+        ctx.strokeStyle = SIREN_BLUE;
+      }
+      ctx.lineWidth = 2.5;
+      for (let a = -0.8; a <= 0.8; a += 0.4) {
+        ctx.beginPath();
+        ctx.moveTo(sx + Math.sin(a) * 11, sy - Math.cos(a) * 11);
+        ctx.lineTo(sx + Math.sin(a) * 20, sy - Math.cos(a) * 20);
+        ctx.stroke();
+      }
+      // Siren dome
+      ctx.fillStyle = blinkOn ? '#e03e36' : SIREN_BLUE;
+      ctx.beginPath(); ctx.arc(sx, sy + 2, 8, Math.PI, 0); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = LCD_INK; ctx.lineWidth = 1.8; ctx.stroke();
+      // Siren base
+      ctx.fillStyle = LCD_INK;
+      ctx.fillRect(sx - 10, sy + 1, 20, 4);
+
+      // Iconic rounded ambulance body
+      ctx.fillStyle = '#f2f3ed';
+      ctx.strokeStyle = LCD_INK;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      ctx.moveTo(392, 244);
+      ctx.lineTo(392, 184);
+      ctx.quadraticCurveTo(392, 170, 408, 170);
+      ctx.lineTo(446, 170);
+      ctx.quadraticCurveTo(458, 170, 462, 184);
+      ctx.lineTo(474, 210);
+      ctx.quadraticCurveTo(478, 214, 478, 222);
+      ctx.lineTo(478, 244);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Rear open rescue bay shadow on left side
+      ctx.fillStyle = '#252b27';
+      ctx.fillRect(393, 184, 7, 50);
+
+      // Red racing stripe along lower body
+      ctx.fillStyle = BALCONY_RED;
+      ctx.fillRect(398, 228, 79, 6);
+
+      // Windshield window
+      ctx.fillStyle = '#739cb5';
+      ctx.beginPath();
+      ctx.moveTo(448, 182); ctx.lineTo(458, 182); ctx.lineTo(468, 206); ctx.lineTo(448, 206);
+      ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = LCD_INK; ctx.lineWidth = 2; ctx.stroke();
+
+      // Bold RED CROSS emblem centered on side panel
+      ctx.fillStyle = '#d9382e';
+      ctx.fillRect(421, 184, 9, 28);
+      ctx.fillRect(411.5, 193.5, 28, 9);
+
+      // Front bumper & glowing headlight
+      ctx.fillStyle = '#f5c742';
+      ctx.fillRect(472, 222, 6, 8);
+      ctx.fillStyle = LCD_INK;
+      ctx.fillRect(470, 238, 10, 6);
+
+      // Round wheels with hubcaps
+      [412, 456].forEach((wx) => {
+        ctx.fillStyle = LCD_INK;
+        ctx.beginPath(); ctx.arc(wx, 248, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#d8dcd2';
+        ctx.beginPath(); ctx.arc(wx, 248, 5.5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      ctx.restore();
     }
 
     _drawVictim(ctx, x, y, pose) {
@@ -428,15 +656,24 @@
       ctx.restore();
     }
 
-    _drawFiremen(ctx, cx, y, active) {
+    _drawFiremen(ctx, cx, y, active, bounceHit) {
       const col = active ? LCD_INK : LCD_GHOST;
       ctx.save();
       ctx.fillStyle = col; ctx.strokeStyle = col; ctx.lineWidth = 4;
-      // Trampoline sheet
-      ctx.beginPath(); ctx.moveTo(cx - 28, y); ctx.lineTo(cx + 28, y); ctx.stroke();
-      // Left & right firemen
+      // Trampoline sheet (dips slightly on impact!)
+      const dip = bounceHit ? 7 : 0;
+      ctx.beginPath();
+      ctx.moveTo(cx - 28, y);
+      ctx.quadraticCurveTo(cx, y + dip, cx + 28, y);
+      ctx.stroke();
+      // Left & right firemen with classic helmets
       [-36, 36].forEach((dx) => {
         ctx.beginPath(); ctx.arc(cx + dx, y - 16, 6, 0, Math.PI * 2); ctx.fill();
+        if (active) {
+          ctx.fillStyle = BALCONY_RED;
+          ctx.fillRect(cx + dx - 7, y - 22, 14, 4);
+          ctx.fillStyle = col;
+        }
         ctx.beginPath();
         ctx.moveTo(cx + dx, y - 10); ctx.lineTo(cx + dx, y + 18);
         ctx.moveTo(cx + dx, y - 2); ctx.lineTo(cx + (dx < 0 ? -24 : 24), y);
@@ -447,16 +684,31 @@
       ctx.restore();
     }
 
+    _drawClock(ctx) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      this._drawDigit(ctx, 368, 18, hh[0], 0.85);
+      this._drawDigit(ctx, 390, 18, hh[1], 0.85);
+      if (Math.floor(this.blinkClock / 500) % 2 === 0) {
+        ctx.fillStyle = LCD_INK;
+        ctx.fillRect(413, 27, 3, 3);
+        ctx.fillRect(413, 38, 3, 3);
+      }
+      this._drawDigit(ctx, 420, 18, mm[0], 0.85);
+      this._drawDigit(ctx, 442, 18, mm[1], 0.85);
+    }
+
     _drawScore(ctx, score) {
       const s = String(Math.min(999, Math.max(0, score))).padStart(3, ' ');
       for (let i = 0; i < 3; i++) {
-        this._drawDigit(ctx, 376 + i * 28, 22, s[i]);
+        this._drawDigit(ctx, 376 + i * 28, 18, s[i], 1);
       }
     }
 
-    _drawDigit(ctx, x, y, ch) {
+    _drawDigit(ctx, x, y, ch, scale = 1) {
       const segs = ch === ' ' ? null : SEG_MAP[ch];
-      const w = 18, h = 15, t = 4;
+      const w = 18 * scale, h = 15 * scale, t = 4 * scale;
       const draw = (idx, rx, ry, rw, rh) => {
         ctx.fillStyle = segs && segs[idx] ? LCD_INK : LCD_SHADOW;
         ctx.fillRect(rx, ry, rw, rh);

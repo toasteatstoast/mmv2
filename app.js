@@ -20,6 +20,9 @@
   const screenBall = document.getElementById('screen-ball');
   const screenTurtleBridge = document.getElementById('screen-turtle-bridge');
   const screenHelmet = document.getElementById('screen-helmet');
+  const screenEgg = document.getElementById('screen-egg');
+  const screenFlagman = document.getElementById('screen-flagman');
+  const screenBishiBashi = document.getElementById('screen-bishi-bashi');
   const screenPurrBrush = document.getElementById('screen-purr-brush');
   const screenStretchSlap = document.getElementById('screen-stretch-slap');
   const screenFrostFog = document.getElementById('screen-frost-fog');
@@ -44,6 +47,9 @@
   const ball = new window.BallGame();
   const turtleBridge = new window.TurtleBridgeGame();
   const helmet = new window.HelmetGame();
+  const egg = new window.EggGame();
+  const flagman = new window.FlagmanGame();
+  const bishiBashi = new window.BishiBashiGame();
   const purrBrush = new window.PurrBrushGame();
   const stretchSlap = new window.StretchSlapGame();
   const frostFog = new window.FrostFogGame();
@@ -52,6 +58,7 @@
   const ALL_GAMES = {
     minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
     fire, ball, 'turtle-bridge': turtleBridge, helmet,
+    egg, flagman, 'bishi-bashi': bishiBashi,
     'purr-brush': purrBrush, 'stretch-slap': stretchSlap,
     'frost-fog': frostFog, 'velvet-putty': velvetPutty
   };
@@ -69,6 +76,9 @@
     ball: screenBall,
     'turtle-bridge': screenTurtleBridge,
     helmet: screenHelmet,
+    egg: screenEgg,
+    flagman: screenFlagman,
+    'bishi-bashi': screenBishiBashi,
     'purr-brush': screenPurrBrush,
     'stretch-slap': screenStretchSlap,
     'frost-fog': screenFrostFog,
@@ -120,7 +130,7 @@
       try { chef.setStyle(isModern ? 'modern' : 'classic'); } catch (_) {}
     }
     // Re-render all menu previews and active game canvas immediately
-    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
+    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
       if (ALL_GAMES[k] && ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
     });
     if (activeScreen !== 'menu' && ALL_GAMES[activeScreen] && ALL_GAMES[activeScreen]._render) {
@@ -175,7 +185,7 @@
     } else {
       window.SoundFX.stopMusic();
       updateMenuStats();
-      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
+      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
         if (ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
       });
     }
@@ -219,7 +229,9 @@
       ['fi', 'menu-fi-best', 'fi-hud-best'],
       ['bl', 'menu-bl-best', 'bl-hud-best'],
       ['tb', 'menu-tb-best', 'tb-hud-best'],
-      ['hm', 'menu-hm-best', 'hm-hud-best']
+      ['hm', 'menu-hm-best', 'hm-hud-best'],
+      ['eg', 'menu-eg-best', 'eg-hud-best'],
+      ['fm', 'menu-fm-best', 'fm-hud-best']
     ].forEach(([key, mId, hId]) => {
       const v = String(parseInt(localStorage.getItem(`${key}_best`) || '0', 10) || 0).padStart(3, '0');
       const mEl = document.getElementById(mId);
@@ -227,6 +239,12 @@
       if (mEl) mEl.textContent = `HI ${v}`;
       if (hEl) hEl.textContent = v;
     });
+
+    const bbBest = String(parseInt(localStorage.getItem('bb_best') || '0', 10) || 0).padStart(5, '0');
+    const bbMenuBest = document.getElementById('menu-bb-best');
+    const bbHudBest = document.getElementById('bb-hud-best');
+    if (bbMenuBest) bbMenuBest.textContent = `HI ${bbBest}`;
+    if (bbHudBest) bbHudBest.textContent = bbBest;
 
     const pbFelt = document.getElementById('menu-pb-best');
     if (pbFelt) pbFelt.textContent = `FELT ${String(parseInt(localStorage.getItem('pb_felt') || '0', 10) || 0).padStart(2, '0')}`;
@@ -367,6 +385,9 @@
     ['card-ball', 'ball'],
     ['card-turtle-bridge', 'turtle-bridge'],
     ['card-helmet', 'helmet'],
+    ['card-egg', 'egg'],
+    ['card-flagman', 'flagman'],
+    ['card-bishi-bashi', 'bishi-bashi'],
     ['card-purr-brush', 'purr-brush'],
     ['card-stretch-slap', 'stretch-slap'],
     ['card-frost-fog', 'frost-fog'],
@@ -413,7 +434,10 @@
     ['btn-fi-home', 'btn-fi-reset', fire],
     ['btn-bl-home', 'btn-bl-reset', ball],
     ['btn-tb-home', 'btn-tb-reset', turtleBridge],
-    ['btn-hm-home', 'btn-hm-reset', helmet]
+    ['btn-hm-home', 'btn-hm-reset', helmet],
+    ['btn-eg-home', 'btn-eg-reset', egg],
+    ['btn-fm-home', 'btn-fm-reset', flagman],
+    ['btn-bb-home', 'btn-bb-reset', bishiBashi]
   ].forEach(([hId, rId, inst]) => {
     const h = document.getElementById(hId);
     const r = document.getElementById(rId);
