@@ -127,7 +127,7 @@
       });
 
       this.themeBtn.addEventListener('click', () => {
-        const order = ['google', 'classic', 'night', 'paper'];
+        const order = ['google', 'classic', 'night', 'paper', 'asmr'];
         const next = order[(order.indexOf(this.theme) + 1) % order.length];
         this.applyTheme(next);
       });
@@ -184,13 +184,13 @@
     }
 
     applyTheme(theme) {
-      const valid = ['google', 'classic', 'night', 'paper'];
+      const valid = ['google', 'classic', 'night', 'paper', 'asmr'];
       this.theme = valid.includes(theme) ? theme : 'google';
       localStorage.setItem('ms_theme', this.theme);
       valid.forEach((t) => this.screenEl.classList.remove(`theme-${t}`));
       this.screenEl.classList.add(`theme-${this.theme}`);
 
-      const nextLabels = { google: 'CLASSIC', classic: 'NIGHT', night: 'PAPER', paper: 'GOOGLE' };
+      const nextLabels = { google: 'CLASSIC', classic: 'NIGHT', night: 'PAPER', paper: 'ASMR', asmr: 'GOOGLE' };
       this.themeLabel.textContent = nextLabels[this.theme];
 
       this._rerenderAllCells();
@@ -246,6 +246,24 @@
       this._buildBoardDOM();
       this._updateHUD();
       this._computeLayout();
+
+      // In ASMR mode, blocks smoothly grow back into shape from the center!
+      if (this.theme === 'asmr') {
+        const cr = this.rows / 2, cc = this.cols / 2;
+        for (let r = 0; r < this.rows; r++) {
+          for (let c = 0; c < this.cols; c++) {
+            const el = this.cellEls[r] && this.cellEls[r][c];
+            if (!el) continue;
+            const dist = Math.hypot(r - cr, c - cc);
+            el.style.animationDelay = `${Math.round(dist * 24)}ms`;
+            el.classList.add('asmr-regrow');
+          }
+        }
+        for (let i = 0; i < 6; i++) {
+          const tid = setTimeout(() => window.SoundFX.playAsmrRegrow(i), i * 55);
+          this.chainTimeouts.push(tid);
+        }
+      }
     }
 
     _buildBoardDOM() {
@@ -478,7 +496,9 @@
       cell.flagged = !cell.flagged;
       this.flagsPlaced += cell.flagged ? 1 : -1;
 
-      if (cell.flagged) {
+      if (this.theme === 'asmr') {
+        window.SoundFX.playAsmrFlag(cell.flagged);
+      } else if (cell.flagged) {
         window.SoundFX.playPlantFlag();
       } else {
         window.SoundFX.playUnplantFlag();
@@ -493,7 +513,8 @@
       const cell = this.grid[r][c];
       if (cell.revealed || cell.flagged) return;
 
-      if (this.state === 'ready') {
+      const isFirstBreak = this.state === 'ready';
+      if (isFirstBreak) {
         this._placeMines(r, c);
         this.state = 'playing';
         this._startTimer();
@@ -506,8 +527,29 @@
 
       const newlyRevealed = this._floodReveal(r, c);
       if (newlyRevealed.length > 0) {
-        window.SoundFX.playDig(newlyRevealed.length);
-        this._spawnGrassParticles(newlyRevealed);
+        if (this.theme === 'asmr') {
+          // Radial ASMR popping cascade (especially lush on first break!)
+          const sorted = newlyRevealed.slice().sort((a, b) => Math.hypot(a.r - r, a.c - c) - Math.hypot(b.r - r, b.c - c));
+          const maxSpan = isFirstBreak ? 620 : 280;
+          sorted.forEach((sc, idx) => {
+            const el = this.cellEls[sc.r] && this.cellEls[sc.r][sc.c];
+            const dist = Math.hypot(sc.r - r, sc.c - c);
+            const delay = Math.min(maxSpan, Math.round(dist * (isFirstBreak ? 58 : 34)));
+            if (el) {
+              el.style.animationDelay = `${delay}ms`;
+              el.classList.remove('asmr-regrow');
+              el.classList.add('asmr-pop');
+            }
+            if (idx === 0 || (idx % (sorted.length > 24 ? 3 : 2) === 0 && idx < 18)) {
+              const tid = setTimeout(() => window.SoundFX.playAsmrPop(idx), delay);
+              this.chainTimeouts.push(tid);
+            }
+          });
+          this._spawnGrassParticles(newlyRevealed.slice(0, 28));
+        } else {
+          window.SoundFX.playDig(newlyRevealed.length);
+          this._spawnGrassParticles(newlyRevealed);
+        }
         this._updateGoogleEdgesAround(newlyRevealed);
         this._checkWin();
       }

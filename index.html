@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Classic Arcade Deck (12 Games)</title>
+  <title>Classic Arcade Deck (14 Games)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
 </head>
 <body>
   <div id="app">
@@ -37,6 +37,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
 
         <div class="deck-bar-right">
@@ -249,6 +251,34 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 13: PURR & BRUSH (ASMR) -->
+        <button id="card-purr-brush" class="game-card card-purr-brush" type="button" aria-label="Play Purr and Brush ASMR">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-purr-brush-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>PURR &amp; BRUSH</h2>
+              <span class="card-stat mono" id="menu-pb-best">FELT 00</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 14: STRETCH & SLAP (ASMR) -->
+        <button id="card-stretch-slap" class="game-card card-stretch-slap" type="button" aria-label="Play Stretch and Slap ASMR">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-stretch-slap-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>STRETCH &amp; SLAP</h2>
+              <span class="card-stat mono" id="menu-ss-best">POT 00</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -274,6 +304,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
 
         <div class="deck-bar-right">
@@ -381,6 +413,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
 
         <div class="deck-bar-right">
@@ -475,6 +509,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
 
         <div class="deck-bar-right">
@@ -581,6 +617,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
 
         <div class="deck-bar-right">
@@ -664,6 +702,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -718,6 +758,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fa-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -774,6 +816,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ln-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -830,6 +874,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -885,6 +931,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fi-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -939,6 +987,8 @@
           <button class="seg-btn active" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bl-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -993,6 +1043,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn active" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-tb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1047,6 +1099,8 @@
           <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
           <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
           <button class="seg-btn active" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
         </div>
         <div class="deck-bar-right"><button id="btn-hm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1084,6 +1138,89 @@
       </div>
     </section>
 
+
+    <!-- ==================== PURR & BRUSH (ASMR) SCREEN ==================== -->
+    <section id="screen-purr-brush" class="screen" aria-label="Purr and Brush Cat ASMR">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-pb-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn active" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-pb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Cat Grooming Tools">
+            <button id="btn-pb-brush" class="seg-btn active" type="button">BRUSH</button>
+            <button id="btn-pb-hand" class="seg-btn" type="button">HAND</button>
+            <button id="btn-pb-roller" class="seg-btn" type="button">ROLLER</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">COAT</span><span id="pb-coat-label" class="readout-val mono">ORANGE TABBY</span></div>
+          <div class="readout-box"><span class="readout-lbl">FELT</span><span id="pb-felt-label" class="readout-val mono">00</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-pb-next" class="hw-btn accent-outline" type="button">NEW CAT</button></div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="pb-canvas" aria-label="Purr and Brush Cat Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ==================== STRETCH & SLAP (ASMR) SCREEN ==================== -->
+    <section id="screen-stretch-slap" class="screen" aria-label="Stretch and Slap Noodle ASMR">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-ss-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn active" data-nav-target="stretch-slap" type="button">NOODLE</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-ss-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="readout-box"><span class="readout-lbl">ASMR</span><span class="readout-val mono">NOODLES</span></div>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">STRANDS</span><span id="ss-strands" class="readout-val mono">01</span></div>
+          <div class="readout-box"><span class="readout-lbl">BATCH</span><span id="ss-batch" class="readout-val mono">00</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-ss-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="ss-canvas" aria-label="Stretch and Slap Noodle Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
 
@@ -1107,9 +1244,9 @@
 
   </div>
 
-  <script src="./audio.js?v=8"></script>
+  <script src="./audio.js?v=14"></script>
   <script src="./modern-fx.js?v=13"></script>
-  <script src="./minesweeper.js?v=8"></script>
+  <script src="./minesweeper.js?v=14"></script>
   <script src="./manhole.js?v=13"></script>
   <script src="./chef.js?v=13"></script>
   <script src="./octopus.js?v=13"></script>
@@ -1121,6 +1258,8 @@
   <script src="./ball.js?v=13"></script>
   <script src="./turtle-bridge.js?v=13"></script>
   <script src="./helmet.js?v=13"></script>
-  <script src="./app.js?v=13"></script>
+  <script src="./purr-brush.js?v=14"></script>
+  <script src="./stretch-slap.js?v=14"></script>
+  <script src="./app.js?v=14"></script>
 </body>
 </html>
