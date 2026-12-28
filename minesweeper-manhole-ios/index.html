@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Classic Arcade Deck (22 Games)</title>
+  <title>Classic Arcade Deck (25 Games)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=21">
+  <link rel="stylesheet" href="./styles.css?v=22">
 </head>
 <body>
   <div id="app">
@@ -47,6 +47,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -400,6 +403,48 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 23: LANE RAGE -->
+        <button id="card-lane-rage" class="game-card card-lane-rage" type="button" aria-label="Play Lane Rage Highway Dodge">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-lane-rage-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>LANE RAGE</h2>
+              <span class="card-stat mono">3-LANE</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 24: BOOLETS vs ALIENS -->
+        <button id="card-boolets-aliens" class="game-card card-boolets-aliens" type="button" aria-label="Play Boolets vs Aliens">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-boolets-aliens-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>BOOLETS vs ALIENS</h2>
+              <span class="card-stat mono">SHMUP</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 25: HIGHWAY TO SPACE -->
+        <button id="card-highway-space" class="game-card card-highway-space" type="button" aria-label="Play Highway to Space Chaos Mashup">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-highway-space-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>HIGHWAY TO SPACE</h2>
+              <span class="card-stat mono">CHAOS</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -435,6 +480,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -552,6 +600,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -656,6 +707,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -772,6 +826,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
 
         <div class="deck-bar-right">
@@ -865,6 +922,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -929,6 +989,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fa-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -995,6 +1058,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ln-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1061,6 +1127,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1126,6 +1195,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fi-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1190,6 +1262,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bl-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1254,6 +1329,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-tb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1318,6 +1396,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-hm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1383,6 +1464,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1434,6 +1518,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ss-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1482,6 +1569,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ff-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1534,6 +1624,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vp-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1605,6 +1698,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-eg-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1671,6 +1767,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1737,6 +1836,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1809,6 +1911,9 @@
           <button class="seg-btn active" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ag-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1864,6 +1969,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn active" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-lm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1918,6 +2026,9 @@
           <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
           <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
           <button class="seg-btn active" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
         </div>
         <div class="deck-bar-right"><button id="btn-sb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1982,6 +2093,174 @@
       </div>
     </div>
 
+
+    <!-- ==================== LANE RAGE ==================== -->
+    <section id="screen-lane-rage" class="screen" aria-label="Lane Rage Highway Dodge">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-lr-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn active" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-lr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left"><button id="btn-lr-theme" class="hw-btn" type="button">SYNTH</button></div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">SCORE</span><span id="lr-score-val" class="readout-val mono">00000</span></div>
+          <div class="readout-box"><span class="readout-lbl">BEST</span><span id="lr-best-val" class="readout-val mono">00000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-lr-start" class="hw-btn primary" type="button">RACE</button></div>
+      </div>
+      <div class="arcade-vert-layout">
+        <div class="arcade-vert-stage">
+          <canvas id="lr-canvas" aria-label="Lane Rage Highway Canvas"></canvas>
+          <div id="lr-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="lr-overlay-msg">SNAP 3 LANES · GRAZE FOR COMBOS</p>
+            <button class="hw-btn primary mh-start-cta" type="button" onclick="document.getElementById('btn-lr-start').click()">START RACE</button>
+          </div></div>
+        </div>
+        <div class="arcade-vert-controls">
+          <button id="btn-lr-left" class="hw-btn" type="button">◀ LEFT</button>
+          <button id="btn-lr-right" class="hw-btn" type="button">RIGHT ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BOOLETS vs ALIENS ==================== -->
+    <section id="screen-boolets-aliens" class="screen" aria-label="Boolets vs Aliens">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-ba-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn active" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-ba-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left"><div class="readout-box"><span class="readout-lbl">LIVES</span><span id="ba-lives-val" class="readout-val mono">♥♥♥</span></div></div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">SCORE</span><span id="ba-score-val" class="readout-val mono">000000</span></div>
+          <div class="readout-box"><span class="readout-lbl">EMP</span><span id="ba-emp-val" class="readout-val mono">40%</span></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-ba-emp" class="hw-btn" type="button">EMP</button>
+          <button id="btn-ba-start" class="hw-btn primary" type="button">PLAY</button>
+        </div>
+      </div>
+      <div class="arcade-vert-layout">
+        <div class="arcade-vert-stage">
+          <canvas id="ba-canvas" aria-label="Boolets vs Aliens Canvas"></canvas>
+          <div id="ba-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="ba-overlay-msg">DRAG OR WASD · GRAZE TO CHARGE EMP</p>
+            <button class="hw-btn primary mh-start-cta" type="button" onclick="document.getElementById('btn-ba-start').click()">LAUNCH</button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HIGHWAY TO SPACE ==================== -->
+    <section id="screen-highway-space" class="screen" aria-label="Highway to Space Chaos Mashup">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-hs-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+          <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
+          <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
+          <button class="seg-btn active" data-nav-target="highway-space" type="button">CHAOS</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-hs-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left"><button id="btn-hs-emp" class="hw-btn" type="button">EMP 35%</button></div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">SCORE</span><span id="hs-score-val" class="readout-val mono">00000</span></div>
+          <div class="readout-box"><span class="readout-lbl">BEST</span><span id="hs-best-val" class="readout-val mono">00000</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-hs-start" class="hw-btn primary" type="button">GO</button></div>
+      </div>
+      <div class="arcade-vert-layout">
+        <div class="arcade-vert-stage">
+          <canvas id="hs-canvas" aria-label="Highway to Space Canvas"></canvas>
+          <div id="hs-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
+            <p id="hs-overlay-msg">DODGE BARRIERS &amp; SHOOT ALIENS!</p>
+            <button class="hw-btn primary mh-start-cta" type="button" onclick="document.getElementById('btn-hs-start').click()">IGNITION</button>
+          </div></div>
+        </div>
+        <div class="arcade-vert-controls">
+          <button id="btn-hs-left" class="hw-btn" type="button">◀ LEFT</button>
+          <button id="btn-hs-right" class="hw-btn" type="button">RIGHT ▶</button>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
 
@@ -2006,7 +2285,7 @@
   </div>
 
   <script src="./audio.js?v=14"></script>
-  <script src="./currency.js?v=21"></script>
+  <script src="./currency.js?v=22"></script>
   <script src="./modern-fx.js?v=18"></script>
   <script src="./minesweeper.js?v=14"></script>
   <script src="./manhole.js?v=13"></script>
@@ -2024,7 +2303,7 @@
   <script src="./flagman.js?v=18"></script>
   <script src="./bishi-bashi.js?v=19"></script>
   <script src="./agri-art.js?v=19"></script>
-  <script src="./agriculture.js?v=21"></script>
+  <script src="./agriculture.js?v=22"></script>
   <script src="./lawn-art.js?v=19"></script>
   <script src="./lawn-mowing.js?v=21"></script>
   <script src="./snow-box.js?v=19"></script>
@@ -2032,6 +2311,9 @@
   <script src="./stretch-slap.js?v=18"></script>
   <script src="./frost-fog.js?v=16"></script>
   <script src="./velvet-putty.js?v=17"></script>
-  <script src="./app.js?v=20"></script>
+  <script src="./lane-rage.js?v=22"></script>
+  <script src="./boolets-aliens.js?v=22"></script>
+  <script src="./highway-space.js?v=22"></script>
+  <script src="./app.js?v=22"></script>
 </body>
 </html>

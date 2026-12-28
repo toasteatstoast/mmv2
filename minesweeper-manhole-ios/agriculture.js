@@ -1173,26 +1173,34 @@
           this._drawFallbackSoil(ctx, r.x, r.y, r.w, r.h, p.moisture, hover);
         }
 
-        // Crop sprite
+        // Crop sprite — render a dense 3-plant cluster per plot so crops touch lushly!
         if (p.cropId) {
           const ripe = p.progress >= 1;
           const sway = ripe ? Math.sin(this.time * 4.2 + i) * 0.05 : 0;
           const scaleBump = 1 + p.bounce * 0.16 + (ripe ? Math.sin(this.time * 3.5 + i * 0.8) * 0.04 : 0);
-          const cropSize = Math.min(r.w, r.h) * 1.14 * scaleBump;
+          const cropSize = Math.min(r.w, r.h) * 0.92 * scaleBump;
+          const offsets = [
+            { dx: -r.w * 0.24, dy: r.h * 0.10, sc: 0.82 },
+            { dx:  r.w * 0.24, dy: r.h * 0.10, sc: 0.82 },
+            { dx:  0,          dy: r.h * 0.02, sc: 1.04 }
+          ];
 
-          ctx.save();
-          ctx.translate(r.cx, r.cy + r.h * 0.06);
-          ctx.rotate(sway);
-          if (window.AgriArt && typeof window.AgriArt.drawCrop === 'function') {
-            try {
-              window.AgriArt.drawCrop(ctx, p.cropId, p.progress, 0, 0, cropSize, this.time);
-            } catch (_) {
-              this._drawFallbackCrop(ctx, p.cropId, p.progress, 0, 0, cropSize * 0.7);
+          for (let oi = 0; oi < offsets.length; oi++) {
+            const off = offsets[oi];
+            ctx.save();
+            ctx.translate(r.cx + off.dx, r.cy + off.dy);
+            ctx.rotate(sway * (oi === 2 ? 1 : -0.7));
+            if (window.AgriArt && typeof window.AgriArt.drawCrop === 'function') {
+              try {
+                window.AgriArt.drawCrop(ctx, p.cropId, p.progress, 0, 0, cropSize * off.sc, this.time + oi * 0.4);
+              } catch (_) {
+                this._drawFallbackCrop(ctx, p.cropId, p.progress, 0, 0, cropSize * off.sc * 0.7);
+              }
+            } else {
+              this._drawFallbackCrop(ctx, p.cropId, p.progress, 0, 0, cropSize * off.sc * 0.7);
             }
-          } else {
-            this._drawFallbackCrop(ctx, p.cropId, p.progress, 0, 0, cropSize * 0.7);
+            ctx.restore();
           }
-          ctx.restore();
 
           // Ripe sparkle ring or compact growth progress bar
           if (ripe) {

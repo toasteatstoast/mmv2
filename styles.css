@@ -3108,3 +3108,63 @@ html[data-visual-style="modern"] .mh-lcd-bezel {
     font-size: 0.62rem;
   }
 }
+
+/* ==========================================================================
+   V22: Lane Rage, Boolets vs Aliens & Highway to Space Layouts
+   ========================================================================== */
+#lr-canvas,
+#ba-canvas,
+#hs-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.arcade-vert-layout {
+  flex: 1 1 0;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.arcade-vert-stage {
+  flex: 1 1 0;
+  min-height: 180px;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 4px;
+  background: #070516;
+}
+
+.arcade-vert-controls {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.arcade-vert-controls.cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.arcade-vert-controls .hw-btn {
+  height: 46px;
+  font-size: 0.8rem;
+}

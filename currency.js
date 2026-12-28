@@ -33,7 +33,20 @@
     { id: 'lawn_tip_jar', name: 'LAWN TIP JAR', game: 'lawn-mowing', cost: 40, repeatable: true, desc: '+5¢ extra tip per mowed yard' },
     { id: 'snow_scoop_pro', name: 'SNOW SCOOP +', game: 'snow-box', cost: 35, repeatable: true, desc: '+2 extra snow per shovel swipe' },
     { id: 'revive_bundle', name: 'REVIVE +3 PACK', game: 'global', cost: 60, repeatable: true, desc: 'Stock 3 extra revive charges' },
-    { id: 'mystery_crate', name: 'LUCKY CRATE', game: 'global', cost: 25, repeatable: true, desc: 'Roll 10¢–65¢ instant coin payout!' }
+    { id: 'mystery_crate', name: 'LUCKY CRATE', game: 'global', cost: 25, repeatable: true, desc: 'Roll 10¢–65¢ instant coin payout!' },
+    // v22 Expanded Marketplace (Arcade, Space, ASMR & Prestige)
+    { id: 'nitro_tank', name: 'NITRO TANK', game: 'global', cost: 45, desc: 'Unlocks longer boost trails in Lane Rage' },
+    { id: 'graze_magnet', name: 'GRAZE AMP', game: 'global', cost: 55, repeatable: true, desc: '+10% near-miss combo bonus' },
+    { id: 'plasma_core', name: 'PLASMA CORE', game: 'global', cost: 70, desc: 'Longer weapon power-ups in Boolets' },
+    { id: 'emp_capacitor', name: 'EMP CAPACITOR', game: 'global', cost: 65, repeatable: true, desc: 'Faster EMP charge from grazing bullets' },
+    { id: 'wingman_chip', name: 'WINGMAN CHIP', game: 'global', cost: 80, desc: 'Longer twin drone escort duration' },
+    { id: 'cosmic_hull', name: 'COSMIC HULL', game: 'global', cost: 90, desc: 'Reinforced Highway to Space plating' },
+    { id: 'coin_rain', name: 'COIN SHOWER', game: 'global', cost: 50, repeatable: true, desc: 'Instant gamble: win 20¢–140¢!' },
+    { id: 'cat_nip', name: 'COZY CATNIP', game: 'global', cost: 35, repeatable: true, desc: 'Extra bliss & purr boost in Purr & Brush' },
+    { id: 'artisan_flour', name: 'ARTISAN FLOUR', game: 'global', cost: 40, repeatable: true, desc: 'Extra flour puffs in Stretch & Slap' },
+    { id: 'defrost_pro', name: 'DEFROST PRO', game: 'global', cost: 45, desc: 'Faster heater vent in Frost & Fog' },
+    { id: 'silicone_mat', name: 'SLIDE MAT', game: 'global', cost: 40, desc: 'Low-friction surface for Velvet Putty' },
+    { id: 'mega_sprinkler', name: 'MEGA SPRINKLER', game: 'agriculture', cost: 110, repeatable: true, desc: '+25% faster farm auto-moisture' }
   ];
 
   const GAME_META = {
@@ -60,7 +73,19 @@
     lawn_tip_jar: '🫙',
     snow_scoop_pro: '🪣',
     revive_bundle: '🎟️',
-    mystery_crate: '🎁'
+    mystery_crate: '🎁',
+    nitro_tank: '🏎️',
+    graze_magnet: '⚡',
+    plasma_core: '🔮',
+    emp_capacitor: '💥',
+    wingman_chip: '🛸',
+    cosmic_hull: '🛡️',
+    coin_rain: '🌧️',
+    cat_nip: '🐱',
+    artisan_flour: '🍜',
+    defrost_pro: '🌡️',
+    silicone_mat: '🫧',
+    mega_sprinkler: '💦'
   };
 
   /* -------------------- Storage Helpers -------------------- */
@@ -305,6 +330,9 @@
       if (id === 'mystery_crate') {
         const win = 10 + Math.floor(Math.random() * 56);
         add(win, 'mystery-crate');
+      } else if (id === 'coin_rain') {
+        const win = 20 + Math.floor(Math.random() * 121);
+        add(win, 'coin-rain');
       } else if (id === 'revive_bundle') {
         addStack('revive_charges', 3);
       }

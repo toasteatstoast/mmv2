@@ -30,6 +30,9 @@
   const screenAgriculture = document.getElementById('screen-agriculture');
   const screenLawnMowing = document.getElementById('screen-lawn-mowing');
   const screenSnowBox = document.getElementById('screen-snow-box');
+  const screenLaneRage = document.getElementById('screen-lane-rage');
+  const screenBooletsAliens = document.getElementById('screen-boolets-aliens');
+  const screenHighwaySpace = document.getElementById('screen-highway-space');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shopModal = document.getElementById('shop-modal');
@@ -64,6 +67,9 @@
   const agriculture = new window.AgricultureGame();
   const lawnMowing = new window.LawnMowingGame();
   const snowBox = new window.SnowBoxGame();
+  const laneRage = new window.LaneRageGame();
+  const booletsAliens = new window.BooletsAliensGame();
+  const highwaySpace = new window.HighwaySpaceGame();
 
   const ALL_GAMES = {
     minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
@@ -71,7 +77,8 @@
     egg, flagman, 'bishi-bashi': bishiBashi,
     'purr-brush': purrBrush, 'stretch-slap': stretchSlap,
     'frost-fog': frostFog, 'velvet-putty': velvetPutty,
-    agriculture, 'lawn-mowing': lawnMowing, 'snow-box': snowBox
+    agriculture, 'lawn-mowing': lawnMowing, 'snow-box': snowBox,
+    'lane-rage': laneRage, 'boolets-aliens': booletsAliens, 'highway-space': highwaySpace
   };
   const ALL_SCREENS = {
     menu: screenMenu,
@@ -96,7 +103,10 @@
     'velvet-putty': screenVelvetPutty,
     agriculture: screenAgriculture,
     'lawn-mowing': screenLawnMowing,
-    'snow-box': screenSnowBox
+    'snow-box': screenSnowBox,
+    'lane-rage': screenLaneRage,
+    'boolets-aliens': screenBooletsAliens,
+    'highway-space': screenHighwaySpace
   };
 
   let activeScreen = 'menu';
@@ -144,7 +154,7 @@
       try { chef.setStyle(isModern ? 'modern' : 'classic'); } catch (_) {}
     }
     // Re-render all menu previews and active game canvas immediately
-    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box'].forEach((k) => {
+    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box', 'lane-rage', 'boolets-aliens', 'highway-space'].forEach((k) => {
       if (ALL_GAMES[k] && ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
     });
     if (activeScreen !== 'menu' && ALL_GAMES[activeScreen] && ALL_GAMES[activeScreen]._render) {
@@ -199,7 +209,7 @@
     } else {
       window.SoundFX.stopMusic();
       updateMenuStats();
-      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box'].forEach((k) => {
+      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box', 'lane-rage', 'boolets-aliens', 'highway-space'].forEach((k) => {
         if (ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
       });
     }
@@ -431,7 +441,10 @@
     ['card-velvet-putty', 'velvet-putty'],
     ['card-agriculture', 'agriculture'],
     ['card-lawn-mowing', 'lawn-mowing'],
-    ['card-snow-box', 'snow-box']
+    ['card-snow-box', 'snow-box'],
+    ['card-lane-rage', 'lane-rage'],
+    ['card-boolets-aliens', 'boolets-aliens'],
+    ['card-highway-space', 'highway-space']
   ].forEach(([id, screen]) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
@@ -498,6 +511,12 @@
   if (lmHome) lmHome.addEventListener('click', () => showScreen('menu'));
   const sbHome = document.getElementById('btn-sb-home');
   if (sbHome) sbHome.addEventListener('click', () => showScreen('menu'));
+  const lrHome = document.getElementById('btn-lr-home');
+  if (lrHome) lrHome.addEventListener('click', () => showScreen('menu'));
+  const baHome = document.getElementById('btn-ba-home');
+  if (baHome) baHome.addEventListener('click', () => showScreen('menu'));
+  const hsHome = document.getElementById('btn-hs-home');
+  if (hsHome) hsHome.addEventListener('click', () => showScreen('menu'));
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
