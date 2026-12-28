@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#181A1D">
+  <title>Arcade Deck — Multiplayer &amp; Mosaic Hub</title>
+  <link rel="stylesheet" href="./styles.css?v=22">
+  <link rel="stylesheet" href="./mp/mp.css?v=23">
+</head>
+<body>
+  <div id="app" style="display:flex;flex-direction:column;height:100dvh;overflow:hidden;">
+
+    <header class="deck-topbar">
+      <div class="deck-bar-left" style="display:flex;align-items:center;gap:8px;">
+        <a href="./index.html" class="hw-btn" style="text-decoration:none;display:inline-flex;align-items:center;">DECK</a>
+        <h1 class="deck-wordmark" style="font-size:0.92rem;">MP &amp; MOSAIC</h1>
+      </div>
+      <div class="deck-bar-right" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+        <span id="mp-status-badge" class="mp-badge">LOCAL SOLO</span>
+        <span id="mp-player-count" class="mp-badge">1P</span>
+        <select id="mp-theme" class="hw-select" aria-label="Hardware Theme">
+          <option value="matte">MATTE</option>
+          <option value="amber">AMBER CRT</option>
+          <option value="phosphor">PHOSPHOR</option>
+          <option value="graphite">GRAPHITE</option>
+          <option value="paper">PAPER</option>
+        </select>
+        <button id="mp-mute" class="hw-btn" type="button">SFX</button>
+      </div>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section id="view-lobby" class="mp-view active" aria-label="Multiplayer Lobby">
+      <div class="mp-lobby">
+
+        <div class="mp-panel">
+          <div class="mp-panel-row">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button id="btn-host-room" class="hw-btn primary" type="button">HOST ROOM</button>
+              <input id="mp-code-input" class="mp-code-input" maxlength="4" placeholder="CODE" aria-label="Room Code">
+              <button id="btn-join-room" class="hw-btn" type="button">JOIN</button>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="btn-sim-tab" class="hw-btn" type="button" title="Open a linked simulated 2nd screen tab">+ SIM SCREEN</button>
+              <button id="btn-open-cal" class="hw-btn" type="button">SWIPE-TO-LINK</button>
+              <button id="btn-leave-room" class="hw-btn" type="button">SOLO</button>
+            </div>
+          </div>
+
+          <div id="mp-qr-box" class="mp-qr-box" style="display:none;">
+            <img id="mp-qr-img" class="mp-qr-img" alt="Scan to join room">
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:180px;">
+              <div style="font-family:var(--font-mono);font-size:1.15rem;font-weight:900;color:var(--accent);" id="mp-room-code-display">----</div>
+              <div id="mp-join-url" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);word-break:break-all;"></div>
+              <button id="btn-copy-link" class="hw-btn" style="align-self:flex-start;margin-top:2px;" type="button">COPY LINK</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mp-game-grid" class="mp-grid"></div>
+      </div>
+    </section>
+
+    <!-- MOSAIC CALIBRATION VIEW -->
+    <section id="view-cal" class="mp-view" aria-label="Mosaic Screen Calibration">
+      <div class="mp-lobby">
+        <div class="mp-panel">
+          <div class="mp-panel-row">
+            <strong>SWIPE-TO-LINK CALIBRATION</strong>
+            <button id="btn-cal-back" class="hw-btn" type="button">BACK</button>
+          </div>
+          <p style="margin:0;font-size:0.78rem;color:var(--muted);">
+            Place phones side-by-side and swipe straight across from Phone A's right edge into Phone B's left edge.
+          </p>
+          <div id="cal-swipe-pad" class="mosaic-pad">SWIPE LEFT → RIGHT ACROSS SCREEN BOUNDARY</div>
+          <div id="cal-info" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent);font-weight:800;">
+            SLOT 0 / 1 · Y-OFF 0 · BEZEL 0.04
+          </div>
+          <div class="mp-panel-row">
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button id="cal-slot-minus" class="hw-btn" type="button">SLOT -</button>
+              <button id="cal-slot-plus" class="hw-btn" type="button">SLOT +</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--muted);">
+              BEZEL GAP
+              <input id="cal-bezel-slider" type="range" min="0" max="0.22" step="0.01" value="0.04">
+            </label>
+            <button id="cal-test-dot" class="hw-btn primary" type="button">SEND TEST DOT</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE GAME VIEW -->
+    <section id="view-game" class="mp-view" aria-label="Active Multiplayer Game">
+      <div class="mp-panel-row" style="padding:6px 10px;background:var(--deck);border-bottom:1px solid var(--border);gap:6px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="btn-game-back" class="hw-btn" style="height:28px;font-size:11px;" type="button">HUB</button>
+          <strong id="mp-game-title" style="font-size:0.84rem;letter-spacing:0.06em;">GAME</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.78rem;">
+          <span id="mp-game-status" style="color:var(--muted);font-weight:800;">READY</span>
+          <span id="mp-game-score" style="color:var(--accent);font-weight:900;">—</span>
+          <button id="btn-game-reset" class="hw-btn" style="height:28px;font-size:11px;" type="button">RESET</button>
+        </div>
+      </div>
+      <div id="mp-game-mount" style="flex:1 1 0;min-height:0;display:flex;flex-direction:column;overflow:hidden;"></div>
+    </section>
+
+  </div>
+
+  <!-- External CDN deps (static, zero backend) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <!-- Core Multiplayer & Mosaic Modules -->
+  <script src="./mp/mp-audio.js?v=23"></script>
+  <script src="./mp/peer-net.js?v=23"></script>
+  <script src="./mp/mosaic-cal.js?v=23"></script>
+  <script src="./mp/chess-engine.js?v=23"></script>
+
+  <!-- 7 Multiplayer / Mosaic Games -->
+  <script src="./mp/games/mosaic-fishing.js?v=23"></script>
+  <script src="./mp/games/mosaic-pong.js?v=23"></script>
+  <script src="./mp/games/mosaic-tennis.js?v=23"></script>
+  <script src="./mp/games/chess-2d.js?v=23"></script>
+  <script src="./mp/games/chess-3d.js?v=23"></script>
+  <script src="./mp/games/air-hockey.js?v=23"></script>
+  <script src="./mp/games/connect-4.js?v=23"></script>
+
+  <!-- Hub Controller -->
+  <script src="./mp/mp-app.js?v=23"></script>
+</body>
+</html>

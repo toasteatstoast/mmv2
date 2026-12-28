@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Multiplayer & Mosaic Mode Hub Styles (Matches mmv2 matte retro hardware)
+   ========================================================================== */
+.mp-view { display: none; flex: 1 1 0; min-height: 0; flex-direction: column; overflow: hidden; }
+.mp-view.active { display: flex; }
+
+.mp-lobby {
+  flex: 1 1 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 12px; display: flex; flex-direction: column; gap: 12px; max-width: 1180px; width: 100%; margin: 0 auto;
+}
+
+.mp-panel {
+  background: var(--deck); border: 1px solid var(--border); border-radius: 4px; padding: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.mp-panel-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px; justify-content: space-between;
+}
+.mp-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 3px;
+  background: var(--well); border: 1px solid var(--border-strong); font-size: 0.72rem; font-weight: 800;
+}
+.mp-badge.ok { border-color: var(--safe); color: #6ee7b7; }
+.mp-badge.warn { border-color: var(--accent); color: var(--accent); }
+.mp-code-input {
+  width: 92px; height: 34px; background: var(--well); border: 1px solid var(--border-strong); border-radius: 3px;
+  color: var(--accent); font-family: var(--font-mono); font-size: 0.95rem; font-weight: 900; text-align: center;
+  text-transform: uppercase; letter-spacing: 0.16em;
+}
+.mp-qr-box {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: var(--well); border: 1px solid var(--border); border-radius: 3px; padding: 10px;
+}
+.mp-qr-img { width: 92px; height: 92px; background: #fff; padding: 4px; border-radius: 2px; display: block; }
+.mp-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+}
+.mp-game-card {
+  background: var(--deck); border: 2px solid var(--border); border-radius: 4px; padding: 12px;
+  color: var(--text); text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+}
+.mp-game-card:hover { border-color: var(--accent); }
+.mp-game-card h3 { margin: 0; font-size: 0.92rem; letter-spacing: 0.06em; }
+.mp-game-card p { margin: 0; font-size: 0.74rem; color: var(--muted); line-height: 1.35; }
+.mp-game-tag {
+  font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; color: var(--accent);
+}
+
+/* Mosaic Calibration Swipe Pad */
+.mosaic-pad {
+  position: relative; width: 100%; height: 150px; background: var(--well);
+  border: 2px dashed var(--accent); border-radius: 4px; touch-action: none;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  color: var(--muted); font-size: 0.78rem; font-weight: 700; overflow: hidden;
+}
+.mosaic-canvas-wrap {
+  flex: 1 1 0; min-height: 0; width: 100%; position: relative; background: var(--well);
+  overflow: hidden; touch-action: none; user-select: none;
+}
+.mosaic-canvas-wrap canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none;
+}
+
+/* Chess 2D & Connect 4 responsive board layouts */
+.mp-board-stage {
+  flex: 1 1 0; min-height: 0; width: 100%; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; padding: 10px; gap: 8px; overflow-y: auto; background: var(--well);
+}
+.chess-board-2d {
+  display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+  width: min(92vw, 66vh, 460px); aspect-ratio: 1 / 1;
+  border: 3px solid var(--border-strong); user-select: none; touch-action: none;
+}
+.chess-sq {
+  display: flex; align-items: center; justify-content: center; font-size: clamp(22px, 6.2vw, 44px);
+  position: relative; cursor: pointer; line-height: 1;
+}
+.chess-sq.light { background: #e8e2d0; color: #15171a; }
+.chess-sq.dark  { background: #7b9374; color: #15171a; }
+.chess-sq.sel   { box-shadow: inset 0 0 0 3px #F5B700; }
+.chess-sq.last  { background-color: #d6c96e; }
+.chess-sq.check { box-shadow: inset 0 0 0 4px #DC3E36; }
+.chess-sq.legal::after {
+  content: ""; position: absolute; width: 28%; height: 28%; border-radius: 50%; background: rgba(245,183,0,0.75);
+}
+.chess-piece-w { color: #ffffff; text-shadow: 0 1px 2px #000, 0 0 2px #000; }
+.chess-piece-b { color: #181a1d; text-shadow: 0 0 1px rgba(255,255,255,0.45); }
+.mp-clocks { display: flex; gap: 8px; font-family: var(--font-mono); font-size: 0.9rem; font-weight: 800; }
+.mp-clock { padding: 4px 10px; background: var(--deck); border: 1px solid var(--border); border-radius: 3px; }
+.mp-clock.active { border-color: var(--accent); color: var(--accent); }
+.mp-movelist {
+  max-width: 460px; width: 100%; max-height: 58px; overflow-y: auto; font-family: var(--font-mono);
+  font-size: 0.72rem; color: var(--muted); background: var(--deck); border: 1px solid var(--border);
+  border-radius: 3px; padding: 6px 8px;
+}
+
+.c4-board {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 8px;
+  background: #1d4ed8; border: 3px solid #1e3a8a; border-radius: 6px;
+  width: min(94vw, 66vh, 460px); aspect-ratio: 7 / 6;
+}
+.c4-cell {
+  border-radius: 50%; background: var(--well); box-shadow: inset 0 2px 5px rgba(0,0,0,0.65);
+  cursor: pointer; transition: background 0.12s ease;
+}
+.c4-cell.p1 { background: radial-gradient(circle at 35% 35%, #fca5a5, #dc2626); }
+.c4-cell.p2 { background: radial-gradient(circle at 35% 35%, #fef08a, #eab308); }
+.c4-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 12px #facc15; }
