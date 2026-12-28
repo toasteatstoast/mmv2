@@ -492,6 +492,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('octopus', ctx, st)) return;
       // 1. Reflective brushed LCD backing
       const grad = ctx.createLinearGradient(0, 0, VW, VH);
       grad.addColorStop(0, LCD_BG_TOP);

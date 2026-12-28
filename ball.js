@@ -330,6 +330,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('ball', ctx, st)) return;
       // Classic warm beige/tan Ball LCD backing
       const g = ctx.createLinearGradient(0, 0, VW, VH);
       g.addColorStop(0, '#dfd4b5'); g.addColorStop(1, '#c3b694');

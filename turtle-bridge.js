@@ -318,6 +318,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('turtle-bridge', ctx, st)) return;
       // Sky
       ctx.fillStyle = '#b9cbd6';
       ctx.fillRect(0, 0, VW, 178);

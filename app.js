@@ -24,6 +24,7 @@
   const installBtn = document.getElementById('btn-install-help');
   const shakeBtn = document.getElementById('btn-shake');
   const suiteThemeSel = document.getElementById('suite-theme');
+  const globalStyleBtn = document.getElementById('btn-global-style');
   const toastEl = document.getElementById('suite-toast');
   const metaTheme = document.getElementById('meta-theme-color');
 
@@ -92,6 +93,35 @@
   if (suiteThemeSel) {
     suiteThemeSel.addEventListener('change', () => applySuiteTheme(suiteThemeSel.value));
   }
+
+  /* ---------------- GLOBAL MODERN 2.5D / CLASSIC LCD TOGGLE ---------------- */
+  function syncVisualStyle() {
+    const isModern = !!(window.ModernFX && window.ModernFX.isModern());
+    if (globalStyleBtn) {
+      globalStyleBtn.textContent = isModern ? '2.5D' : 'LCD';
+      globalStyleBtn.classList.toggle('primary', isModern);
+    }
+    // Sync Chef's style if present
+    if (chef && typeof chef.setStyle === 'function') {
+      try { chef.setStyle(isModern ? 'modern' : 'classic'); } catch (_) {}
+    }
+    // Re-render all menu previews and active game canvas immediately
+    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet'].forEach((k) => {
+      if (ALL_GAMES[k] && ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
+    });
+    if (activeScreen !== 'menu' && ALL_GAMES[activeScreen] && ALL_GAMES[activeScreen]._render) {
+      ALL_GAMES[activeScreen]._render();
+    }
+  }
+  if (globalStyleBtn && window.ModernFX) {
+    globalStyleBtn.addEventListener('click', () => {
+      window.SoundFX.unlock();
+      window.ModernFX.toggle();
+      showToast(window.ModernFX.isModern() ? 'MODERN 2.5D' : 'CLASSIC LCD');
+    });
+    window.ModernFX.onChange(syncVisualStyle);
+  }
+  syncVisualStyle();
 
   /* ---------------- AUDIO UNLOCK & SYNC ---------------- */
   const unlockOnce = () => {

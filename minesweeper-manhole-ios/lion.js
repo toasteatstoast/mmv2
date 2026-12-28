@@ -301,6 +301,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('lion', ctx, st)) return;
       const g = ctx.createLinearGradient(0, 0, VW, VH);
       g.addColorStop(0, '#c0ccc2'); g.addColorStop(1, '#98a69b');
       ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);

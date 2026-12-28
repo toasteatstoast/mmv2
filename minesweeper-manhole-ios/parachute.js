@@ -313,6 +313,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('parachute', ctx, st)) return;
       // LCD backing
       const g = ctx.createLinearGradient(0, 0, VW, VH);
       g.addColorStop(0, '#c2cec4'); g.addColorStop(1, '#98a69b');

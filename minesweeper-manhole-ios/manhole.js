@@ -581,6 +581,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('manhole', ctx, st)) return;
       // 1. Printed Gold-Series Color Overlay: Pink Brick Walkways + Blue Sewer Ripples
       this._drawBackgroundOverlay(ctx);
 

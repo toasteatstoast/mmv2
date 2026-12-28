@@ -292,6 +292,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('fire-attack', ctx, st)) return;
       // Blue desert sky + white clouds
       ctx.fillStyle = '#7ec5d8'; ctx.fillRect(0, 0, VW, VH);
       ctx.fillStyle = 'rgba(255,255,255,0.6)';

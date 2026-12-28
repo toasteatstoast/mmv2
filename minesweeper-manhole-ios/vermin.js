@@ -303,6 +303,7 @@
     }
 
     _drawScene(ctx, st) {
+      if (window.ModernFX && window.ModernFX.draw('vermin', ctx, st)) return;
       // Classic Silver Series LCD backing
       const g = ctx.createLinearGradient(0, 0, VW, VH);
       g.addColorStop(0, '#c8d3cf'); g.addColorStop(1, '#9ca8a4');
