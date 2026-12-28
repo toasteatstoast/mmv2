@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Classic Arcade Deck (19 Games)</title>
+  <title>Classic Arcade Deck (22 Games)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=18">
+  <link rel="stylesheet" href="./styles.css?v=19">
 </head>
 <body>
   <div id="app">
@@ -44,9 +44,13 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
 
         <div class="deck-bar-right">
+          <button id="btn-suite-shop" class="hw-btn coins-pill" type="button" title="Upgrade Shop" aria-label="Open Upgrade Shop">&#129689; <span id="suite-coins-val" class="coins-val mono">50</span></button>
           <button id="btn-global-style" class="hw-btn primary" type="button" title="Toggle Modern 2.5D / Classic LCD Style">2.5D</button>
           <select id="suite-theme" class="hw-select" aria-label="Hardware Theme" title="UI Color Theme">
             <option value="matte">MATTE</option>
@@ -354,6 +358,48 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 20: AGRICULTURE -->
+        <button id="card-agriculture" class="game-card card-agriculture" type="button" aria-label="Play Agriculture Farm">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-agriculture-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>AGRICULTURE</h2>
+              <span class="card-stat mono" id="menu-ag-best">LV 01</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 21: LAWN MOWING -->
+        <button id="card-lawn-mowing" class="game-card card-lawn-mowing" type="button" aria-label="Play Lawn Mowing">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-lawn-mowing-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>LAWN MOWING</h2>
+              <span class="card-stat mono" id="menu-lm-best">JOB 00</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 22: SNOW BOX -->
+        <button id="card-snow-box" class="game-card card-snow-box" type="button" aria-label="Play Snow Box">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-snow-box-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>SNOW BOX</h2>
+              <span class="card-stat mono" id="menu-sb-best">SNOW 0</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -386,6 +432,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
 
         <div class="deck-bar-right">
@@ -500,6 +549,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
 
         <div class="deck-bar-right">
@@ -601,6 +653,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
 
         <div class="deck-bar-right">
@@ -714,6 +769,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
 
         <div class="deck-bar-right">
@@ -804,6 +862,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -865,6 +926,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fa-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -928,6 +992,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ln-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -991,6 +1058,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1053,6 +1123,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fi-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1114,6 +1187,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bl-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1175,6 +1251,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-tb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1236,6 +1315,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-hm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1298,6 +1380,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1346,6 +1431,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ss-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1391,6 +1479,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ff-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1440,6 +1531,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vp-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1508,6 +1602,9 @@
           <button class="seg-btn active" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-eg-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1571,6 +1668,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn active" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1634,6 +1734,9 @@
           <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
           <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
           <button class="seg-btn active" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1652,7 +1755,7 @@
         <div class="hud-right"><button id="btn-bb-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
       </div>
       <div class="bb-console-layout">
-        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+        <div class="mh-screen-frame bb-stage-frame"><div class="mh-lcd-bezel">
           <canvas id="bb-canvas" aria-label="Bishi Bashi Special Arcade Screen"></canvas>
           <div id="bb-start-overlay" class="mh-start-overlay"><div class="mh-overlay-pill">
             <p id="bb-overlay-msg">10 ICONIC 3-BUTTON MICROGAMES — SLAM RED, GREEN, BLUE!</p>
@@ -1678,6 +1781,192 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== AGRICULTURE SCREEN ==================== -->
+    <section id="screen-agriculture" class="screen" aria-label="Agriculture Farm">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-ag-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn active" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-ag-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Farm Tools">
+            <button id="btn-ag-plant" class="seg-btn active" type="button">PLANT</button>
+            <button id="btn-ag-water" class="seg-btn" type="button">WATER</button>
+            <button id="btn-ag-harvest" class="seg-btn" type="button">HARVEST</button>
+          </div>
+          <select id="ag-crop-select" class="hw-select" aria-label="Select Crop"></select>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">LV</span><span id="ag-level-val" class="readout-val mono">1</span></div>
+          <div class="readout-box"><span class="readout-lbl">COINS</span><span id="ag-coins-val" class="readout-val mono coins-val">50</span></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-ag-log" class="hw-btn" type="button">LOG</button>
+          <button id="btn-ag-reset" class="hw-btn accent-outline" type="button">RESET</button>
+        </div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="ag-canvas" aria-label="Agriculture Farm Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ==================== LAWN MOWING SCREEN ==================== -->
+    <section id="screen-lawn-mowing" class="screen" aria-label="Lawn Mowing Simulation">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-lm-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn active" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn" data-nav-target="snow-box" type="button">SNOW</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-lm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Lawn Tools">
+            <button id="btn-lm-mow" class="seg-btn active" type="button">MOW</button>
+            <button id="btn-lm-litter" class="seg-btn" type="button">LITTER</button>
+          </div>
+          <select id="lm-yard-select" class="hw-select" aria-label="Select Yard"></select>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">CUT</span><span id="lm-pct-val" class="readout-val mono">0%</span></div>
+          <div class="readout-box"><span class="readout-lbl">LITTER</span><span id="lm-litter-val" class="readout-val mono">0/0</span></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-lm-next" class="hw-btn" type="button">NEXT</button>
+          <button id="btn-lm-reset" class="hw-btn accent-outline" type="button">RESET</button>
+        </div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="lm-canvas" aria-label="Lawn Mowing Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ==================== SNOW BOX SCREEN ==================== -->
+    <section id="screen-snow-box" class="screen" aria-label="Snow Box Removal and Sandbox">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-sb-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+          <button class="seg-btn" data-nav-target="egg" type="button">EGG</button>
+          <button class="seg-btn" data-nav-target="flagman" type="button">FLAGMAN</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn" data-nav-target="lawn-mowing" type="button">LAWN</button>
+          <button class="seg-btn active" data-nav-target="snow-box" type="button">SNOW</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-sb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Snow Box Mode">
+            <button id="btn-sb-shovel" class="seg-btn active" type="button">SHOVEL</button>
+            <button id="btn-sb-sandbox" class="seg-btn" type="button">SANDBOX</button>
+          </div>
+          <select id="sb-item-select" class="hw-select" aria-label="Sandbox Object"></select>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">SNOW</span><span id="sb-snow-val" class="readout-val mono">0</span></div>
+          <div class="readout-box"><span class="readout-lbl">CLEAR</span><span id="sb-clear-val" class="readout-val mono">0%</span></div>
+        </div>
+        <div class="hud-right"><button id="btn-sb-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="sb-canvas" aria-label="Snow Box Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ==================== GLOBAL UPGRADE SHOP MODAL ==================== -->
+    <div id="shop-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="shop-modal-title">
+      <div class="ms-modal-card shop-card">
+        <div class="ms-modal-banner install-banner">
+          <h3 id="shop-modal-title">UPGRADE SHOP &middot; <span class="coins-val mono">50</span>&#162;</h3>
+        </div>
+        <div id="shop-grid" class="shop-grid"></div>
+        <div class="ms-modal-actions">
+          <button id="btn-shop-close" class="hw-btn primary modal-btn" type="button">CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== AGRICULTURE HARVEST LOG MODAL ==================== -->
+    <div id="agri-log-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="agri-log-title">
+      <div class="ms-modal-card agri-log-card">
+        <div class="ms-modal-banner install-banner">
+          <h3 id="agri-log-title">HARVEST LOG</h3>
+        </div>
+        <div id="agri-log-grid" class="agri-log-grid"></div>
+        <div class="ms-modal-actions">
+          <button id="btn-agri-log-close" class="hw-btn primary modal-btn" type="button">CLOSE</button>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== NOODLE CREATIONS CABINET MODAL ==================== -->
     <div id="ss-cabinet-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ss-cab-title">
@@ -1717,6 +2006,7 @@
   </div>
 
   <script src="./audio.js?v=14"></script>
+  <script src="./currency.js?v=19"></script>
   <script src="./modern-fx.js?v=18"></script>
   <script src="./minesweeper.js?v=14"></script>
   <script src="./manhole.js?v=13"></script>
@@ -1732,11 +2022,16 @@
   <script src="./helmet.js?v=13"></script>
   <script src="./egg.js?v=18"></script>
   <script src="./flagman.js?v=18"></script>
-  <script src="./bishi-bashi.js?v=18"></script>
+  <script src="./bishi-bashi.js?v=19"></script>
+  <script src="./agri-art.js?v=19"></script>
+  <script src="./agriculture.js?v=19"></script>
+  <script src="./lawn-art.js?v=19"></script>
+  <script src="./lawn-mowing.js?v=19"></script>
+  <script src="./snow-box.js?v=19"></script>
   <script src="./purr-brush.js?v=18"></script>
   <script src="./stretch-slap.js?v=18"></script>
   <script src="./frost-fog.js?v=16"></script>
   <script src="./velvet-putty.js?v=17"></script>
-  <script src="./app.js?v=18"></script>
+  <script src="./app.js?v=19"></script>
 </body>
 </html>

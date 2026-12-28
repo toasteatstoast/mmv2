@@ -670,6 +670,14 @@
       this.lastFrame = 0;
       this.rafId = null;
 
+      this.viewW = VW;
+      this.viewH = VH;
+      this.viewScale = 1;
+      this.viewOffsetX = 0;
+      this.viewOffsetY = 0;
+      this._resizeObserver = null;
+      this._lastCoinsEarned = 0;
+
       this._bindUI();
       this._resize();
       this._syncHUD();
@@ -682,12 +690,18 @@
         this.audio.unlock();
         this.btnDown[cIdx] = true;
         this.btnPressed[cIdx] = 0.16;
-        if (this.btnCols[cIdx]) this.btnCols[cIdx].classList.add('pressed');
+        if (this.btnCols[cIdx]) {
+          this.btnCols[cIdx].classList.add('pressed');
+          this.btnCols[cIdx].classList.add('is-pressed');
+        }
         this._handleButton(cIdx);
       };
       const releaseColor = (cIdx) => {
         this.btnDown[cIdx] = false;
-        if (this.btnCols[cIdx]) this.btnCols[cIdx].classList.remove('pressed');
+        if (this.btnCols[cIdx]) {
+          this.btnCols[cIdx].classList.remove('pressed');
+          this.btnCols[cIdx].classList.remove('is-pressed');
+        }
       };
 
       this.btnCols.forEach((btn, idx) => {
@@ -706,12 +720,26 @@
         this.canvas.addEventListener('pointerdown', (e) => {
           e.preventDefault();
           this.audio.unlock();
-          if (this.status === 'idle' || this.status === 'gameover') {
+          const r = this.canvas.getBoundingClientRect();
+          const px = e.clientX - r.left;
+          const py = e.clientY - r.top;
+          const scale = this.viewScale || 1;
+          const vx = (px - (this.viewOffsetX || 0)) / scale;
+          const vy = (py - (this.viewOffsetY || 0)) / scale;
+
+          if (this.status === 'idle') {
             this.startGame(this.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
             return;
           }
-          const r = this.canvas.getBoundingClientRect();
-          const rx = (e.clientX - r.left) / Math.max(1, r.width);
+          if (this.status === 'gameover') {
+            if (this._canRevive() && vx >= 110 && vx <= 410 && vy >= 274 && vy <= 338) {
+              this.tryRevive();
+              return;
+            }
+            this.startGame(this.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
+            return;
+          }
+          const rx = clamp(vx / VW, 0, 1);
           const idx = rx < 0.34 ? 0 : (rx > 0.66 ? 2 : 1);
           pressColor(idx);
           setTimeout(() => releaseColor(idx), 95);
@@ -756,24 +784,48 @@
         else if (k === '3' || k === 'd' || k === 'c' || k === 'arrowright') releaseColor(2);
       });
 
-      window.addEventListener('resize', () => {
+      const handleViewportResize = () => {
         if (this.screenEl && this.screenEl.classList.contains('active')) {
           this._resize();
           this._render();
         }
+      };
+      window.addEventListener('resize', handleViewportResize);
+      window.addEventListener('orientationchange', () => {
+        handleViewportResize();
+        setTimeout(handleViewportResize, 120);
       });
+      if (typeof ResizeObserver !== 'undefined' && this.canvas && this.canvas.parentElement) {
+        this._resizeObserver = new ResizeObserver(() => {
+          handleViewportResize();
+        });
+        this._resizeObserver.observe(this.canvas.parentElement);
+      }
     }
 
     _resize() {
       if (!this.canvas || !this.ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
-      const cw = Math.round(VW * dpr);
-      const ch = Math.round(VH * dpr);
-      if (this.canvas.width !== cw || this.canvas.height !== ch) {
-        this.canvas.width = cw;
-        this.canvas.height = ch;
+      const container = this.canvas.parentElement || this.canvas;
+      const rect = container.getBoundingClientRect ? container.getBoundingClientRect() : null;
+      const rawW = (rect && rect.width) || container.clientWidth || VW;
+      const rawH = (rect && rect.height) || container.clientHeight || VH;
+      const cw = Math.max(1, Math.round(rawW));
+      const ch = Math.max(1, Math.round(rawH));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const bufW = Math.max(1, Math.round(cw * dpr));
+      const bufH = Math.max(1, Math.round(ch * dpr));
+      if (this.canvas.width !== bufW || this.canvas.height !== bufH) {
+        this.canvas.width = bufW;
+        this.canvas.height = bufH;
       }
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const scale = Math.min(cw / VW, ch / VH);
+      this.viewW = cw;
+      this.viewH = ch;
+      this.viewScale = scale;
+      this.viewOffsetX = (cw - VW * scale) / 2;
+      this.viewOffsetY = (ch - VH * scale) / 2;
     }
 
     onActivate() {
@@ -781,6 +833,14 @@
       this._syncHUD();
       this._render();
       this._startLoop();
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => {
+          if (this.screenEl && this.screenEl.classList.contains('active')) {
+            this._resize();
+            this._render();
+          }
+        });
+      }
     }
 
     onDeactivate() {
@@ -897,6 +957,10 @@
         localStorage.setItem('bb_best', String(this.bestScore));
       }
       this._syncHUD();
+      this._lastCoinsEarned = 0;
+      if (window.SuiteCurrency && typeof window.SuiteCurrency.awardFromScore === 'function') {
+        this._lastCoinsEarned = window.SuiteCurrency.awardFromScore('bishi-bashi', this.score) || 0;
+      }
       if (window.updateMenuStats) window.updateMenuStats();
       this.audio.gradeFanfare(this.grade);
       if (this.grade === 'S' || this.grade === 'A' || this.grade === 'B') {
@@ -904,9 +968,39 @@
       }
       if (this.overlayEl && this.overlayMsg) {
         const tag = this.newBest ? ' · NEW BEST!' : '';
-        this.overlayMsg.textContent = `GRADE ${this.grade} · ${this.score.toLocaleString()} PTS${tag}`;
+        const reviveHint = this._canRevive() ? ' · GREEN: REVIVE 25¢' : '';
+        this.overlayMsg.textContent = `GRADE ${this.grade} · ${this.score.toLocaleString()} PTS${tag}${reviveHint}`;
         this.overlayEl.classList.remove('hidden');
       }
+    }
+
+    _canRevive() {
+      return Boolean(
+        this.status === 'gameover' &&
+        window.SuiteCurrency &&
+        typeof window.SuiteCurrency.get === 'function' &&
+        window.SuiteCurrency.get() >= 25
+      );
+    }
+
+    tryRevive() {
+      if (!this._canRevive()) return false;
+      const spent = window.SuiteCurrency.spend(25, 'bishi-revive');
+      if (spent === false) return false;
+      this.lives = 1;
+      this.status = 'playing';
+      if (this.mode === 'GAME_A' && this.round >= ARCADE_TOTAL_ROUNDS) {
+        this.round = Math.max(0, ARCADE_TOTAL_ROUNDS - 1);
+      }
+      if (this.overlayEl) this.overlayEl.classList.add('hidden');
+      this.flash = 0.35;
+      this.flashColor = '#4ADE80';
+      this.shake = 6;
+      this._syncHUD();
+      this._startLoop();
+      this._nextRound();
+      this._spawnPopup(VW / 2, VH * 0.36, 'REVIVED! +1', '#4ADE80', 26);
+      return true;
     }
 
     _endRound(win, perfect = false, customLabel = null) {
@@ -1166,7 +1260,13 @@
 
     /* -------------------- Button Input Router -------------------- */
     _handleButton(colorIdx) {
-      if (this.status === 'idle' || this.status === 'gameover') return;
+      if (this.status === 'gameover') {
+        if (colorIdx === 1 && this._canRevive()) {
+          this.tryRevive();
+        }
+        return;
+      }
+      if (this.status === 'idle') return;
       this.audio.slam(colorIdx);
       if (this.phase !== 'action' || !this.mg || !this.current) return;
 
@@ -1767,7 +1867,35 @@
     _render() {
       const ctx = this.ctx;
       if (!ctx) return;
+      const cw = this.viewW || VW;
+      const ch = this.viewH || VH;
+      const scale = this.viewScale || Math.min(cw / VW, ch / VH);
+      const ox = this.viewOffsetX || (cw - VW * scale) / 2;
+      const oy = this.viewOffsetY || (ch - VH * scale) / 2;
+
+      // Cohesive arcade cabinet frame background across entire canvas
       ctx.save();
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, ch);
+      bgGrad.addColorStop(0, '#1B253A');
+      bgGrad.addColorStop(0.5, '#0F172A');
+      bgGrad.addColorStop(1, '#080C15');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Subtle arcade screen bezel border around letterboxed stage
+      const sw = VW * scale;
+      const sh = VH * scale;
+      ctx.strokeStyle = 'rgba(250, 204, 21, 0.32)';
+      ctx.lineWidth = Math.max(1.5, Math.min(3, scale * 2));
+      ctx.strokeRect(ox - 1, oy - 1, sw + 2, sh + 2);
+
+      // Transform & clip to virtual 520x340 stage
+      ctx.translate(ox, oy);
+      ctx.scale(scale, scale);
+      ctx.beginPath();
+      ctx.rect(0, 0, VW, VH);
+      ctx.clip();
+
       if (this.shake > 0.2) {
         ctx.translate(rand(-this.shake, this.shake), rand(-this.shake, this.shake));
       }
@@ -2041,7 +2169,15 @@
         drawStrokeText(ctx, 'NEW BEST!', 0, 0, 12, '#FEF08A', INK, 3);
         ctx.restore();
       }
-      drawStrokeText(ctx, 'TAP OR PRESS R TO PLAY AGAIN!', VW / 2, 306, 15, '#FFFFFF', INK, 4);
+      if (this._canRevive()) {
+        roundRect(ctx, 134, 286, 252, 40, 12);
+        ctx.fillStyle = '#16A34A'; ctx.fill();
+        ctx.lineWidth = 3.5; ctx.strokeStyle = '#FEF08A'; ctx.stroke();
+        drawDomePill(ctx, 166, 306, 12, 1, 'G', this.btnDown[1], true);
+        drawStrokeText(ctx, 'REVIVE 25¢', 274, 307, 17, '#FFFFFF', INK, 4);
+      } else {
+        drawStrokeText(ctx, 'TAP OR PRESS R TO PLAY AGAIN!', VW / 2, 306, 15, '#FFFFFF', INK, 4);
+      }
     }
 
     /* ==================== 10 MICROGAME RENDERERS ==================== */

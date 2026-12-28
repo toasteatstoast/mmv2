@@ -1,0 +1,439 @@
+/* ==========================================================================
+   Suite Currency & Upgrade Shop (window.SuiteCurrency)
+   - Zero-dependency global coin balance, lifetime earnings & tool upgrades
+   - Persists in localStorage: mm_coins, mm_lifetime_coins, mm_owned_tools
+   - Auto-syncs #suite-coins-val and all .coins-val elements on change
+   - Safe audio chime: respects window.SoundFX.muted and never creates an
+     AudioContext before a user gesture
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const KEY_COINS = 'mm_coins';
+  const KEY_LIFETIME = 'mm_lifetime_coins';
+  const KEY_OWNED = 'mm_owned_tools';
+  const DEFAULT_COINS = 50;
+
+  const CATALOG = [
+    { id: 'golden_can', name: 'GOLDEN CAN', game: 'agriculture', cost: 40, desc: 'Wider watering radius' },
+    { id: 'auto_water', name: 'AUTO SPRINKLER', game: 'agriculture', cost: 90, desc: 'Slowly waters dry plots' },
+    { id: 'fertilizer', name: 'BIO FERTILIZER', game: 'agriculture', cost: 65, desc: '1.7x faster crop growth' },
+    { id: 'wide_deck', name: 'WIDE MOWER DECK', game: 'lawn-mowing', cost: 50, desc: 'Wider mowing swath' },
+    { id: 'turbo_mower', name: 'TURBO BLADE', game: 'lawn-mowing', cost: 85, desc: 'Faster cut + clipping burst' },
+    { id: 'magnet_litter', name: 'LITTER MAGNET', game: 'lawn-mowing', cost: 60, desc: 'Auto-pulls nearby litter' },
+    { id: 'heated_shovel', name: 'HEATED SHOVEL', game: 'snow-box', cost: 55, desc: 'Wider snow clear + melt' },
+    { id: 'snow_blower', name: 'SNOW BLOWER', game: 'snow-box', cost: 95, desc: 'High-power drift clearing' },
+    { id: 'revive_pack', name: 'REVIVE TOKEN', game: 'global', cost: 25, desc: 'Spend 25 coins to revive in games' }
+  ];
+
+  const GAME_META = {
+    agriculture: { label: 'AGRICULTURE', color: '#4d9b52', icon: '🌱' },
+    'lawn-mowing': { label: 'LAWN MOWING', color: '#2f9e66', icon: '🚜' },
+    'snow-box': { label: 'SNOW BOX', color: '#3b82b6', icon: '❄️' },
+    global: { label: 'GLOBAL', color: '#c48a1e', icon: '✨' }
+  };
+
+  const TOOL_ICONS = {
+    golden_can: '🚿',
+    auto_water: '💧',
+    fertilizer: '🌿',
+    wide_deck: '✂️',
+    turbo_mower: '⚡',
+    magnet_litter: '🧲',
+    heated_shovel: '🔥',
+    snow_blower: '🌬️',
+    revive_pack: '❤️'
+  };
+
+  /* -------------------- Storage Helpers -------------------- */
+
+  function readInt(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null || raw === '') return fallback;
+      const n = parseInt(raw, 10);
+      return Number.isFinite(n) && n >= 0 ? n : fallback;
+    } catch (_) {
+      return fallback;
+    }
+  }
+
+  function writeRaw(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_) {
+      // Ignore storage quota or private-mode errors
+    }
+  }
+
+  function readOwned() {
+    try {
+      const raw = window.localStorage.getItem(KEY_OWNED);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      const seen = new Set();
+      const out = [];
+      for (let i = 0; i < arr.length; i++) {
+        const id = String(arr[i] || '');
+        if (id && !seen.has(id)) {
+          seen.add(id);
+          out.push(id);
+        }
+      }
+      return out;
+    } catch (_) {
+      return [];
+    }
+  }
+
+  /* -------------------- State -------------------- */
+
+  let coins = readInt(KEY_COINS, DEFAULT_COINS);
+  let lifetimeCoins = readInt(KEY_LIFETIME, Math.max(coins, DEFAULT_COINS));
+  let ownedTools = readOwned();
+  const listeners = new Set();
+
+  // Ensure starter coins are persisted on first visit
+  try {
+    if (window.localStorage.getItem(KEY_COINS) === null) {
+      writeRaw(KEY_COINS, String(coins));
+    }
+    if (window.localStorage.getItem(KEY_LIFETIME) === null) {
+      writeRaw(KEY_LIFETIME, String(lifetimeCoins));
+    }
+    if (window.localStorage.getItem(KEY_OWNED) === null) {
+      writeRaw(KEY_OWNED, JSON.stringify(ownedTools));
+    }
+  } catch (_) {}
+
+  /* -------------------- DOM Sync & Listeners -------------------- */
+
+  function syncDom() {
+    if (typeof document === 'undefined') return;
+    const text = String(coins);
+    const primary = document.getElementById('suite-coins-val');
+    if (primary) {
+      primary.textContent = text;
+    }
+    const nodes = document.querySelectorAll('.coins-val');
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = text;
+    }
+  }
+
+  function emitChange(delta, reason) {
+    syncDom();
+    const info = { coins: coins, lifetime: lifetimeCoins, delta: delta || 0, reason: reason || '', owned: ownedTools.slice() };
+    listeners.forEach(function (fn) {
+      try {
+        fn(coins, info);
+      } catch (_) {}
+    });
+  }
+
+  /* -------------------- Safe Web Audio Coin Chime -------------------- */
+
+  let userGestureSeen = false;
+  let localAudioCtx = null;
+
+  function markGesture() {
+    userGestureSeen = true;
+  }
+
+  if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+    window.addEventListener('pointerdown', markGesture, { once: true, passive: true });
+    window.addEventListener('touchstart', markGesture, { once: true, passive: true });
+    window.addEventListener('keydown', markGesture, { once: true, passive: true });
+  }
+
+  function getSafeAudioContext() {
+    // Prefer an already-unlocked SoundFX context
+    if (window.SoundFX && window.SoundFX.ctx) {
+      const ctx = window.SoundFX.ctx;
+      if (ctx.state === 'suspended' && userGestureSeen) {
+        try { ctx.resume().catch(function () {}); } catch (_) {}
+      }
+      return ctx;
+    }
+    // Never create a new AudioContext before a user gesture
+    if (!userGestureSeen) return null;
+    if (!localAudioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      try {
+        localAudioCtx = new AC();
+      } catch (_) {
+        return null;
+      }
+    }
+    if (localAudioCtx.state === 'suspended') {
+      try { localAudioCtx.resume().catch(function () {}); } catch (_) {}
+    }
+    return localAudioCtx;
+  }
+
+  function playCoin() {
+    if (typeof window === 'undefined') return;
+    if (window.SoundFX && window.SoundFX.muted) return;
+
+    const ctx = getSafeAudioContext();
+    if (!ctx) return;
+
+    try {
+      const now = ctx.currentTime;
+
+      // Bright two-tone metallic coin ding (B5 -> E6)
+      const osc1 = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc1.type = 'sine';
+      osc1.frequency.setValueAtTime(987.77, now);
+      osc1.frequency.setValueAtTime(1318.51, now + 0.065);
+
+      osc2.type = 'triangle';
+      osc2.frequency.setValueAtTime(1975.53, now);
+      osc2.frequency.setValueAtTime(2637.02, now + 0.065);
+
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.28, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.14, now + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+
+      osc1.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + 0.34);
+      osc2.stop(now + 0.34);
+    } catch (_) {}
+  }
+
+  /* -------------------- Core API -------------------- */
+
+  function get() {
+    return coins;
+  }
+
+  function getLifetime() {
+    return lifetimeCoins;
+  }
+
+  function add(amount, reason) {
+    const n = Math.floor(Number(amount));
+    if (!Number.isFinite(n) || n <= 0) return coins;
+    coins += n;
+    lifetimeCoins += n;
+    writeRaw(KEY_COINS, String(coins));
+    writeRaw(KEY_LIFETIME, String(lifetimeCoins));
+    emitChange(n, reason || 'earn');
+    return coins;
+  }
+
+  function spend(amount, reason) {
+    const n = Math.floor(Number(amount));
+    if (!Number.isFinite(n) || n <= 0) return false;
+    if (coins < n) return false;
+    coins -= n;
+    writeRaw(KEY_COINS, String(coins));
+    emitChange(-n, reason || 'spend');
+    return true;
+  }
+
+  function findTool(id) {
+    for (let i = 0; i < CATALOG.length; i++) {
+      if (CATALOG[i].id === id) return CATALOG[i];
+    }
+    return null;
+  }
+
+  function hasTool(id) {
+    return ownedTools.indexOf(id) !== -1;
+  }
+
+  function getOwned() {
+    return ownedTools.slice();
+  }
+
+  function buyTool(id) {
+    const item = findTool(id);
+    if (!item) return false;
+    if (hasTool(id)) return false;
+    if (!spend(item.cost, 'buy:' + id)) return false;
+    ownedTools.push(id);
+    writeRaw(KEY_OWNED, JSON.stringify(ownedTools));
+    playCoin();
+    emitChange(0, 'unlock:' + id);
+    return true;
+  }
+
+  function onChange(fn) {
+    if (typeof fn !== 'function') return function () {};
+    listeners.add(fn);
+    return function unsubscribe() {
+      listeners.delete(fn);
+    };
+  }
+
+  /* -------------------- Score Award (Throttled) -------------------- */
+
+  const lastAwardByGame = new Map();
+  const AWARD_COOLDOWN_MS = 1200;
+
+  function awardFromScore(gameId, score) {
+    const key = String(gameId || 'global');
+    const numericScore = Number(score);
+    if (!Number.isFinite(numericScore) || numericScore <= 0) return 0;
+
+    const now = Date.now();
+    const lastAt = lastAwardByGame.get(key) || 0;
+    if (now - lastAt < AWARD_COOLDOWN_MS) return 0;
+
+    // Small fair coin burst scaled softly from score, clamped 1..25
+    let reward = Math.floor(Math.sqrt(numericScore) * 0.55);
+    if (reward < 1) reward = 1;
+    if (reward > 25) reward = 25;
+
+    lastAwardByGame.set(key, now);
+    add(reward, 'score:' + key);
+    playCoin();
+    return reward;
+  }
+
+  /* -------------------- Shop UI Renderer -------------------- */
+
+  function ensureShopStyles() {
+    if (typeof document === 'undefined') return;
+    if (document.getElementById('suite-currency-shop-styles')) return;
+
+    const style = document.createElement('style');
+    style.id = 'suite-currency-shop-styles';
+    style.textContent = [
+      '.sc-shop { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif; color: inherit; }',
+      '.sc-shop-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; margin-bottom: 12px; border-radius: 14px; background: rgba(255, 200, 61, 0.14); border: 1px solid rgba(212, 152, 24, 0.35); }',
+      '.sc-shop-bal { display: flex; align-items: baseline; gap: 6px; font-weight: 800; font-size: 18px; letter-spacing: 0.02em; }',
+      '.sc-shop-bal-label { font-size: 11px; font-weight: 700; opacity: 0.72; text-transform: uppercase; letter-spacing: 0.08em; }',
+      '.sc-shop-life { font-size: 11px; font-weight: 600; opacity: 0.72; }',
+      '.sc-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }',
+      '.sc-card { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 11px 12px; border-radius: 14px; background: rgba(127, 127, 138, 0.12); border: 1px solid rgba(127, 127, 138, 0.24); transition: transform 0.12s ease, border-color 0.15s ease; }',
+      '.sc-card.is-owned { background: rgba(58, 168, 92, 0.12); border-color: rgba(58, 168, 92, 0.38); }',
+      '.sc-card-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }',
+      '.sc-badge { font-size: 9.5px; font-weight: 800; letter-spacing: 0.07em; padding: 2px 7px; border-radius: 999px; color: #fff; }',
+      '.sc-icon { font-size: 17px; line-height: 1; }',
+      '.sc-title { font-size: 12.5px; font-weight: 800; letter-spacing: 0.03em; margin: 2px 0 0; }',
+      '.sc-desc { font-size: 11.5px; line-height: 1.35; opacity: 0.78; margin: 0; }',
+      '.sc-buy-btn { width: 100%; border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; cursor: pointer; background: #e09f1f; color: #1b1300; transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease; }',
+      '.sc-buy-btn:active { transform: scale(0.97); }',
+      '.sc-buy-btn:disabled { cursor: default; opacity: 0.58; }',
+      '.sc-buy-btn.is-owned { background: #2f9e56; color: #ffffff; opacity: 0.92; }'
+    ].join('\n');
+    document.head.appendChild(style);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderShop(containerEl) {
+    if (!containerEl) return;
+    ensureShopStyles();
+
+    const cardsHtml = CATALOG.map(function (item) {
+      const meta = GAME_META[item.game] || GAME_META.global;
+      const icon = TOOL_ICONS[item.id] || '🪙';
+      const owned = hasTool(item.id);
+      const canAfford = coins >= item.cost;
+
+      let btnLabel = 'BUY • ' + item.cost + ' 🪙';
+      let btnClass = 'sc-buy-btn';
+      let disabled = false;
+
+      if (owned) {
+        btnLabel = '✓ OWNED';
+        btnClass = 'sc-buy-btn is-owned';
+        disabled = true;
+      } else if (!canAfford) {
+        btnLabel = 'NEED ' + (item.cost - coins) + ' MORE';
+        disabled = true;
+      }
+
+      return (
+        '<div class="sc-card' + (owned ? ' is-owned' : '') + '">' +
+          '<div>' +
+            '<div class="sc-card-top">' +
+              '<span class="sc-badge" style="background:' + meta.color + '">' + escapeHtml(meta.label) + '</span>' +
+              '<span class="sc-icon" aria-hidden="true">' + icon + '</span>' +
+            '</div>' +
+            '<div class="sc-title">' + escapeHtml(item.name) + '</div>' +
+            '<p class="sc-desc">' + escapeHtml(item.desc) + '</p>' +
+          '</div>' +
+          '<button type="button" class="' + btnClass + '" data-tool-id="' + escapeHtml(item.id) + '"' + (disabled ? ' disabled' : '') + '>' +
+            btnLabel +
+          '</button>' +
+        '</div>'
+      );
+    }).join('');
+
+    containerEl.innerHTML =
+      '<div class="sc-shop">' +
+        '<div class="sc-shop-head">' +
+          '<div class="sc-shop-bal">' +
+            '<span aria-hidden="true">🪙</span>' +
+            '<span class="coins-val">' + coins + '</span>' +
+            '<span class="sc-shop-bal-label">COINS</span>' +
+          '</div>' +
+          '<div class="sc-shop-life">LIFETIME: ' + lifetimeCoins + '</div>' +
+        '</div>' +
+        '<div class="sc-shop-grid">' + cardsHtml + '</div>' +
+      '</div>';
+
+    const buttons = containerEl.querySelectorAll('button[data-tool-id]');
+    for (let i = 0; i < buttons.length; i++) {
+      buttons[i].addEventListener('click', function () {
+        userGestureSeen = true;
+        const id = this.getAttribute('data-tool-id');
+        if (buyTool(id)) {
+          renderShop(containerEl);
+        }
+      });
+    }
+  }
+
+  /* -------------------- Initial Sync -------------------- */
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncDom, { once: true });
+    } else {
+      syncDom();
+    }
+  }
+
+  /* -------------------- Export -------------------- */
+
+  window.SuiteCurrency = {
+    CATALOG: CATALOG,
+    get: get,
+    getLifetime: getLifetime,
+    add: add,
+    spend: spend,
+    hasTool: hasTool,
+    buyTool: buyTool,
+    getOwned: getOwned,
+    onChange: onChange,
+    awardFromScore: awardFromScore,
+    playCoin: playCoin,
+    renderShop: renderShop
+  };
+})();

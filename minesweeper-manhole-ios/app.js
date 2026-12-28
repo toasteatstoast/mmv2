@@ -27,8 +27,15 @@
   const screenStretchSlap = document.getElementById('screen-stretch-slap');
   const screenFrostFog = document.getElementById('screen-frost-fog');
   const screenVelvetPutty = document.getElementById('screen-velvet-putty');
+  const screenAgriculture = document.getElementById('screen-agriculture');
+  const screenLawnMowing = document.getElementById('screen-lawn-mowing');
+  const screenSnowBox = document.getElementById('screen-snow-box');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
+  const shopModal = document.getElementById('shop-modal');
+  const shopGrid = document.getElementById('shop-grid');
+  const shopBtn = document.getElementById('btn-suite-shop');
+  const shopCloseBtn = document.getElementById('btn-shop-close');
   const shakeBtn = document.getElementById('btn-shake');
   const suiteThemeSel = document.getElementById('suite-theme');
   const globalStyleBtn = document.getElementById('btn-global-style');
@@ -54,13 +61,17 @@
   const stretchSlap = new window.StretchSlapGame();
   const frostFog = new window.FrostFogGame();
   const velvetPutty = new window.VelvetPuttyGame();
+  const agriculture = new window.AgricultureGame();
+  const lawnMowing = new window.LawnMowingGame();
+  const snowBox = new window.SnowBoxGame();
 
   const ALL_GAMES = {
     minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
     fire, ball, 'turtle-bridge': turtleBridge, helmet,
     egg, flagman, 'bishi-bashi': bishiBashi,
     'purr-brush': purrBrush, 'stretch-slap': stretchSlap,
-    'frost-fog': frostFog, 'velvet-putty': velvetPutty
+    'frost-fog': frostFog, 'velvet-putty': velvetPutty,
+    agriculture, 'lawn-mowing': lawnMowing, 'snow-box': snowBox
   };
   const ALL_SCREENS = {
     menu: screenMenu,
@@ -82,7 +93,10 @@
     'purr-brush': screenPurrBrush,
     'stretch-slap': screenStretchSlap,
     'frost-fog': screenFrostFog,
-    'velvet-putty': screenVelvetPutty
+    'velvet-putty': screenVelvetPutty,
+    agriculture: screenAgriculture,
+    'lawn-mowing': screenLawnMowing,
+    'snow-box': screenSnowBox
   };
 
   let activeScreen = 'menu';
@@ -130,7 +144,7 @@
       try { chef.setStyle(isModern ? 'modern' : 'classic'); } catch (_) {}
     }
     // Re-render all menu previews and active game canvas immediately
-    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
+    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box'].forEach((k) => {
       if (ALL_GAMES[k] && ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
     });
     if (activeScreen !== 'menu' && ALL_GAMES[activeScreen] && ALL_GAMES[activeScreen]._render) {
@@ -185,7 +199,7 @@
     } else {
       window.SoundFX.stopMusic();
       updateMenuStats();
-      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
+      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box'].forEach((k) => {
         if (ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
       });
     }
@@ -252,6 +266,19 @@
     if (ssBat) ssBat.textContent = `POT ${String(parseInt(localStorage.getItem('ss_batches') || '0', 10) || 0).padStart(2, '0')}`;
     const vpPops = document.getElementById('menu-vp-best');
     if (vpPops) vpPops.textContent = `POP ${String(parseInt(localStorage.getItem('vp_pops') || '0', 10) || 0).padStart(2, '0')}`;
+    const agBest = document.getElementById('menu-ag-best');
+    if (agBest) {
+      try {
+        const agState = JSON.parse(localStorage.getItem('agri_state_v1') || '{}');
+        agBest.textContent = `LV ${String(agState.level || 1).padStart(2, '0')}`;
+      } catch (_) {
+        agBest.textContent = 'LV 01';
+      }
+    }
+    const lmBest = document.getElementById('menu-lm-best');
+    if (lmBest) lmBest.textContent = `JOB ${String(parseInt(localStorage.getItem('lm_jobs_done') || '0', 10) || 0).padStart(2, '0')}`;
+    const sbBest = document.getElementById('menu-sb-best');
+    if (sbBest) sbBest.textContent = `SNOW ${String(parseInt(localStorage.getItem('sb_snow_bank') || '0', 10) || 0)}`;
   }
   window.updateMenuStats = updateMenuStats;
 
@@ -269,7 +296,11 @@
       chef.startGame(chef.mode);
     } else if (ALL_GAMES[activeScreen]) {
       const g = ALL_GAMES[activeScreen];
-      g.startGame(g.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
+      if (typeof g.startGame === 'function') {
+        g.startGame(g.mode === 'GAME_B' ? 'GAME_B' : 'GAME_A');
+      } else if (typeof g.reset === 'function') {
+        g.reset();
+      }
     }
   }
 
@@ -391,7 +422,10 @@
     ['card-purr-brush', 'purr-brush'],
     ['card-stretch-slap', 'stretch-slap'],
     ['card-frost-fog', 'frost-fog'],
-    ['card-velvet-putty', 'velvet-putty']
+    ['card-velvet-putty', 'velvet-putty'],
+    ['card-agriculture', 'agriculture'],
+    ['card-lawn-mowing', 'lawn-mowing'],
+    ['card-snow-box', 'snow-box']
   ].forEach(([id, screen]) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
@@ -452,6 +486,12 @@
   if (ffHome) ffHome.addEventListener('click', () => showScreen('menu'));
   const vpHome = document.getElementById('btn-vp-home');
   if (vpHome) vpHome.addEventListener('click', () => showScreen('menu'));
+  const agHome = document.getElementById('btn-ag-home');
+  if (agHome) agHome.addEventListener('click', () => showScreen('menu'));
+  const lmHome = document.getElementById('btn-lm-home');
+  if (lmHome) lmHome.addEventListener('click', () => showScreen('menu'));
+  const sbHome = document.getElementById('btn-sb-home');
+  if (sbHome) sbHome.addEventListener('click', () => showScreen('menu'));
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -470,6 +510,29 @@
   installModal.addEventListener('click', (e) => {
     if (e.target === installModal) installModal.classList.add('hidden');
   });
+
+  if (shopBtn && shopModal) {
+    shopBtn.addEventListener('click', () => {
+      window.SoundFX.unlock();
+      if (window.SuiteCurrency && shopGrid) window.SuiteCurrency.renderShop(shopGrid);
+      shopModal.classList.remove('hidden');
+    });
+  }
+  if (shopCloseBtn && shopModal) {
+    shopCloseBtn.addEventListener('click', () => shopModal.classList.add('hidden'));
+  }
+  if (shopModal) {
+    shopModal.addEventListener('click', (e) => {
+      if (e.target === shopModal) shopModal.classList.add('hidden');
+    });
+  }
+  if (window.SuiteCurrency && typeof window.SuiteCurrency.onChange === 'function') {
+    window.SuiteCurrency.onChange(() => {
+      if (shopModal && !shopModal.classList.contains('hidden') && shopGrid) {
+        window.SuiteCurrency.renderShop(shopGrid);
+      }
+    });
+  }
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
