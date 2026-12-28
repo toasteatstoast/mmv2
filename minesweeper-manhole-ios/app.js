@@ -22,6 +22,8 @@
   const screenHelmet = document.getElementById('screen-helmet');
   const screenPurrBrush = document.getElementById('screen-purr-brush');
   const screenStretchSlap = document.getElementById('screen-stretch-slap');
+  const screenFrostFog = document.getElementById('screen-frost-fog');
+  const screenVelvetPutty = document.getElementById('screen-velvet-putty');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shakeBtn = document.getElementById('btn-shake');
@@ -44,11 +46,14 @@
   const helmet = new window.HelmetGame();
   const purrBrush = new window.PurrBrushGame();
   const stretchSlap = new window.StretchSlapGame();
+  const frostFog = new window.FrostFogGame();
+  const velvetPutty = new window.VelvetPuttyGame();
 
   const ALL_GAMES = {
     minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
     fire, ball, 'turtle-bridge': turtleBridge, helmet,
-    'purr-brush': purrBrush, 'stretch-slap': stretchSlap
+    'purr-brush': purrBrush, 'stretch-slap': stretchSlap,
+    'frost-fog': frostFog, 'velvet-putty': velvetPutty
   };
   const ALL_SCREENS = {
     menu: screenMenu,
@@ -65,7 +70,9 @@
     'turtle-bridge': screenTurtleBridge,
     helmet: screenHelmet,
     'purr-brush': screenPurrBrush,
-    'stretch-slap': screenStretchSlap
+    'stretch-slap': screenStretchSlap,
+    'frost-fog': screenFrostFog,
+    'velvet-putty': screenVelvetPutty
   };
 
   let activeScreen = 'menu';
@@ -113,7 +120,7 @@
       try { chef.setStyle(isModern ? 'modern' : 'classic'); } catch (_) {}
     }
     // Re-render all menu previews and active game canvas immediately
-    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'purr-brush', 'stretch-slap'].forEach((k) => {
+    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
       if (ALL_GAMES[k] && ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
     });
     if (activeScreen !== 'menu' && ALL_GAMES[activeScreen] && ALL_GAMES[activeScreen]._render) {
@@ -168,7 +175,7 @@
     } else {
       window.SoundFX.stopMusic();
       updateMenuStats();
-      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'purr-brush', 'stretch-slap'].forEach((k) => {
+      ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty'].forEach((k) => {
         if (ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
       });
     }
@@ -225,6 +232,8 @@
     if (pbFelt) pbFelt.textContent = `FELT ${String(parseInt(localStorage.getItem('pb_felt') || '0', 10) || 0).padStart(2, '0')}`;
     const ssBat = document.getElementById('menu-ss-best');
     if (ssBat) ssBat.textContent = `POT ${String(parseInt(localStorage.getItem('ss_batches') || '0', 10) || 0).padStart(2, '0')}`;
+    const vpPops = document.getElementById('menu-vp-best');
+    if (vpPops) vpPops.textContent = `POP ${String(parseInt(localStorage.getItem('vp_pops') || '0', 10) || 0).padStart(2, '0')}`;
   }
   window.updateMenuStats = updateMenuStats;
 
@@ -359,7 +368,9 @@
     ['card-turtle-bridge', 'turtle-bridge'],
     ['card-helmet', 'helmet'],
     ['card-purr-brush', 'purr-brush'],
-    ['card-stretch-slap', 'stretch-slap']
+    ['card-stretch-slap', 'stretch-slap'],
+    ['card-frost-fog', 'frost-fog'],
+    ['card-velvet-putty', 'velvet-putty']
   ].forEach(([id, screen]) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
@@ -413,6 +424,10 @@
   if (pbHome) pbHome.addEventListener('click', () => showScreen('menu'));
   const ssHome = document.getElementById('btn-ss-home');
   if (ssHome) ssHome.addEventListener('click', () => showScreen('menu'));
+  const ffHome = document.getElementById('btn-ff-home');
+  if (ffHome) ffHome.addEventListener('click', () => showScreen('menu'));
+  const vpHome = document.getElementById('btn-vp-home');
+  if (vpHome) vpHome.addEventListener('click', () => showScreen('menu'));
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Classic Suite">
   <meta name="theme-color" content="#181A1D" id="meta-theme-color">
-  <title>Classic Arcade Deck (14 Games)</title>
+  <title>Classic Arcade Deck (16 Games)</title>
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=14">
+  <link rel="stylesheet" href="./styles.css?v=16">
 </head>
 <body>
   <div id="app">
@@ -39,6 +39,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
 
         <div class="deck-bar-right">
@@ -279,6 +281,34 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 15: FROST & FOG (WINDOW ASMR) -->
+        <button id="card-frost-fog" class="game-card card-frost-fog" type="button" aria-label="Play Frost and Fog Window ASMR">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-frost-fog-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>FROST &amp; FOG</h2>
+              <span class="card-stat mono">WINDOW</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
+
+        <!-- BAY 16: VELVET PUTTY (ASMR) -->
+        <button id="card-velvet-putty" class="game-card card-velvet-putty" type="button" aria-label="Play Velvet Putty Simulator">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-velvet-putty-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>VELVET PUTTY</h2>
+              <span class="card-stat mono" id="menu-vp-best">POP 00</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -306,6 +336,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
 
         <div class="deck-bar-right">
@@ -415,6 +447,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
 
         <div class="deck-bar-right">
@@ -511,6 +545,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
 
         <div class="deck-bar-right">
@@ -619,6 +655,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
 
         <div class="deck-bar-right">
@@ -704,6 +742,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pr-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -760,6 +800,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fa-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -818,6 +860,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ln-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -876,6 +920,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-vm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -933,6 +979,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-fi-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -989,6 +1037,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-bl-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1045,6 +1095,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-tb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1101,6 +1153,8 @@
           <button class="seg-btn active" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-hm-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1158,6 +1212,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn active" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-pb-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1201,6 +1257,8 @@
           <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
           <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
           <button class="seg-btn active" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
         </div>
         <div class="deck-bar-right"><button id="btn-ss-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
       </header>
@@ -1212,7 +1270,7 @@
           <div class="readout-box"><span class="readout-lbl">STRANDS</span><span id="ss-strands" class="readout-val mono">01</span></div>
           <div class="readout-box"><span class="readout-lbl">BATCH</span><span id="ss-batch" class="readout-val mono">00</span></div>
         </div>
-        <div class="hud-right"><button id="btn-ss-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+        <div class="hud-right"><button id="btn-ss-cabinet" class="hw-btn" type="button">CABINET</button><button id="btn-ss-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
       </div>
       <div class="asmr-console-layout">
         <div class="mh-screen-frame"><div class="mh-lcd-bezel">
@@ -1220,6 +1278,132 @@
         </div></div>
       </div>
     </section>
+
+
+    <!-- ==================== FROST & FOG (WINDOW ASMR) SCREEN ==================== -->
+    <section id="screen-frost-fog" class="screen" aria-label="Frost and Fog Window ASMR">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-ff-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn active" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn" data-nav-target="velvet-putty" type="button">PUTTY</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-ff-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="seg-toggle" role="group" aria-label="Window Tools">
+            <button id="btn-ff-finger" class="seg-btn active" type="button">FINGER</button>
+            <button id="btn-ff-scraper" class="seg-btn" type="button">SCRAPER</button>
+            <button id="btn-ff-cloth" class="seg-btn" type="button">CLOTH</button>
+          </div>
+        </div>
+        <div class="hud-center">
+          <button id="btn-ff-cold" class="hw-btn" type="button" aria-label="Decrease Temperature">−</button>
+          <div class="readout-box"><span class="readout-lbl">TEMP</span><span id="ff-temp-val" class="readout-val mono">+4°C</span></div>
+          <button id="btn-ff-warm" class="hw-btn" type="button" aria-label="Increase Temperature">+</button>
+        </div>
+        <div class="hud-right"><button id="btn-ff-reset" class="hw-btn accent-outline" type="button">RE-FOG</button></div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="ff-canvas" aria-label="Frost and Fog Window Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ==================== VELVET PUTTY (ASMR) SCREEN ==================== -->
+    <section id="screen-velvet-putty" class="screen" aria-label="Velvet Putty Simulator">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-vp-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="manhole" type="button">MANHOLE</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="octopus" type="button">OCTOPUS</button>
+          <button class="seg-btn" data-nav-target="parachute" type="button">PARACHUTE</button>
+          <button class="seg-btn" data-nav-target="fire-attack" type="button">FIRE ATK</button>
+          <button class="seg-btn" data-nav-target="lion" type="button">LION</button>
+          <button class="seg-btn" data-nav-target="vermin" type="button">VERMIN</button>
+          <button class="seg-btn" data-nav-target="fire" type="button">FIRE</button>
+          <button class="seg-btn" data-nav-target="ball" type="button">BALL</button>
+          <button class="seg-btn" data-nav-target="turtle-bridge" type="button">TURTLE</button>
+          <button class="seg-btn" data-nav-target="helmet" type="button">HELMET</button>
+          <button class="seg-btn" data-nav-target="purr-brush" type="button">PURR</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="frost-fog" type="button">WINDOW</button>
+          <button class="seg-btn active" data-nav-target="velvet-putty" type="button">PUTTY</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-vp-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left">
+          <select id="vp-color" class="hw-select" aria-label="Putty Color">
+            <option value="rose">ROSE</option>
+            <option value="mint">MINT</option>
+            <option value="cobalt">COBALT</option>
+            <option value="amber">AMBER</option>
+            <option value="plum">PLUM</option>
+            <option value="pearl">PEARL</option>
+            <option value="obsidian">OBSIDIAN</option>
+          </select>
+          <select id="vp-finish" class="hw-select" aria-label="Putty Finish">
+            <option value="glossy">GLOSSY</option>
+            <option value="metallic">METALLIC</option>
+            <option value="matte">MATTE</option>
+            <option value="pearl">PEARL</option>
+          </select>
+        </div>
+        <div class="hud-center">
+          <select id="vp-mixin" class="hw-select" aria-label="Putty Mix-ins">
+            <option value="glitter">GLITTER</option>
+            <option value="beads">BEADS</option>
+            <option value="gold">GOLD LEAF</option>
+            <option value="stars">STARS</option>
+            <option value="none">PLAIN</option>
+          </select>
+          <select id="vp-firm" class="hw-select" aria-label="Putty Firmness">
+            <option value="soft">SOFT</option>
+            <option value="med" selected>MEDIUM</option>
+            <option value="firm">FIRM</option>
+          </select>
+        </div>
+        <div class="hud-right"><button id="btn-vp-reset" class="hw-btn accent-outline" type="button">RESET</button></div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="vp-canvas" aria-label="Velvet Putty Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ==================== NOODLE CREATIONS CABINET MODAL ==================== -->
+    <div id="ss-cabinet-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="ss-cab-title">
+      <div class="ms-modal-card cabinet-card">
+        <div class="ms-modal-banner install-banner">
+          <h3 id="ss-cab-title">NOODLE CABINET</h3>
+        </div>
+        <div id="ss-cabinet-grid" class="cabinet-grid"></div>
+        <div class="ms-modal-actions">
+          <button id="btn-ss-cab-clear" class="hw-btn modal-btn" type="button">CLEAR</button>
+          <button id="btn-ss-cab-close" class="hw-btn primary modal-btn" type="button">CLOSE</button>
+        </div>
+      </div>
+    </div>
 
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
@@ -1259,7 +1443,9 @@
   <script src="./turtle-bridge.js?v=13"></script>
   <script src="./helmet.js?v=13"></script>
   <script src="./purr-brush.js?v=15"></script>
-  <script src="./stretch-slap.js?v=15"></script>
-  <script src="./app.js?v=14"></script>
+  <script src="./stretch-slap.js?v=16"></script>
+  <script src="./frost-fog.js?v=16"></script>
+  <script src="./velvet-putty.js?v=16"></script>
+  <script src="./app.js?v=16"></script>
 </body>
 </html>
