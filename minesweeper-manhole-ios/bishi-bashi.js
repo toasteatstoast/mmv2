@@ -130,6 +130,46 @@
       accent: '#10B981',
       bgA: '#312E81',
       bgB: '#0F172A'
+    },
+    {
+      id: 'mole',
+      title: 'WHACK-A-CRITTER!',
+      sub: 'SMASH MOLES · SKIP BOMBS!',
+      hints: ['HOLE 1', 'HOLE 2', 'HOLE 3'],
+      baseTime: 7.5,
+      accent: '#F59E0B',
+      bgA: '#4D7C0F',
+      bgB: '#365314'
+    },
+    {
+      id: 'traffic',
+      title: 'TRAFFIC GATE!',
+      sub: 'MATCH THE CAR COLOR!',
+      hints: ['RED', 'GREEN', 'BLUE'],
+      baseTime: 7.5,
+      accent: '#EF4444',
+      bgA: '#334155',
+      bgB: '#0F172A'
+    },
+    {
+      id: 'melon',
+      title: 'CHOP THE MELON!',
+      sub: 'SLICE ON THE GOLD FLASH!',
+      hints: ['CHOP!', 'CHOP!', 'CHOP!'],
+      baseTime: 7.0,
+      accent: '#22C55E',
+      bgA: '#0F766E',
+      bgB: '#115E59'
+    },
+    {
+      id: 'iron',
+      title: 'PUMP IRON!',
+      sub: 'MASH R/G/B TO LIFT IT!',
+      hints: ['LIFT', 'LIFT', 'LIFT'],
+      baseTime: 6.5,
+      accent: '#F97316',
+      bgA: '#7C2D12',
+      bgB: '#431407'
     }
   ];
 
@@ -1254,6 +1294,43 @@
             revealTimer: 0
           };
         }
+        case 'mole': {
+          return {
+            active: randInt(0, 2),
+            isBomb: false,
+            timer: 0.72,
+            hits: 0,
+            goal: 5 + Math.min(4, c - 1)
+          };
+        }
+        case 'traffic': {
+          return {
+            carLane: randInt(0, 2),
+            carColor: randInt(0, 2),
+            progress: 0,
+            speed: 0.85 + (c - 1) * 0.14,
+            cleared: 0,
+            goal: 5 + Math.min(3, c - 1)
+          };
+        }
+        case 'melon': {
+          return {
+            phaseT: 0,
+            ready: false,
+            readyDur: Math.max(0.45, 0.9 - (c - 1) * 0.08),
+            slices: 0,
+            goal: 3,
+            flashColor: randInt(0, 2)
+          };
+        }
+        case 'iron': {
+          return {
+            reps: 0,
+            goal: 16 + Math.min(10, (c - 1) * 3),
+            height: 0,
+            lastBtn: -1
+          };
+        }
       }
       return {};
     }
@@ -1546,6 +1623,69 @@
           this.audio.ufoPick(false);
           this.shake = 10;
           this._spawnPopup([112, 260, 408][colorIdx], 125, 'NOPE!', '#FCA5A5', 22);
+        }
+      } else if (id === 'mole') {
+        if (colorIdx === mg.active) {
+          if (mg.isBomb) {
+            this.shake = 12;
+            this._endRound(false, false, 'BOOM!');
+          } else {
+            mg.hits++;
+            this._spawnBurst([120, 260, 400][colorIdx], 210, COL_BTN[colorIdx], 12, 160);
+            this._spawnPopup([120, 260, 400][colorIdx], 150, 'WHACK!', '#FDE047', 18);
+            if (mg.hits >= mg.goal) {
+              this._endRound(true, true, 'MOLE KING!');
+            } else {
+              mg.active = randInt(0, 2);
+              mg.isBomb = Math.random() < 0.24;
+              mg.timer = mg.isBomb ? 0.65 : 0.95;
+            }
+          }
+        } else {
+          this.shake = 6;
+          this._spawnPopup([120, 260, 400][colorIdx], 160, 'MISS!', '#FCA5A5', 16);
+        }
+      } else if (id === 'traffic') {
+        if (colorIdx === mg.carColor) {
+          mg.cleared++;
+          this._spawnBurst(260, 195, COL_BTN[colorIdx], 12, 170);
+          this._spawnPopup(260, 130, 'GO!', '#86EFAC', 20);
+          if (mg.cleared >= mg.goal) {
+            this._endRound(true, true, 'CLEAR ROAD!');
+          } else {
+            mg.carLane = randInt(0, 2);
+            mg.carColor = randInt(0, 2);
+            mg.progress = 0;
+          }
+        } else {
+          this.shake = 10;
+          this._endRound(false, false, 'HONK! CRASH!');
+        }
+      } else if (id === 'melon') {
+        if (mg.ready && colorIdx === mg.flashColor) {
+          mg.slices++;
+          this._spawnBurst(260, 195, '#4ADE80', 18, 220);
+          this._spawnPopup(260, 120, 'SLICE!', '#FDE047', 24);
+          if (mg.slices >= mg.goal) {
+            this._endRound(true, true, 'CHOP MASTER!');
+          } else {
+            mg.ready = false;
+            mg.phaseT = 0;
+            mg.flashColor = randInt(0, 2);
+          }
+        } else {
+          this.shake = 8;
+          this._endRound(false, false, mg.ready ? 'WRONG BLADE!' : 'TOO EARLY!');
+        }
+      } else if (id === 'iron') {
+        if (colorIdx !== mg.lastBtn) {
+          mg.lastBtn = colorIdx;
+          mg.reps++;
+          mg.height = Math.min(1, mg.reps / mg.goal);
+          this._spawnBurst(260, 180, '#F5B700', 6, 130);
+          if (mg.reps >= mg.goal) {
+            this._endRound(true, true, 'CHAMP LIFT!');
+          }
         }
       }
     }
@@ -1860,6 +2000,31 @@
             }
           }
         }
+      } else if (id === 'mole') {
+        mg.timer -= dt;
+        if (mg.timer <= 0) {
+          mg.active = randInt(0, 2);
+          mg.isBomb = Math.random() < 0.25;
+          mg.timer = mg.isBomb ? 0.65 : 0.9;
+        }
+      } else if (id === 'traffic') {
+        mg.progress += dt * mg.speed;
+        if (mg.progress >= 1) {
+          this.shake = 10;
+          this._endRound(false, false, 'ROADBLOCK!');
+        }
+      } else if (id === 'melon') {
+        mg.phaseT += dt;
+        if (!mg.ready && mg.phaseT >= 0.72) {
+          mg.ready = true;
+          mg.phaseT = 0;
+        } else if (mg.ready && mg.phaseT >= mg.readyDur) {
+          mg.ready = false;
+          mg.phaseT = 0;
+          mg.flashColor = randInt(0, 2);
+        }
+      } else if (id === 'iron') {
+        mg.height = Math.max(mg.reps / mg.goal - dt * 0.08, 0);
       }
     }
 
@@ -2193,6 +2358,90 @@
       else if (id === 'bean') this._drawBean(ctx);
       else if (id === 'piano') this._drawPiano(ctx);
       else if (id === 'ufo') this._drawUFO(ctx);
+      else if (id === 'mole') this._drawMole(ctx);
+      else if (id === 'traffic') this._drawTraffic(ctx);
+      else if (id === 'melon') this._drawMelon(ctx);
+      else if (id === 'iron') this._drawIron(ctx);
+    }
+
+    _drawMole(ctx) {
+      const mg = this.mg;
+      [120, 260, 400].forEach((hx, i) => {
+        ctx.fillStyle = '#291c12';
+        ctx.beginPath(); ctx.ellipse(hx, 232, 46, 18, 0, 0, Math.PI * 2); ctx.fill();
+        if (i === mg.active) {
+          ctx.fillStyle = mg.isBomb ? '#18181b' : COL_BTN[i];
+          ctx.beginPath(); ctx.arc(hx, 198, 28, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#fff';
+          ctx.font = '900 18px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(mg.isBomb ? '💣' : COL_KEY[i], hx, 205);
+        }
+      });
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 14px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`HITS ${mg.hits}/${mg.goal}`, 260, 108);
+    }
+
+    _drawTraffic(ctx) {
+      const mg = this.mg;
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(40, 140, 440, 120);
+      const y = 160 + mg.carLane * 38;
+      const x = 60 + mg.progress * 370;
+      ctx.fillStyle = COL_BTN[mg.carColor];
+      ctx.fillRect(x, y - 14, 48, 28);
+      ctx.fillStyle = '#fff';
+      ctx.font = '900 12px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(COL_NAME[mg.carColor], x + 24, y + 4);
+      ctx.fillStyle = '#F5B700';
+      ctx.fillRect(448, 138, 8, 124);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 14px ui-monospace, monospace';
+      ctx.fillText(`CLEARED ${mg.cleared}/${mg.goal}`, 260, 108);
+    }
+
+    _drawMelon(ctx) {
+      const mg = this.mg;
+      ctx.fillStyle = '#166534';
+      ctx.beginPath(); ctx.arc(260, 205, 52, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 4; ctx.stroke();
+      if (mg.ready) {
+        ctx.fillStyle = COL_BTN[mg.flashColor];
+        ctx.font = '900 32px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`HIT ${COL_NAME[mg.flashColor]}!`, 260, 122);
+      } else {
+        ctx.fillStyle = 'rgba(255,255,255,0.7)';
+        ctx.font = '800 18px ui-monospace, monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('WAIT FOR FLASH...', 260, 122);
+      }
+      ctx.fillStyle = '#FDE047';
+      ctx.font = '800 14px ui-monospace, monospace';
+      ctx.fillText(`SLICES ${mg.slices}/${mg.goal}`, 260, 282);
+    }
+
+    _drawIron(ctx) {
+      const mg = this.mg;
+      const barY = 238 - mg.height * 112;
+      // Lifter silhouette
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath(); ctx.arc(260, 185, 18, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#1e293b';
+      ctx.fillRect(240, 202, 40, 48);
+      // Barbell
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(150, barY - 4, 220, 8);
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(140, barY - 24, 20, 48);
+      ctx.fillRect(360, barY - 24, 20, 48);
+      ctx.fillStyle = '#fff';
+      ctx.font = '800 14px ui-monospace, monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText(`REPS ${mg.reps}/${mg.goal}`, 260, 102);
     }
 
     /* 1. QUICK DARUMA REMOVAL! */

@@ -17,10 +17,10 @@
   const VW = 520, VH = 360;
   const CABINET_KEY = 'ss_cabinet_v1';
   const STEPS = [
-    'sift', 'egg', 'water', 'knead', 'laminate', 'rest',
-    'roll', 'stretch', 'boil', 'drain', 'sauce', 'toppings', 'serve'
+    'sift', 'salt', 'egg', 'water', 'knead', 'laminate', 'rest',
+    'cut', 'roll', 'stretch', 'boil', 'drain', 'sauce', 'toppings', 'aroma', 'serve'
   ];
-  const TOTAL_STEP_DOTS = 12;
+  const TOTAL_STEP_DOTS = 15;
 
   const SAUCES = [
     { id: 'shoyu', name: 'SHOYU', color: '#7a3e16', deep: '#4a230b', hi: '#d48d48', oil: '#f5c06b' },
@@ -583,26 +583,37 @@
       try {
         const raw = localStorage.getItem(CABINET_KEY);
         const arr = raw ? JSON.parse(raw) : [];
-        return Array.isArray(arr) ? arr : [];
+        return Array.isArray(arr) ? arr.filter((x) => x && typeof x === 'object') : [];
       } catch (_) { return []; }
     }
 
+    _syncCabinetBadge() {
+      if (this.btnCabinet) {
+        this.btnCabinet.textContent = this.cabinet.length > 0 ? `CABINET (${this.cabinet.length})` : 'CABINET';
+      }
+    }
+
     _saveToCabinet() {
-      const s = SAUCES[this.sauceIdx];
-      this.cabinet.unshift({
-        id: Date.now(),
+      const s = SAUCES[this.sauceIdx] || SAUCES[0];
+      const entry = {
+        id: Date.now() + '-' + Math.floor(Math.random() * 1000),
         batch: this.batches,
         sauce: s.id,
-        strands: this.strands,
-        toppings: this.toppings.slice(),
+        strands: this.strands || 32,
+        toppings: Array.isArray(this.toppings) ? this.toppings.slice() : [],
+        aroma: !!this.aromaSeared,
         at: new Date().toLocaleDateString()
-      });
+      };
+      this.cabinet.unshift(entry);
       if (this.cabinet.length > 36) this.cabinet.length = 36;
       try { localStorage.setItem(CABINET_KEY, JSON.stringify(this.cabinet)); } catch (_) {}
+      this._syncCabinetBadge();
     }
 
     openCabinet() {
       if (!this.cabinetModal || !this.cabinetGrid) return;
+      this.cabinet = this._loadCabinet();
+      this._syncCabinetBadge();
       this.cabinetGrid.innerHTML = '';
       if (this.cabinet.length === 0) {
         const empty = document.createElement('p');
@@ -610,19 +621,50 @@
         empty.textContent = 'NO BOWLS SAVED YET — FINISH A BATCH TO STORE IT!';
         this.cabinetGrid.appendChild(empty);
       } else {
-        this.cabinet.forEach((item) => {
+        this.cabinet.forEach((item, idx) => {
           const card = document.createElement('div');
           card.className = 'cab-item';
+          card.style.position = 'relative';
           const c = document.createElement('canvas');
           c.width = 160; c.height = 110;
           const cx = c.getContext('2d');
           cx.fillStyle = '#181a1d'; cx.fillRect(0, 0, 160, 110);
           const sObj = SAUCES.find((x) => x.id === item.sauce) || SAUCES[0];
-          drawBowlGraphic(cx, 80, 52, 0.66, sObj, item.toppings || [], { chopsticks: true });
+          const tops = Array.isArray(item.toppings) ? item.toppings : [];
+          try {
+            drawBowlGraphic(cx, 80, 52, 0.66, sObj, tops, { chopsticks: true });
+          } catch (_) {
+            cx.fillStyle = sObj.color || '#F5B700';
+            cx.beginPath(); cx.arc(80, 56, 28, 0, Math.PI * 2); cx.fill();
+          }
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = '×';
+          del.title = 'Remove bowl';
+          del.style.cssText = 'position:absolute;top:4px;right:4px;width:22px;height:22px;border:1px solid #464d58;border-radius:3px;background:rgba(17,19,21,0.88);color:#ECEEF0;font-weight:900;cursor:pointer;line-height:1;padding:0;';
+          del.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            this.cabinet.splice(idx, 1);
+            try { localStorage.setItem(CABINET_KEY, JSON.stringify(this.cabinet)); } catch (_) {}
+            this.openCabinet();
+          });
           const meta = document.createElement('div');
           meta.className = 'cab-meta mono';
-          meta.textContent = `#${String(item.batch).padStart(2, '0')} · ${sObj.name} · ${(item.toppings || []).length} TOP`;
-          card.appendChild(c); card.appendChild(meta);
+          meta.textContent = `#${String(item.batch || (idx + 1)).padStart(2, '0')} · ${sObj.name} · ${tops.length} TOP${item.aroma ? ' 🔥' : ''}`;
+          card.appendChild(c);
+          card.appendChild(del);
+          card.appendChild(meta);
+          card.style.cursor = 'pointer';
+          card.title = 'Tap to inspect this bowl';
+          card.addEventListener('click', () => {
+            const si = SAUCES.findIndex((x) => x.id === sObj.id);
+            this.sauceIdx = si >= 0 ? si : 0;
+            this.toppings = tops.slice();
+            this.aromaSeared = !!item.aroma;
+            this.step = 'serve';
+            this.cabinetModal.classList.add('hidden');
+            this._updateHUD();
+          });
           this.cabinetGrid.appendChild(card);
         });
       }
@@ -695,7 +737,7 @@
             return;
           }
         }
-        if (pt.x >= 380 && pt.x <= 498 && pt.y >= 134 && pt.y <= 168) {
+        if (pt.x >= 355 && pt.x <= 505 && pt.y >= 124 && pt.y <= 176) {
           this._advanceStep('toppings');
           return;
         }
@@ -716,7 +758,16 @@
             return;
           }
         }
-        if (pt.x >= 370 && pt.x <= 498 && pt.y >= 134 && pt.y <= 168) {
+        if (pt.x >= 350 && pt.x <= 505 && pt.y >= 124 && pt.y <= 176) {
+          this.aromaSeared = false;
+          this._advanceStep('aroma');
+        }
+      } else if (this.step === 'aroma') {
+        this.aromaSeared = true;
+        this.progress = Math.min(1, this.progress + 0.36);
+        this.brothWave = 0.9;
+        this.audio.playDrainSizzle();
+        if (this.progress >= 1) {
           this.batches++;
           localStorage.setItem('ss_batches', String(this.batches));
           if (window.updateMenuStats) window.updateMenuStats();
@@ -760,6 +811,10 @@
             this.sifterShake = 1.0;
             this.sifterX = Math.max(190, Math.min(330, pt.x));
             this.audio.playSift(); this._spawnFlourPuff(this.sifterX, 206, 9);
+            if (this.progress >= 1) this._advanceStep('salt');
+          } else if (this.step === 'salt') {
+            this.progress = Math.min(1, this.progress + 0.34);
+            this.audio.playSift(); this._spawnFlourPuff(260 + (Math.random() - 0.5) * 60, 210, 7);
             if (this.progress >= 1) this._advanceStep('egg');
           } else if (this.step === 'egg') {
             if (this.wellDepth < 0.99) {
@@ -810,8 +865,12 @@
               // Gentle tap speeds resting timer
               this.restTimer = Math.min(1, this.restTimer + 0.22);
               this.audio.playRestTick();
-              if (this.restTimer >= 1) this._advanceStep('roll');
+              if (this.restTimer >= 1) this._advanceStep('cut');
             }
+          } else if (this.step === 'cut') {
+            this.progress = Math.min(1, this.progress + 0.34);
+            this.audio.playFlourPat(); this._spawnFlourPuff(260, 232, 6);
+            if (this.progress >= 1) this._advanceStep('roll');
           } else if (this.step === 'roll') {
             this.progress = Math.min(1, this.progress + 0.24);
             this.stretch = this.progress;
@@ -827,7 +886,7 @@
             this.audio.playDrainSizzle();
             this._spawnDrainDrops(8);
             if (this.progress >= 1) this._advanceStep('sauce');
-          } else if (this.step === 'sauce' || this.step === 'toppings') {
+          } else if (this.step === 'sauce' || this.step === 'toppings' || this.step === 'aroma') {
             this._handleCanvasTap(pt);
           } else if (this.step === 'serve') {
             this.startGame();
@@ -1022,6 +1081,7 @@
     }
 
     _updateHUD() {
+      this._syncCabinetBadge();
       if (this.strandLabel) this.strandLabel.textContent = String(this.strands).padStart(2, '0');
       if (this.batchLabel) this.batchLabel.textContent = String(this.batches).padStart(2, '0');
     }
@@ -1766,9 +1826,9 @@
             ctx.font = '800 9.5px ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
             ctx.fillText(s.name, bx + 24, 303.5);
           });
-          ctx.fillStyle = '#F5B700'; rrect(ctx, 380, 134, 118, 34, 5); ctx.fill();
+          ctx.fillStyle = '#F5B700'; rrect(ctx, 358, 128, 142, 42, 5); ctx.fill();
           ctx.fillStyle = '#111315'; ctx.font = '900 10.5px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('TOPPINGS →', 439, 151);
+          ctx.fillText('TOPPINGS →', 429, 149);
         }
 
         if (live && activeStep === 'toppings') {
@@ -1784,9 +1844,15 @@
             ctx.font = '800 9.5px ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
             ctx.fillText(t.name, bx + 23, by + 14.5);
           });
-          ctx.fillStyle = '#3B9B63'; rrect(ctx, 370, 134, 128, 34, 5); ctx.fill();
+          ctx.fillStyle = '#3B9B63'; rrect(ctx, 354, 128, 144, 42, 5); ctx.fill();
           ctx.fillStyle = '#111315'; ctx.font = '900 10.5px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText('SAVE & SERVE', 434, 151);
+          ctx.fillText('AROMA OIL →', 426, 149);
+        }
+
+        if (live && activeStep === 'aroma') {
+          ctx.fillStyle = 'rgba(245,183,0,0.9)'; rrect(ctx, 350, 128, 150, 42, 5); ctx.fill();
+          ctx.fillStyle = '#111315'; ctx.font = '900 10.5px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(`TORCH & OIL (${Math.round(this.progress * 100)}%)`, 425, 149);
         }
 
         if (live && activeStep === 'serve') {
@@ -1850,16 +1916,19 @@
             : 'STEP 6/12 · BRUSH OIL SHEEN (SWIPE / TAP)';
 
           const msgs = {
-            sift: `STEP 1/12 · WEIGH & SIFT FLOUR (${Math.round(this.progress * 300)}g / 300g)`,
-            egg: eggMsg,
-            water: 'STEP 3/12 · POUR KANSUI WATER (TAP / DRAG)',
-            knead: 'STEP 4/12 · MIX & KNEAD DOUGH (DRAG / TAP)',
-            laminate: lamMsg,
-            rest: restMsg,
-            roll: 'STEP 7/12 · ROLL INTO ROPE (DRAG OUT / TAP)',
-            stretch: `STEP 8/12 · STRETCH & SLAP-FOLD (${this.strands} → ${this.strands * 2})`,
-            boil: this.boilTimer > 0 ? 'STEP 9/12 · BOILING 32 STRANDS...' : 'STEP 9/12 · 32 STRANDS — TAP TO BOIL',
-            drain: `STEP 10/12 · DRAIN & STRAIN (${Math.round(this.progress * 100)}%)`,
+            sift: `STEP 1/15 · WEIGH & SIFT FLOUR (${Math.round(this.progress * 300)}g / 300g)`,
+            salt: `STEP 2/15 · PINCH SEA SALT (${Math.round(this.progress * 100)}%)`,
+            egg: eggMsg.replace('2/12', '3/15'),
+            water: 'STEP 4/15 · POUR KANSUI WATER (TAP / DRAG)',
+            knead: 'STEP 5/15 · MIX & KNEAD DOUGH (DRAG / TAP)',
+            laminate: lamMsg.replace('5/12', '6/15'),
+            rest: restMsg.replace('6/12', '7/15'),
+            cut: `STEP 8/15 · TRIM & DUST DOUGH (${Math.round(this.progress * 100)}%)`,
+            roll: 'STEP 9/15 · ROLL INTO ROPE (DRAG OUT / TAP)',
+            stretch: `STEP 10/15 · STRETCH & SLAP-FOLD (${this.strands} → ${this.strands * 2})`,
+            boil: this.boilTimer > 0 ? 'STEP 11/15 · BOILING 32 STRANDS...' : 'STEP 11/15 · 32 STRANDS — TAP TO BOIL',
+            drain: `STEP 12/15 · DRAIN & STRAIN (${Math.round(this.progress * 100)}%)`,
+            aroma: `STEP 15/15 · AROMA OIL & TORCH SEAR — TAP TO SAVE!`,
             serve: 'SAVED TO CABINET — TAP FOR NEXT BATCH'
           };
           ctx.fillStyle = 'rgba(17,19,21,0.78)'; rrect(ctx, 76, 308, 368, 28, 5); ctx.fill();

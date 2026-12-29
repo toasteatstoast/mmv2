@@ -38,26 +38,77 @@
       <div class="mp-lobby">
 
         <div class="mp-panel">
-          <div class="mp-panel-row">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-              <button id="btn-host-room" class="hw-btn primary" type="button">HOST ROOM</button>
-              <input id="mp-code-input" class="mp-code-input" maxlength="4" placeholder="CODE" aria-label="Room Code">
-              <button id="btn-join-room" class="hw-btn" type="button">JOIN</button>
+          <!-- Connection Mode Switcher -->
+          <div class="mp-panel-row" style="justify-content:flex-start;">
+            <div class="seg-toggle" role="tablist" aria-label="Connection Mode">
+              <button class="seg-btn active" data-mp-mode="online" type="button">ONLINE</button>
+              <button class="seg-btn" data-mp-mode="offline" type="button">OFFLINE</button>
+              <button class="seg-btn" data-mp-mode="bt" type="button">BLUETOOTH</button>
+              <button class="seg-btn" data-mp-mode="guide" type="button">GUIDE</button>
             </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="btn-sim-tab" class="hw-btn" type="button" title="Open a linked simulated 2nd screen tab">+ SIM SCREEN</button>
-              <button id="btn-open-cal" class="hw-btn" type="button">SWIPE-TO-LINK</button>
-              <button id="btn-leave-room" class="hw-btn" type="button">SOLO</button>
+            <button id="btn-open-cal" class="hw-btn" type="button">SWIPE-TO-LINK</button>
+          </div>
+
+          <!-- ONLINE PANE (PeerJS + QR) -->
+          <div id="pane-online" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="mp-panel-row">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button id="btn-host-room" class="hw-btn primary" type="button">HOST ROOM</button>
+                <input id="mp-code-input" class="mp-code-input" maxlength="4" placeholder="CODE" aria-label="Room Code">
+                <button id="btn-join-room" class="hw-btn" type="button">JOIN</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button id="btn-sim-tab" class="hw-btn" type="button">+ SIM SCREEN</button>
+                <button id="btn-leave-room" class="hw-btn" type="button">SOLO</button>
+              </div>
+            </div>
+            <div id="mp-qr-box" class="mp-qr-box" style="display:none;">
+              <img id="mp-qr-img" class="mp-qr-img" alt="Scan to join room">
+              <div style="display:flex;flex-direction:column;gap:4px;min-width:180px;">
+                <div style="font-family:var(--font-mono);font-size:1.15rem;font-weight:900;color:var(--accent);" id="mp-room-code-display">----</div>
+                <div id="mp-join-url" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);word-break:break-all;"></div>
+                <button id="btn-copy-link" class="hw-btn" style="align-self:flex-start;margin-top:2px;" type="button">COPY LINK</button>
+              </div>
             </div>
           </div>
 
-          <div id="mp-qr-box" class="mp-qr-box" style="display:none;">
-            <img id="mp-qr-img" class="mp-qr-img" alt="Scan to join room">
-            <div style="display:flex;flex-direction:column;gap:4px;min-width:180px;">
-              <div style="font-family:var(--font-mono);font-size:1.15rem;font-weight:900;color:var(--accent);" id="mp-room-code-display">----</div>
-              <div id="mp-join-url" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);word-break:break-all;"></div>
-              <button id="btn-copy-link" class="hw-btn" style="align-self:flex-start;margin-top:2px;" type="button">COPY LINK</button>
+          <!-- OFFLINE PANE (Hotspot / BT Tethering Direct WebRTC) -->
+          <div id="pane-offline" style="display:none;flex-direction:column;gap:8px;">
+            <div style="font-size:0.75rem;color:var(--muted);line-height:1.4;">
+              Works <strong>100% offline</strong> with zero internet server! Use Phone Hotspot, local Wi-Fi, or <strong>Bluetooth Tethering (PAN)</strong>, then swap Offer/Answer below (or play same-device pass-and-play immediately).
             </div>
+            <div class="mp-panel-row" style="justify-content:flex-start;">
+              <button id="btn-off-offer" class="hw-btn primary" type="button">1. HOST: CREATE OFFER</button>
+              <button id="btn-off-answer" class="hw-btn" type="button">2. GUEST: MAKE ANSWER</button>
+              <button id="btn-off-connect" class="hw-btn" type="button">3. HOST: CONNECT</button>
+              <button id="btn-off-copy" class="hw-btn" type="button">COPY OUTPUT</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <textarea id="off-sdp-out" readonly rows="3" placeholder="Output Offer/Answer appears here..." style="background:var(--well);color:var(--accent);border:1px solid var(--border);border-radius:3px;font-family:var(--font-mono);font-size:0.65rem;padding:6px;resize:none;"></textarea>
+              <textarea id="off-sdp-in" rows="3" placeholder="Paste other phone's Offer/Answer here..." style="background:var(--well);color:var(--text);border:1px solid var(--border);border-radius:3px;font-family:var(--font-mono);font-size:0.65rem;padding:6px;resize:none;"></textarea>
+            </div>
+            <div id="off-status-msg" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--accent);">Ready for offline link or instant pass-and-play.</div>
+          </div>
+
+          <!-- BLUETOOTH PANE -->
+          <div id="pane-bt" style="display:none;flex-direction:column;gap:8px;">
+            <div style="font-size:0.75rem;color:var(--muted);line-height:1.4;">
+              <strong>Direct BLE Relay (Chrome / Android / Edge):</strong> Connects to a Bluetooth Low Energy Nordic UART relay device.<br>
+              <strong>iOS Safari / No BLE Hardware:</strong> Browsers cannot host a direct phone-to-phone Bluetooth GATT server. For 2 iPhones over Bluetooth, enable <em>Bluetooth Tethering</em> (Personal Hotspot) and use the <strong>OFFLINE</strong> tab!
+            </div>
+            <div class="mp-panel-row" style="justify-content:flex-start;">
+              <button id="btn-bt-scan" class="hw-btn primary" type="button">SCAN BLE RELAY</button>
+            </div>
+            <div id="bt-status-msg" style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);"></div>
+          </div>
+
+          <!-- DETAILED INSTRUCTIONS GUIDE PANE -->
+          <div id="pane-guide" style="display:none;flex-direction:column;gap:8px;font-size:0.76rem;line-height:1.5;color:var(--text);">
+            <div><strong style="color:var(--accent);">1. ONLINE (Any Internet / Wi-Fi / 5G):</strong> Tap <code>HOST ROOM</code>. Have friends scan the QR code or enter the 4-letter code and tap <code>JOIN</code>.</div>
+            <div><strong style="color:var(--accent);">2. OFFLINE — SAME DEVICE (Pass-and-Play / Solo AI):</strong> Just tap any game card directly! Chess 2D, Chess 3D, Connect 4, Air Hockey (split-screen), Pong, Tennis, and Fishing all work offline immediately. On desktop, click <code>+ SIM SCREEN</code> to link 2 tabs locally.</div>
+            <div><strong style="color:var(--accent);">3. OFFLINE — TWO PHONES (No Internet, Bluetooth or Hotspot):</strong> Turn on Personal Hotspot on Phone 1 and connect Phone 2 via Wi-Fi <em>or</em> Bluetooth Tethering. Open the <strong>OFFLINE</strong> tab: Host taps <code>1. CREATE OFFER</code> → send text to Guest → Guest pastes &amp; taps <code>2. MAKE ANSWER</code> → send back → Host pastes &amp; taps <code>3. CONNECT</code>.</div>
+            <div><strong style="color:var(--accent);">4. BLUETOOTH (BLE UART Relay):</strong> On Android/Desktop Chrome with a Nordic UART BLE bridge, use the <strong>BLUETOOTH</strong> tab → <code>SCAN BLE RELAY</code>.</div>
+            <div><strong style="color:var(--accent);">5. MOSAIC SCREEN SETUP:</strong> For Fishing, Pong, Tennis, and Air Hockey, place phones side-by-side, tap <code>SWIPE-TO-LINK</code>, swipe straight from Phone A's right edge into Phone B's left edge, then hit <code>SEND TEST DOT</code>.</div>
           </div>
         </div>
 
@@ -113,26 +164,26 @@
 
   </div>
 
-  <!-- External CDN deps (static, zero backend) -->
+  <!-- External CDN deps (static, zero backend; cached by Service Worker after 1st load) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.5/peerjs.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Core Multiplayer & Mosaic Modules -->
-  <script src="./mp/mp-audio.js?v=23"></script>
-  <script src="./mp/peer-net.js?v=23"></script>
-  <script src="./mp/mosaic-cal.js?v=23"></script>
-  <script src="./mp/chess-engine.js?v=23"></script>
+  <script src="./mp/mp-audio.js?v=24"></script>
+  <script src="./mp/peer-net.js?v=24"></script>
+  <script src="./mp/mosaic-cal.js?v=24"></script>
+  <script src="./mp/chess-engine.js?v=24"></script>
 
   <!-- 7 Multiplayer / Mosaic Games -->
-  <script src="./mp/games/mosaic-fishing.js?v=23"></script>
-  <script src="./mp/games/mosaic-pong.js?v=23"></script>
-  <script src="./mp/games/mosaic-tennis.js?v=23"></script>
-  <script src="./mp/games/chess-2d.js?v=23"></script>
-  <script src="./mp/games/chess-3d.js?v=23"></script>
-  <script src="./mp/games/air-hockey.js?v=23"></script>
-  <script src="./mp/games/connect-4.js?v=23"></script>
+  <script src="./mp/games/mosaic-fishing.js?v=24"></script>
+  <script src="./mp/games/mosaic-pong.js?v=24"></script>
+  <script src="./mp/games/mosaic-tennis.js?v=24"></script>
+  <script src="./mp/games/chess-2d.js?v=24"></script>
+  <script src="./mp/games/chess-3d.js?v=24"></script>
+  <script src="./mp/games/air-hockey.js?v=24"></script>
+  <script src="./mp/games/connect-4.js?v=24"></script>
 
   <!-- Hub Controller -->
-  <script src="./mp/mp-app.js?v=23"></script>
+  <script src="./mp/mp-app.js?v=24"></script>
 </body>
 </html>

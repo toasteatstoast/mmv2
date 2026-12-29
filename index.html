@@ -50,6 +50,7 @@
           <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
           <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
           <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+          <button class="seg-btn" data-nav-target="bowling" type="button">BOWL</button>
         </div>
 
         <div class="deck-bar-right">
@@ -446,6 +447,20 @@
             <span class="card-play-cta">PLAY</span>
           </div>
         </button>
+
+        <!-- BAY 26: BOWLING -->
+        <button id="card-bowling" class="game-card card-bowling" type="button" aria-label="Play 10-Pin Bowling">
+          <div class="card-well" aria-hidden="true">
+            <canvas id="menu-bowling-preview" width="320" height="200"></canvas>
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <h2>BOWLING</h2>
+              <span class="card-stat mono" id="menu-bw-best">HI 000</span>
+            </div>
+            <span class="card-play-cta">PLAY</span>
+          </div>
+        </button>
       </main>
     </section>
 
@@ -484,6 +499,7 @@
           <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
           <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
           <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+          <button class="seg-btn" data-nav-target="bowling" type="button">BOWL</button>
         </div>
 
         <div class="deck-bar-right">
@@ -604,6 +620,7 @@
           <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
           <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
           <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+          <button class="seg-btn" data-nav-target="bowling" type="button">BOWL</button>
         </div>
 
         <div class="deck-bar-right">
@@ -711,6 +728,7 @@
           <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
           <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
           <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+          <button class="seg-btn" data-nav-target="bowling" type="button">BOWL</button>
         </div>
 
         <div class="deck-bar-right">
@@ -830,6 +848,7 @@
           <button class="seg-btn" data-nav-target="lane-rage" type="button">RAGE</button>
           <button class="seg-btn" data-nav-target="boolets-aliens" type="button">BOOLETS</button>
           <button class="seg-btn" data-nav-target="highway-space" type="button">CHAOS</button>
+          <button class="seg-btn" data-nav-target="bowling" type="button">BOWL</button>
         </div>
 
         <div class="deck-bar-right">
@@ -2265,6 +2284,43 @@
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="suite-toast" class="suite-toast mono hidden" role="status" aria-live="polite"></div>
 
+    <!-- ==================== BOWLING SCREEN ==================== -->
+    <section id="screen-bowling" class="screen" aria-label="10-Pin Bowling">
+      <header class="deck-topbar">
+        <div class="deck-bar-left"><button id="btn-bw-home" class="hw-btn" type="button">MENU</button></div>
+        <div class="seg-toggle" role="tablist">
+          <button class="seg-btn" data-nav-target="minesweeper" type="button">MINES</button>
+          <button class="seg-btn" data-nav-target="chef" type="button">CHEF</button>
+          <button class="seg-btn" data-nav-target="bishi-bashi" type="button">BISHI</button>
+          <button class="seg-btn" data-nav-target="stretch-slap" type="button">NOODLE</button>
+          <button class="seg-btn" data-nav-target="agriculture" type="button">FARM</button>
+          <button class="seg-btn active" data-nav-target="bowling" type="button">BOWL</button>
+        </div>
+        <div class="deck-bar-right"><button id="btn-bw-sound" class="hw-btn sound-toggle-btn" type="button"><span class="sound-icon">SFX</span></button></div>
+      </header>
+      <div class="game-hud">
+        <div class="hud-left" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label style="font-size:0.68rem;color:var(--muted);display:flex;align-items:center;gap:4px;">SPIN <input id="bw-spin-slider" type="range" min="-1" max="1" step="0.05" value="0" style="width:68px;"></label>
+          <label style="font-size:0.68rem;color:var(--muted);display:flex;align-items:center;gap:4px;">PWR <input id="bw-power-slider" type="range" min="0.45" max="1" step="0.05" value="0.82" style="width:68px;"></label>
+        </div>
+        <div class="hud-center">
+          <div class="readout-box"><span class="readout-lbl">SCORE</span><span id="bw-score-val" class="readout-val mono">0</span></div>
+          <div class="readout-box"><span class="readout-lbl">FRAME</span><span id="bw-frame-val" class="readout-val mono">1/10</span></div>
+          <div class="readout-box"><span class="readout-lbl">BEST</span><span id="bw-best-val" class="readout-val mono">0</span></div>
+          <div class="readout-box"><span class="readout-lbl">STATE</span><span id="bw-status-val" class="readout-val mono">AIM</span></div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-bw-throw" class="hw-btn primary" type="button">BOWL</button>
+          <button id="btn-bw-reset" class="hw-btn accent-outline" type="button">RESET</button>
+        </div>
+      </div>
+      <div class="asmr-console-layout">
+        <div class="mh-screen-frame"><div class="mh-lcd-bezel">
+          <canvas id="bw-canvas" aria-label="Bowling Lane Canvas"></canvas>
+        </div></div>
+      </div>
+    </section>
+
     <!-- ==================== iOS ADD TO HOME SCREEN MODAL ==================== -->
     <div id="install-modal" class="ms-modal hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
       <div class="ms-modal-card install-card">
@@ -2302,19 +2358,20 @@
   <script src="./helmet.js?v=13"></script>
   <script src="./egg.js?v=18"></script>
   <script src="./flagman.js?v=18"></script>
-  <script src="./bishi-bashi.js?v=19"></script>
+  <script src="./bishi-bashi.js?v=24"></script>
   <script src="./agri-art.js?v=19"></script>
   <script src="./agriculture.js?v=22"></script>
   <script src="./lawn-art.js?v=19"></script>
   <script src="./lawn-mowing.js?v=21"></script>
   <script src="./snow-box.js?v=19"></script>
   <script src="./purr-brush.js?v=18"></script>
-  <script src="./stretch-slap.js?v=18"></script>
+  <script src="./stretch-slap.js?v=24"></script>
   <script src="./frost-fog.js?v=16"></script>
   <script src="./velvet-putty.js?v=17"></script>
   <script src="./lane-rage.js?v=22"></script>
   <script src="./boolets-aliens.js?v=22"></script>
   <script src="./highway-space.js?v=22"></script>
-  <script src="./app.js?v=22"></script>
+  <script src="./bowling.js?v=24"></script>
+  <script src="./app.js?v=24"></script>
 </body>
 </html>

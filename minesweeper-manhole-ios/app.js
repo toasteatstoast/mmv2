@@ -33,6 +33,7 @@
   const screenLaneRage = document.getElementById('screen-lane-rage');
   const screenBooletsAliens = document.getElementById('screen-boolets-aliens');
   const screenHighwaySpace = document.getElementById('screen-highway-space');
+  const screenBowling = document.getElementById('screen-bowling');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shopModal = document.getElementById('shop-modal');
@@ -70,6 +71,7 @@
   const laneRage = new window.LaneRageGame();
   const booletsAliens = new window.BooletsAliensGame();
   const highwaySpace = new window.HighwaySpaceGame();
+  const bowling = new window.BowlingGame();
 
   const ALL_GAMES = {
     minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
@@ -78,7 +80,8 @@
     'purr-brush': purrBrush, 'stretch-slap': stretchSlap,
     'frost-fog': frostFog, 'velvet-putty': velvetPutty,
     agriculture, 'lawn-mowing': lawnMowing, 'snow-box': snowBox,
-    'lane-rage': laneRage, 'boolets-aliens': booletsAliens, 'highway-space': highwaySpace
+    'lane-rage': laneRage, 'boolets-aliens': booletsAliens, 'highway-space': highwaySpace,
+    bowling
   };
   const ALL_SCREENS = {
     menu: screenMenu,
@@ -106,7 +109,8 @@
     'snow-box': screenSnowBox,
     'lane-rage': screenLaneRage,
     'boolets-aliens': screenBooletsAliens,
-    'highway-space': screenHighwaySpace
+    'highway-space': screenHighwaySpace,
+    bowling: screenBowling
   };
 
   let activeScreen = 'menu';
@@ -154,7 +158,7 @@
       try { chef.setStyle(isModern ? 'modern' : 'classic'); } catch (_) {}
     }
     // Re-render all menu previews and active game canvas immediately
-    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box', 'lane-rage', 'boolets-aliens', 'highway-space'].forEach((k) => {
+    ['manhole', 'chef', 'octopus', 'parachute', 'fire-attack', 'lion', 'vermin', 'fire', 'ball', 'turtle-bridge', 'helmet', 'egg', 'flagman', 'bishi-bashi', 'purr-brush', 'stretch-slap', 'frost-fog', 'velvet-putty', 'agriculture', 'lawn-mowing', 'snow-box', 'lane-rage', 'boolets-aliens', 'highway-space', 'bowling'].forEach((k) => {
       if (ALL_GAMES[k] && ALL_GAMES[k].renderMenuPreview) ALL_GAMES[k].renderMenuPreview();
     });
     if (activeScreen !== 'menu' && ALL_GAMES[activeScreen] && ALL_GAMES[activeScreen]._render) {
@@ -444,7 +448,8 @@
     ['card-snow-box', 'snow-box'],
     ['card-lane-rage', 'lane-rage'],
     ['card-boolets-aliens', 'boolets-aliens'],
-    ['card-highway-space', 'highway-space']
+    ['card-highway-space', 'highway-space'],
+    ['card-bowling', 'bowling']
   ].forEach(([id, screen]) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
@@ -517,6 +522,8 @@
   if (baHome) baHome.addEventListener('click', () => showScreen('menu'));
   const hsHome = document.getElementById('btn-hs-home');
   if (hsHome) hsHome.addEventListener('click', () => showScreen('menu'));
+  const bwHome = document.getElementById('btn-bw-home');
+  if (bwHome) bwHome.addEventListener('click', () => showScreen('menu'));
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

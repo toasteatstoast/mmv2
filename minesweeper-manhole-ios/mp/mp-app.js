@@ -1,7 +1,9 @@
 /* ==========================================================================
-   mp-app.js — Multiplayer & Mosaic Mode Hub Controller
-   - Manages PeerJS / BroadcastChannel rooms, QR pairing, Swipe-to-Link
-     Mosaic Calibration, theme sync, mute toggle, and all 7 game modules
+   mp-app.js — Multiplayer & Mosaic Mode Hub Controller (v24)
+   - ONLINE (PeerJS 1.5.5 + QR Code)
+   - OFFLINE (Local Tabs + Manual WebRTC Offer/Answer for Hotspot/BT PAN)
+   - BLUETOOTH (Web Bluetooth UART Relay scanner + honest iOS guidance)
+   - Swipe-to-Link Mosaic Calibration + 7 Multiplayer Games
    ========================================================================== */
 (function () {
   const net = window.PeerNet;
@@ -33,6 +35,11 @@
     };
   }
 
+  // Register Service Worker for offline caching
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./mp/sw.js').catch(() => {});
+  }
+
   // Mute button
   const muteBtn = $('mp-mute');
   function syncMuteUI() {
@@ -47,6 +54,18 @@
     if (el) el.classList.add('active');
   }
 
+  // Mode Tabs (ONLINE / OFFLINE / BLUETOOTH / GUIDE)
+  document.querySelectorAll('[data-mp-mode]').forEach((btn) => {
+    btn.onclick = () => {
+      const m = btn.dataset.mpMode;
+      document.querySelectorAll('[data-mp-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+      ['pane-online', 'pane-offline', 'pane-bt', 'pane-guide'].forEach((pid) => {
+        const el = $(pid);
+        if (el) el.style.display = pid === `pane-${m}` ? 'flex' : 'none';
+      });
+    };
+  });
+
   function updateRoomUI() {
     const statusBadge = $('mp-status-badge');
     const countBadge = $('mp-player-count');
@@ -55,14 +74,14 @@
     const roomText = $('mp-room-code-display');
 
     const connected = net.status === 'connected';
-    statusBadge.textContent = net.room ? `${net.role.toUpperCase()} · ${net.room}` : 'LOCAL SOLO';
+    statusBadge.textContent = net.statusMsg || (net.room ? `${net.role.toUpperCase()} · ${net.room}` : 'LOCAL SOLO');
     statusBadge.className = 'mp-badge ' + (connected ? 'ok' : (net.status === 'connecting' ? 'warn' : ''));
     const count = net.getPlayerCount();
     cal.totalSlots = count;
     if (cal.slot >= count) cal.slot = Math.max(0, count - 1);
     countBadge.textContent = `${count}P`;
 
-    if (net.room) {
+    if (net.room && net.transport === 'online') {
       qrBox.style.display = 'flex';
       roomText.textContent = net.room;
       const url = net.getJoinUrl();
@@ -123,7 +142,7 @@
       setScore: (t) => { $('mp-game-score').textContent = t; }
     });
 
-    if (!fromNet && net.role === 'host') {
+    if (!fromNet && (net.role === 'host')) {
       net.broadcast({ kind: 'mp_launch', gameId: id });
     }
   }
@@ -136,7 +155,7 @@
     showView('view-lobby');
   }
 
-  // Wire buttons
+  // Online buttons
   $('btn-host-room').onclick = () => { audio.unlock(); audio.click(); net.hostRoom(); updateRoomUI(); };
   $('btn-join-room').onclick = () => {
     audio.unlock(); audio.click();
@@ -152,6 +171,76 @@
     setTimeout(() => { $('btn-copy-link').textContent = 'COPY LINK'; }, 1200);
   };
   $('btn-leave-room').onclick = () => { net.disconnect(); updateRoomUI(); };
+
+  // Offline Manual WebRTC Offer/Answer buttons (works on Hotspot OR Bluetooth Tethering!)
+  const offOut = $('off-sdp-out');
+  const offIn = $('off-sdp-in');
+  const offMsg = $('off-status-msg');
+  if ($('btn-off-offer')) {
+    $('btn-off-offer').onclick = async () => {
+      try {
+        audio.unlock();
+        offMsg.textContent = 'Generating offer (wait 1-2s)...';
+        offOut.value = await net.createManualOffer();
+        offMsg.textContent = 'Copy & send this OFFER to Phone 2, then paste their ANSWER below.';
+      } catch (err) {
+        offMsg.textContent = 'Error: ' + (err.message || err);
+      }
+    };
+  }
+  if ($('btn-off-answer')) {
+    $('btn-off-answer').onclick = async () => {
+      try {
+        audio.unlock();
+        if (!offIn.value.trim()) { offMsg.textContent = 'Paste Host OFFER into input box first.'; return; }
+        offOut.value = await net.acceptManualOffer(offIn.value);
+        offMsg.textContent = 'Copy & send this ANSWER back to Host!';
+      } catch (err) {
+        offMsg.textContent = 'Error: ' + (err.message || err);
+      }
+    };
+  }
+  if ($('btn-off-connect')) {
+    $('btn-off-connect').onclick = async () => {
+      try {
+        audio.unlock();
+        if (!offIn.value.trim()) { offMsg.textContent = 'Paste Guest ANSWER into input box first.'; return; }
+        await net.finishManualAnswer(offIn.value);
+        offMsg.textContent = 'Handshake sent! Connecting offline...';
+      } catch (err) {
+        offMsg.textContent = 'Error: ' + (err.message || err);
+      }
+    };
+  }
+  if ($('btn-off-copy')) {
+    $('btn-off-copy').onclick = () => {
+      if (!offOut.value) return;
+      if (navigator.clipboard) navigator.clipboard.writeText(offOut.value).catch(() => {});
+      offOut.select();
+      offMsg.textContent = 'Copied to clipboard!';
+    };
+  }
+
+  // Bluetooth button
+  const btStatus = $('bt-status-msg');
+  if (btStatus) {
+    btStatus.textContent = net.isBluetoothSupported()
+      ? 'Web Bluetooth detected. Tap SCAN BLE RELAY to pair with a Nordic UART bridge.'
+      : 'This browser (e.g. iOS Safari) does not support Web Bluetooth. Use Bluetooth Tethering + OFFLINE tab instead!';
+  }
+  if ($('btn-bt-scan')) {
+    $('btn-bt-scan').onclick = async () => {
+      try {
+        audio.unlock();
+        const name = await net.connectBluetoothRelay();
+        btStatus.textContent = `Connected to BLE relay: ${name}`;
+      } catch (err) {
+        btStatus.textContent = err.message || String(err);
+      }
+    };
+  }
+
+  // Navigation
   $('btn-open-cal').onclick = () => { showView('view-cal'); updateCalUI(); };
   $('btn-cal-back').onclick = () => showView('view-lobby');
   $('btn-game-back').onclick = backToLobby;
@@ -201,10 +290,7 @@
   net.onData = (msg, fromId) => {
     if (!msg) return;
     if (msg.kind === 'mp_launch' && msg.gameId) { launchGame(msg.gameId, true); return; }
-    if (msg.kind === 'mosaic_swipe_out') {
-      cal.lastSwipeOut = msg;
-      return;
-    }
+    if (msg.kind === 'mosaic_swipe_out') { cal.lastSwipeOut = msg; return; }
     if (msg.kind === 'mosaic_dot_req' && net.role === 'host') {
       cal.dot = { wx: -0.05, wy: 0.5, vx: 0.65, active: true };
       net.broadcast({ kind: 'mosaic_dot', wx: -0.05, wy: 0.5, vx: 0.65 });

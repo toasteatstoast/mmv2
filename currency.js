@@ -46,7 +46,20 @@
     { id: 'artisan_flour', name: 'ARTISAN FLOUR', game: 'global', cost: 40, repeatable: true, desc: 'Extra flour puffs in Stretch & Slap' },
     { id: 'defrost_pro', name: 'DEFROST PRO', game: 'global', cost: 45, desc: 'Faster heater vent in Frost & Fog' },
     { id: 'silicone_mat', name: 'SLIDE MAT', game: 'global', cost: 40, desc: 'Low-friction surface for Velvet Putty' },
-    { id: 'mega_sprinkler', name: 'MEGA SPRINKLER', game: 'agriculture', cost: 110, repeatable: true, desc: '+25% faster farm auto-moisture' }
+    { id: 'mega_sprinkler', name: 'MEGA SPRINKLER', game: 'agriculture', cost: 110, repeatable: true, desc: '+25% faster farm auto-moisture' },
+    // v24 Bowling, Bishi Bashi, Noodle & Prestige Expansion
+    { id: 'bowling_pro_ball', name: 'PRO BOWL BALL', game: 'global', cost: 65, desc: 'Larger radius & speed in Bowling' },
+    { id: 'bowling_oil_grip', name: 'PRO OIL GRIP', game: 'global', cost: 55, desc: 'Sharper hook curve in Bowling' },
+    { id: 'bowling_strike_bonus', name: 'STRIKE BONUS', game: 'global', cost: 50, repeatable: true, desc: '+3¢ extra coins per Bowling strike' },
+    { id: 'bowling_golden_pins', name: 'GOLDEN PINS', game: 'global', cost: 90, desc: 'Golden pin deck & spark bursts' },
+    { id: 'bishi_extra_time', name: 'BISHI CLOCK +', game: 'global', cost: 60, repeatable: true, desc: '+0.8s bonus time per Bishi round' },
+    { id: 'bishi_combo_mult', name: 'BISHI HYPE', game: 'global', cost: 55, repeatable: true, desc: '+10% score bonus in Bishi Bashi' },
+    { id: 'bishi_shield', name: 'BISHI SHIELD', game: 'global', cost: 85, desc: 'Extra chance on tough microgames' },
+    { id: 'noodle_golden_ladle', name: 'GOLDEN LADLE', game: 'global', cost: 50, desc: 'Luxury broth sheen in Stretch & Slap' },
+    { id: 'noodle_master_pack', name: 'MASTER FLOUR', game: 'global', cost: 45, repeatable: true, desc: '+5¢ bonus on saved noodle bowls' },
+    { id: 'diamond_crate', name: 'DIAMOND CRATE', game: 'global', cost: 120, repeatable: true, desc: 'High-roller roll: win 60¢–300¢!' },
+    { id: 'coin_doubler_temp', name: 'JACKPOT CHARM', game: 'global', cost: 75, repeatable: true, desc: 'Instant reward burst: +80¢–130¢' },
+    { id: 'arcade_crown', name: 'ARCADE CROWN', game: 'global', cost: 250, desc: 'Prestige badge for true legends' }
   ];
 
   const GAME_META = {
@@ -85,7 +98,19 @@
     artisan_flour: '🍜',
     defrost_pro: '🌡️',
     silicone_mat: '🫧',
-    mega_sprinkler: '💦'
+    mega_sprinkler: '💦',
+    bowling_pro_ball: '🎳',
+    bowling_oil_grip: '🌀',
+    bowling_strike_bonus: '🎯',
+    bowling_golden_pins: '🏆',
+    bishi_extra_time: '⏳',
+    bishi_combo_mult: '🔥',
+    bishi_shield: '🛡️',
+    noodle_golden_ladle: '🥄',
+    noodle_master_pack: '🥡',
+    diamond_crate: '💎',
+    coin_doubler_temp: '🍀',
+    arcade_crown: '👑'
   };
 
   /* -------------------- Storage Helpers -------------------- */
