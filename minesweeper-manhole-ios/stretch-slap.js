@@ -607,6 +607,11 @@
       this.cabinet.unshift(entry);
       if (this.cabinet.length > 36) this.cabinet.length = 36;
       try { localStorage.setItem(CABINET_KEY, JSON.stringify(this.cabinet)); } catch (_) {}
+      // Reward coins for completing & saving a noodle bowl
+      if (window.SuiteCurrency && window.SuiteCurrency.addCoins) {
+        const bonus = window.SuiteCurrency.getCount ? window.SuiteCurrency.getCount('noodle_master_pack') * 5 : 0;
+        window.SuiteCurrency.addCoins(15 + bonus);
+      }
       this._syncCabinetBadge();
     }
 

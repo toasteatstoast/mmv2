@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=27">
+  <link rel="stylesheet" href="./styles.css?v=28">
 </head>
 <body>
   <div id="app">
@@ -537,6 +537,10 @@
             <option value="cross">CROSS FORT</option>
             <option value="heart">HEART</option>
             <option value="islands">TWIN ISLANDS</option>
+            <option value="snake">SNAKE SWEEP</option>
+            <option value="spiral">SPIRAL MAZE</option>
+            <option value="checker">CHECKER</option>
+            <option value="rush">MINE RUSH</option>
           </select>
           <button id="btn-ms-theme" class="hw-btn" type="button" title="Cycle Board Theme">
             <span id="ms-theme-label">CLASSIC</span>
@@ -577,6 +581,10 @@
           <button id="btn-mode-dig" class="seg-btn active" type="button">DIG</button>
           <button id="btn-mode-flag" class="seg-btn" type="button">FLAG</button>
         </div>
+        <button id="btn-ms-radar" class="hw-btn" type="button" title="Reveal 1 safe tile" style="padding:0 7px;font-size:0.7rem;">🔍</button>
+        <button id="btn-ms-xray" class="hw-btn" type="button" title="Flash 1 mine (15¢)" style="padding:0 7px;font-size:0.7rem;">💡15¢</button>
+        <button id="btn-ms-shield" class="hw-btn" type="button" title="Shield next mine (20¢)" style="padding:0 7px;font-size:0.7rem;">🛡20¢</button>
+        <button id="btn-ms-freeze" class="hw-btn" type="button" title="Freeze timer 10s (10¢)" style="padding:0 7px;font-size:0.7rem;">❄10¢</button>
         <div class="kb-hint mono">R = RESET</div>
         <div class="ms-zoom-controls">
           <button id="btn-zoom-out" class="hw-btn zoom-btn" type="button" aria-label="Zoom out">−</button>

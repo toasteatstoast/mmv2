@@ -531,15 +531,46 @@
     get: get,
     getLifetime: getLifetime,
     add: add,
+    addCoins: add,
     spend: spend,
     hasTool: hasTool,
     buyTool: buyTool,
     getOwned: getOwned,
     getStack: getStack,
+    getCount: getStack,
     addStack: addStack,
     onChange: onChange,
     awardFromScore: awardFromScore,
     playCoin: playCoin,
     renderShop: renderShop
   };
+
+  // Universal passive score-to-coins watcher so EVERY classic game earns coins
+  // (Game & Watch classics, Purr & Brush, Frost & Fog, Velvet Putty, etc.)
+  const _lastScoreMap = new Map();
+  setInterval(() => {
+    try {
+      const active = document.querySelector('.screen.active');
+      if (!active || active.id === 'screen-menu') return;
+      const sid = active.id;
+      if (/agriculture|lawn-mowing|snow-box|lane-rage|boolets-aliens|highway-space|bishi-bashi|bowling|claw-machine/.test(sid)) return;
+      const boxes = active.querySelectorAll('.readout-box');
+      for (const box of boxes) {
+        const lbl = box.querySelector('.readout-lbl');
+        const val = box.querySelector('.readout-val');
+        if (!lbl || !val) continue;
+        const name = (lbl.textContent || '').trim().toUpperCase();
+        if (name !== 'SCORE' && name !== 'PTS' && name !== 'CATCHES' && name !== 'COATS' && name !== 'CLEARED' && name !== 'HITS') continue;
+        const cur = parseInt((val.textContent || '').replace(/[^0-9]/g, ''), 10);
+        if (!Number.isFinite(cur)) continue;
+        const key = `${sid}:${name}`;
+        const prev = _lastScoreMap.has(key) ? _lastScoreMap.get(key) : cur;
+        _lastScoreMap.set(key, cur);
+        if (cur > prev && cur - prev <= 500) {
+          const reward = Math.max(1, Math.min(10, Math.ceil((cur - prev) / 2)));
+          add(reward);
+        }
+      }
+    } catch (_) {}
+  }, 1100);
 })();

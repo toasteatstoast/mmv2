@@ -17,7 +17,11 @@
     donut:   { cols: 15, rows: 15, mines: 32, shape: 'donut' },
     cross:   { cols: 15, rows: 15, mines: 24, shape: 'cross' },
     heart:   { cols: 15, rows: 14, mines: 28, shape: 'heart' },
-    islands: { cols: 19, rows: 11, mines: 30, shape: 'islands' }
+    islands: { cols: 19, rows: 11, mines: 30, shape: 'islands' },
+    snake:   { cols: 17, rows: 13, mines: 26, shape: 'snake' },
+    spiral:  { cols: 15, rows: 15, mines: 28, shape: 'spiral' },
+    checker: { cols: 16, rows: 12, mines: 26, shape: 'checker' },
+    rush:    { cols: 14, rows: 10, mines: 36 }
   };
 
   function isVoidCell(shape, r, c, rows, cols) {
@@ -34,6 +38,27 @@
     }
     if (shape === 'islands') {
       return Math.abs(nc) < 0.14 && Math.abs(nr) > 0.25;
+    }
+    if (shape === 'snake') {
+      // Winding serpentine corridor across the grid
+      if (r % 4 === 1 && c < cols - 2) return true;
+      if (r % 4 === 3 && c > 1) return true;
+      return false;
+    }
+    if (shape === 'spiral') {
+      // Concentric ring walls with alternating doorway gaps
+      const dist = Math.min(r, c, rows - 1 - r, cols - 1 - c);
+      if (dist % 2 === 1 && dist < Math.floor(Math.min(rows, cols) / 2)) {
+        if (dist === 1 && r === 1 && c === cols - 2) return false;
+        if (dist === 3 && r === rows - 4 && c === 3) return false;
+        if (dist === 5 && r === 5 && c === cols - 6) return false;
+        return true;
+      }
+      return false;
+    }
+    if (shape === 'checker') {
+      // Fortified checkerboard pillars
+      return r % 3 === 1 && c % 3 === 1;
     }
     return false;
   }
@@ -182,6 +207,19 @@
         this.modalEl.classList.add('hidden');
         this.newGame();
       });
+
+      // Powerup Item Buttons (Radar, X-Ray, Shield, Freeze)
+      const bindPwr = (id, fn) => {
+        const b = document.getElementById(id);
+        if (b) b.addEventListener('click', () => { window.SoundFX.unlock(); fn.call(this); });
+      };
+      bindPwr('btn-ms-radar', this._useRadar);
+      bindPwr('btn-ms-xray', this._useXray);
+      bindPwr('btn-ms-shield', this._buyShield);
+      bindPwr('btn-ms-freeze', this._useFreeze);
+      this.shieldActive = false;
+      this.freezeUntil = 0;
+      this.freeRadar = 1;
 
       // Prevent default right-click menu on the board
       this.boardEl.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -518,9 +556,69 @@
       if (this.timerHandle) return;
       this.timerHandle = setInterval(() => {
         if (this.state !== 'playing') return;
+        if (Date.now() < (this.freezeUntil || 0)) return;
         this.seconds = Math.min(999, this.seconds + 1);
         this._updateHUD();
       }, 1000);
+    }
+
+    _useRadar() {
+      if (this.state === 'won' || this.state === 'lost') return;
+      if (this.freeRadar > 0) {
+        this.freeRadar--;
+      } else if (window.SuiteCurrency && !window.SuiteCurrency.spend(10)) {
+        return;
+      }
+      if (this.state === 'ready') {
+        const midR = Math.floor(this.rows / 2), midC = Math.floor(this.cols / 2);
+        this._dig(midR, midC);
+        return;
+      }
+      const safe = [];
+      for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) {
+        const cell = this.grid[r][c];
+        if (!cell.void && !cell.revealed && !cell.flagged && !cell.mine) safe.push([r, c]);
+      }
+      if (!safe.length) return;
+      const [sr, sc] = safe[Math.floor(Math.random() * safe.length)];
+      this._dig(sr, sc);
+    }
+
+    _useXray() {
+      if (this.state !== 'playing') return;
+      if (window.SuiteCurrency && !window.SuiteCurrency.spend(15)) return;
+      const hidden = [];
+      for (let r = 0; r < this.rows; r++) for (let c = 0; c < this.cols; c++) {
+        const cell = this.grid[r][c];
+        if (!cell.void && !cell.revealed && !cell.flagged && cell.mine) hidden.push([r, c]);
+      }
+      if (!hidden.length) return;
+      const [mr, mc] = hidden[Math.floor(Math.random() * hidden.length)];
+      const el = this.cellEls[mr] && this.cellEls[mr][mc];
+      if (el) {
+        el.style.outline = '3px solid #F5B700';
+        el.style.backgroundColor = '#dc3e36';
+        setTimeout(() => { el.style.outline = ''; el.style.backgroundColor = ''; }, 2400);
+      }
+    }
+
+    _buyShield() {
+      if (this.shieldActive || this.state === 'won' || this.state === 'lost') return;
+      if (window.SuiteCurrency && !window.SuiteCurrency.spend(20)) return;
+      this.shieldActive = true;
+      const b = document.getElementById('btn-ms-shield');
+      if (b) b.textContent = 'SHLD ON';
+    }
+
+    _useFreeze() {
+      if (this.state !== 'playing') return;
+      if (window.SuiteCurrency && !window.SuiteCurrency.spend(10)) return;
+      this.freezeUntil = Date.now() + 10000;
+      const b = document.getElementById('btn-ms-freeze');
+      if (b) {
+        b.textContent = 'FROZEN!';
+        setTimeout(() => { b.textContent = '❄ 10¢'; }, 10000);
+      }
     }
 
     _toggleFlag(r, c) {
@@ -558,6 +656,13 @@
       }
 
       if (cell.mine) {
+        if (this.shieldActive) {
+          this.shieldActive = false;
+          const b = document.getElementById('btn-ms-shield');
+          if (b) b.textContent = '🛡 20¢';
+          this._toggleFlag(r, c);
+          return;
+        }
         this._triggerLoss(r, c);
         return;
       }
@@ -671,6 +776,10 @@
       const prevBest = parseInt(localStorage.getItem(bestKey), 10);
       const bestTime = Number.isFinite(prevBest) ? Math.min(prevBest, this.seconds) : this.seconds;
       localStorage.setItem(bestKey, String(bestTime));
+      if (window.SuiteCurrency && window.SuiteCurrency.add) {
+        const reward = { easy: 15, medium: 25, hard: 40, expert: 55, rush: 35 }[this.difficulty] || 30;
+        window.SuiteCurrency.add(reward);
+      }
       if (window.updateMenuStats) window.updateMenuStats();
 
       window.SoundFX.playWinMusic();
