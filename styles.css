@@ -2609,6 +2609,45 @@ html[data-visual-style="modern"] .mh-lcd-bezel {
   cursor: pointer;
 }
 
+/* Safe-area protection so UI ALWAYS sits below iOS time/battery/Dynamic Island */
+.deck-topbar {
+  padding-top: calc(6px + env(safe-area-inset-top, 0px)) !important;
+  padding-left: calc(10px + env(safe-area-inset-left, 0px)) !important;
+  padding-right: calc(10px + env(safe-area-inset-right, 0px)) !important;
+}
+#app {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Responsive Bowling HUD fix (prevents crowding/overflow on mobile portrait) */
+#screen-bowling .game-hud {
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 6px 10px;
+}
+#screen-bowling .hud-center {
+  order: 1;
+  width: 100%;
+  justify-content: space-between;
+}
+#screen-bowling .hud-left {
+  order: 2;
+  flex: 1 1 160px;
+}
+#screen-bowling .hud-right {
+  order: 3;
+  display: flex;
+  gap: 6px;
+}
+#screen-bowling #bw-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
 .cabinet-card {
   max-width: 560px;
   max-height: 82vh;

@@ -21,6 +21,8 @@
   ];
 
   let activeGame = null;
+  let activeGameId = null;
+  let manualSlot = false;
   const $ = (id) => document.getElementById(id);
 
   // Sync theme with main suite
@@ -78,8 +80,19 @@
     statusBadge.className = 'mp-badge ' + (connected ? 'ok' : (net.status === 'connecting' ? 'warn' : ''));
     const count = net.getPlayerCount();
     cal.totalSlots = count;
+    // Automatically assign left-to-right slots by join order unless user manually picked one!
+    if (!manualSlot && net.role !== 'solo') {
+      cal.slot = net.getMySlot();
+    }
     if (cal.slot >= count) cal.slot = Math.max(0, count - 1);
     countBadge.textContent = `${count}P`;
+    const slotBtn = $('btn-game-slot');
+    if (slotBtn) slotBtn.textContent = `SCR ${cal.slot + 1}/${count}`;
+
+    // If Host is already inside a game and a new peer connects, send them straight into the SAME game!
+    if (net.role === 'host' && activeGameId && count > 1) {
+      net.broadcast({ kind: 'mp_launch', gameId: activeGameId, totalSlots: count });
+    }
 
     if (net.room && net.transport === 'online') {
       qrBox.style.display = 'flex';
@@ -118,10 +131,31 @@
   function updateCalUI() {
     const info = $('cal-info');
     if (info) {
-      info.textContent = `SLOT ${cal.slot} / ${Math.max(1, cal.totalSlots)}  ·  Y-OFF ${cal.yOffset}  ·  BEZEL ${cal.bezelGap}`;
+      info.textContent = `SCREEN ${cal.slot + 1} OF ${Math.max(1, cal.totalSlots)}  ·  Y-OFF ${cal.yOffset}  ·  BEZEL ${cal.bezelGap}`;
     }
     const slider = $('cal-bezel-slider');
     if (slider) slider.value = String(cal.bezelGap);
+    const slotBtn = $('btn-game-slot');
+    if (slotBtn) slotBtn.textContent = `SCR ${cal.slot + 1}/${Math.max(1, cal.totalSlots)}`;
+
+    // Render 1-tap visual position buttons: [1 LEFT] [2 MID] [3 RIGHT]
+    const quick = $('cal-quick-slots');
+    if (quick) {
+      const n = Math.max(2, cal.totalSlots);
+      quick.innerHTML = Array.from({ length: n }, (_, i) => {
+        const lbl = n === 2 ? (i === 0 ? 'LEFT' : 'RIGHT') : (i === 0 ? 'LEFT' : (i === n - 1 ? 'RIGHT' : `MID ${i + 1}`));
+        return `<button class="mp-slot-btn ${cal.slot === i ? 'active' : ''}" data-qslot="${i}" type="button">${i + 1} · ${lbl}</button>`;
+      }).join('');
+      quick.querySelectorAll('[data-qslot]').forEach((b) => {
+        b.onclick = () => {
+          manualSlot = true;
+          cal.slot = parseInt(b.dataset.qslot, 10) || 0;
+          cal.totalSlots = Math.max(cal.totalSlots, n);
+          audio.unlock(); audio.click();
+          updateCalUI();
+        };
+      });
+    }
   }
 
   // Render game cards in lobby
@@ -151,10 +185,12 @@
       try { activeGame.unmount(); } catch (_) {}
     }
     activeGame = mod;
+    activeGameId = id;
     $('mp-game-title').textContent = meta.title;
     $('mp-game-status').textContent = 'READY';
     $('mp-game-score').textContent = '—';
     showView('view-game');
+    updateCalUI();
 
     mod.mount($('mp-game-mount'), {
       net,
@@ -165,16 +201,19 @@
     });
 
     if (!fromNet && (net.role === 'host')) {
-      net.broadcast({ kind: 'mp_launch', gameId: id });
+      net.broadcast({ kind: 'mp_launch', gameId: id, totalSlots: net.getPlayerCount() });
     }
   }
 
   function backToLobby() {
+    const wasHost = net.role === 'host';
     if (activeGame && activeGame.unmount) {
       try { activeGame.unmount(); } catch (_) {}
     }
     activeGame = null;
+    activeGameId = null;
     showView('view-lobby');
+    if (wasHost) net.broadcast({ kind: 'mp_lobby' });
   }
 
   // Online buttons
@@ -297,10 +336,20 @@
   $('btn-cal-back').onclick = () => showView('view-lobby');
   $('btn-game-back').onclick = backToLobby;
   $('btn-game-reset').onclick = () => { if (activeGame && activeGame.reset) activeGame.reset(); };
+  if ($('btn-game-slot')) {
+    $('btn-game-slot').onclick = () => {
+      manualSlot = true;
+      const n = Math.max(2, cal.totalSlots);
+      cal.totalSlots = n;
+      cal.slot = (cal.slot + 1) % n;
+      audio.unlock(); audio.click();
+      updateCalUI();
+    };
+  }
 
   // Mosaic Calibration controls
-  $('cal-slot-minus').onclick = () => { cal.slot = Math.max(0, cal.slot - 1); updateCalUI(); };
-  $('cal-slot-plus').onclick = () => { cal.slot = Math.min(Math.max(0, cal.totalSlots - 1), cal.slot + 1); updateCalUI(); };
+  $('cal-slot-minus').onclick = () => { manualSlot = true; cal.slot = Math.max(0, cal.slot - 1); updateCalUI(); };
+  $('cal-slot-plus').onclick = () => { manualSlot = true; cal.slot = Math.min(Math.max(1, cal.totalSlots) - 1, cal.slot + 1); updateCalUI(); };
   $('cal-bezel-slider').oninput = (e) => { cal.bezelGap = parseFloat(e.target.value) || 0; updateCalUI(); };
   $('cal-test-dot').onclick = () => { audio.unlock(); cal.triggerTestDot(); };
 
@@ -341,7 +390,17 @@
   };
   net.onData = (msg, fromId) => {
     if (!msg) return;
-    if (msg.kind === 'mp_launch' && msg.gameId) { launchGame(msg.gameId, true); return; }
+    if (msg.kind === 'mp_launch' && msg.gameId) {
+      if (msg.totalSlots) cal.totalSlots = Math.max(cal.totalSlots, msg.totalSlots);
+      if (activeGameId !== msg.gameId) launchGame(msg.gameId, true);
+      return;
+    }
+    if (msg.kind === 'mp_lobby' && net.role === 'guest') {
+      if (activeGame && activeGame.unmount) { try { activeGame.unmount(); } catch (_) {} }
+      activeGame = null; activeGameId = null;
+      showView('view-lobby');
+      return;
+    }
     if (msg.kind === 'mosaic_swipe_out') { cal.lastSwipeOut = msg; return; }
     if (msg.kind === 'mosaic_dot_req' && net.role === 'host') {
       cal.dot = { wx: -0.05, wy: 0.5, vx: 0.65, active: true };

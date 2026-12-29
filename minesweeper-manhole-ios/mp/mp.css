@@ -123,3 +123,25 @@
 .mp-dot.on { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
 .mp-dot.warn { background: #F5B700; }
 .mp-dot.off { background: #DC3E36; }
+
+/* Safe-area protection for Multiplayer Hub on iOS */
+.mp-safe-app {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: var(--bg);
+}
+
+/* Quick 1-Tap Screen Position Picker */
+.mp-slot-picker {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+}
+.mp-slot-btn {
+  padding: 6px 12px; border: 2px solid var(--border-strong); border-radius: 4px;
+  background: var(--well); color: var(--text); font-family: var(--font-mono);
+  font-size: 0.72rem; font-weight: 900; cursor: pointer;
+}
+.mp-slot-btn.active {
+  border-color: var(--accent); background: var(--accent); color: #111315;
+}

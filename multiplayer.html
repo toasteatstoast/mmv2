@@ -8,11 +8,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="theme-color" content="#181A1D">
   <title>Arcade Deck — Multiplayer &amp; Mosaic Hub</title>
-  <link rel="stylesheet" href="./styles.css?v=22">
-  <link rel="stylesheet" href="./mp/mp.css?v=23">
+  <link rel="stylesheet" href="./styles.css?v=26">
+  <link rel="stylesheet" href="./mp/mp.css?v=26">
 </head>
 <body>
-  <div id="app" style="display:flex;flex-direction:column;height:100dvh;overflow:hidden;">
+  <div id="app" class="mp-safe-app" style="display:flex;flex-direction:column;height:100dvh;overflow:hidden;">
 
     <header class="deck-topbar">
       <div class="deck-bar-left" style="display:flex;align-items:center;gap:8px;">
@@ -140,6 +140,11 @@
           <div id="cal-info" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--accent);font-weight:800;">
             SLOT 0 / 1 · Y-OFF 0 · BEZEL 0.04
           </div>
+          <!-- Easy 1-Tap Position Buttons (No swipe required!) -->
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <span style="font-size:0.72rem;color:var(--muted);font-weight:700;">EASIEST: Tap where THIS phone sits left-to-right:</span>
+            <div id="cal-quick-slots" class="mp-slot-picker"></div>
+          </div>
           <div class="mp-panel-row">
             <div style="display:flex;align-items:center;gap:6px;">
               <button id="cal-slot-minus" class="hw-btn" type="button">SLOT -</button>
@@ -163,6 +168,7 @@
           <strong id="mp-game-title" style="font-size:0.84rem;letter-spacing:0.06em;">GAME</strong>
         </div>
         <div style="display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:0.78rem;">
+          <button id="btn-game-slot" class="hw-btn" style="height:28px;font-size:11px;" type="button" title="Switch which side this screen is on">SCR 1</button>
           <span id="mp-game-status" style="color:var(--muted);font-weight:800;">READY</span>
           <span id="mp-game-score" style="color:var(--accent);font-weight:900;">—</span>
           <button id="btn-game-reset" class="hw-btn" style="height:28px;font-size:11px;" type="button">RESET</button>
@@ -178,21 +184,21 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <!-- Core Multiplayer & Mosaic Modules -->
-  <script src="./mp/mp-audio.js?v=25"></script>
-  <script src="./mp/peer-net.js?v=25"></script>
-  <script src="./mp/mosaic-cal.js?v=25"></script>
-  <script src="./mp/chess-engine.js?v=25"></script>
+  <script src="./mp/mp-audio.js?v=26"></script>
+  <script src="./mp/peer-net.js?v=26"></script>
+  <script src="./mp/mosaic-cal.js?v=26"></script>
+  <script src="./mp/chess-engine.js?v=26"></script>
 
   <!-- 7 Multiplayer / Mosaic Games -->
-  <script src="./mp/games/mosaic-fishing.js?v=25"></script>
-  <script src="./mp/games/mosaic-pong.js?v=25"></script>
-  <script src="./mp/games/mosaic-tennis.js?v=25"></script>
-  <script src="./mp/games/chess-2d.js?v=25"></script>
-  <script src="./mp/games/chess-3d.js?v=25"></script>
-  <script src="./mp/games/air-hockey.js?v=25"></script>
-  <script src="./mp/games/connect-4.js?v=25"></script>
+  <script src="./mp/games/mosaic-fishing.js?v=26"></script>
+  <script src="./mp/games/mosaic-pong.js?v=26"></script>
+  <script src="./mp/games/mosaic-tennis.js?v=26"></script>
+  <script src="./mp/games/chess-2d.js?v=26"></script>
+  <script src="./mp/games/chess-3d.js?v=26"></script>
+  <script src="./mp/games/air-hockey.js?v=26"></script>
+  <script src="./mp/games/connect-4.js?v=26"></script>
 
   <!-- Hub Controller -->
-  <script src="./mp/mp-app.js?v=25"></script>
+  <script src="./mp/mp-app.js?v=26"></script>
 </body>
 </html>

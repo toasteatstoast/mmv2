@@ -143,7 +143,8 @@
       window.addEventListener('resize', this._resize);
 
       if (this._isHost()) {
-        for (let i = 0; i < 6; i++) this._spawnFish(true);
+        const count = Math.max(6, this.cal.totalSlots * 5);
+        for (let i = 0; i < count; i++) this._spawnFish(true, i % Math.max(1, this.cal.totalSlots));
       }
 
       this.ctx.setStatus(`RIVER · ${this.cal.totalSlots} SCREEN${this.cal.totalSlots > 1 ? 'S' : ''}`);
@@ -186,15 +187,25 @@
       this.net.sendToHost({ kind: 'fish_hook', fishId: f.id, by: this.net.myId });
     },
 
-    _spawnFish(randomX = false) {
+    _spawnFish(randomX = false, forceSlot = null) {
       const t = pickFishType();
-      const ww = this.cal.worldWidth();
+      const total = Math.max(1, this.cal.totalSlots);
+      const ww = this.cal.worldWidth(total);
       const dir = Math.random() < 0.5 ? 1 : -1;
       const spd = t.speed[0] + Math.random() * (t.speed[1] - t.speed[0]);
+      let wx;
+      if (randomX && forceSlot !== null) {
+        const sl = this.cal.mySlice(forceSlot % total);
+        wx = sl.x0 + 0.1 + Math.random() * 0.8;
+      } else if (randomX) {
+        wx = Math.random() * ww;
+      } else {
+        wx = dir > 0 ? -0.15 : ww + 0.15;
+      }
       const f = {
         id: this.nextFishId++,
         kind: t.kind,
-        wx: randomX ? Math.random() * ww : (dir > 0 ? -0.15 : ww + 0.15),
+        wx,
         wy: 0.26 + Math.random() * 0.62,
         vx: dir * spd,
         bob: Math.random() * Math.PI * 2,
@@ -222,6 +233,7 @@
           this._renderLB();
         }
       } else if (msg.kind === 'fish_state') {
+        if (msg.totalSlots) this.cal.totalSlots = Math.max(1, msg.totalSlots);
         this.fish = msg.fish || [];
         if (msg.scores) {
           this.scores = msg.scores;
@@ -231,12 +243,19 @@
     },
 
     onPeersChange() {
-      if (this.ctx) this.ctx.setStatus(`RIVER · ${this.cal.totalSlots} SCREEN${this.cal.totalSlots > 1 ? 'S' : ''}`);
+      this.cal.totalSlots = Math.max(1, this.net.getPlayerCount());
+      if (this._isHost()) {
+        // Immediately seed fish in every newly-joined screen slice!
+        const needed = Math.max(6, this.cal.totalSlots * 5) - this.fish.length;
+        for (let i = 0; i < needed; i++) this._spawnFish(true, i % this.cal.totalSlots);
+        this._broadcastState();
+      }
+      if (this.ctx) this.ctx.setStatus(`RIVER · SCR ${this.cal.slot + 1}/${this.cal.totalSlots}`);
     },
 
     _broadcastState() {
       if (this.net.role !== 'host') return;
-      this.net.broadcast({ kind: 'fish_state', fish: this.fish, scores: this.scores });
+      this.net.broadcast({ kind: 'fish_state', fish: this.fish, scores: this.scores, totalSlots: this.cal.totalSlots });
     },
 
     _renderLB() {
