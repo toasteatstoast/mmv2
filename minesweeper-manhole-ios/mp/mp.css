@@ -106,3 +106,20 @@
 .c4-cell.p1 { background: radial-gradient(circle at 35% 35%, #fca5a5, #dc2626); }
 .c4-cell.p2 { background: radial-gradient(circle at 35% 35%, #fef08a, #eab308); }
 .c4-cell.win { box-shadow: 0 0 0 3px #fff, 0 0 12px #facc15; }
+
+/* Connected Phones Live Roster */
+.mp-roster {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 6px 8px; background: var(--well); border: 1px solid var(--border); border-radius: 3px;
+}
+.mp-peer-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border-radius: 999px; background: var(--deck);
+  border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 800;
+}
+.mp-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #64748b; display: inline-block;
+}
+.mp-dot.on { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+.mp-dot.warn { background: #F5B700; }
+.mp-dot.off { background: #DC3E36; }

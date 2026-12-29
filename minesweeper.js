@@ -9,10 +9,34 @@
 
 (function () {
   const DIFFICULTIES = {
-    easy:   { cols: 10, rows: 8,  mines: 10 },
-    medium: { cols: 18, rows: 14, mines: 40 },
-    hard:   { cols: 24, rows: 20, mines: 99 }
+    easy:    { cols: 10, rows: 8,  mines: 10 },
+    medium:  { cols: 18, rows: 14, mines: 40 },
+    hard:    { cols: 24, rows: 20, mines: 99 },
+    expert:  { cols: 26, rows: 20, mines: 120 },
+    diamond: { cols: 15, rows: 15, mines: 28, shape: 'diamond' },
+    donut:   { cols: 15, rows: 15, mines: 32, shape: 'donut' },
+    cross:   { cols: 15, rows: 15, mines: 24, shape: 'cross' },
+    heart:   { cols: 15, rows: 14, mines: 28, shape: 'heart' },
+    islands: { cols: 19, rows: 11, mines: 30, shape: 'islands' }
   };
+
+  function isVoidCell(shape, r, c, rows, cols) {
+    if (!shape) return false;
+    const nr = (r + 0.5) / rows * 2 - 1;
+    const nc = (c + 0.5) / cols * 2 - 1;
+    if (shape === 'diamond') return Math.abs(nr) + Math.abs(nc) > 1.08;
+    if (shape === 'donut')   return Math.hypot(nr, nc) < 0.36;
+    if (shape === 'cross')   return Math.abs(nr) > 0.36 && Math.abs(nc) > 0.36;
+    if (shape === 'heart') {
+      const x = nc * 1.15, y = -nr * 1.15 + 0.12;
+      const eq = Math.pow(x * x + y * y - 1, 3) - x * x * y * y * y;
+      return eq > 0.08;
+    }
+    if (shape === 'islands') {
+      return Math.abs(nc) < 0.14 && Math.abs(nr) > 0.25;
+    }
+    return false;
+  }
 
   // Authentic Google Minesweeper vibrant mine color pairs (tile bg + inner circle)
   const GOOGLE_MINE_COLORS = [
@@ -218,6 +242,8 @@
       this.rows = isPortrait ? cfg.cols : cfg.rows;
       this.mineCount = cfg.mines;
 
+      this.shape = cfg.shape || null;
+      this.playableCount = 0;
       this.state = 'ready';
       this.flagsPlaced = 0;
       this.revealedCount = 0;
@@ -228,8 +254,11 @@
       for (let r = 0; r < this.rows; r++) {
         const row = [];
         for (let c = 0; c < this.cols; c++) {
+          const isVoid = isVoidCell(this.shape, r, c, this.rows, this.cols);
+          if (!isVoid) this.playableCount++;
           row.push({
             r, c,
+            void: isVoid,
             mine: false,
             revealed: false,
             flagged: false,
@@ -242,6 +271,7 @@
         }
         this.grid.push(row);
       }
+      this.mineCount = Math.min(this.mineCount, Math.max(4, this.playableCount - 12));
 
       this._buildBoardDOM();
       this._updateHUD();
@@ -277,7 +307,9 @@
         const rowEls = [];
         for (let c = 0; c < this.cols; c++) {
           const el = document.createElement('div');
-          el.className = `ms-cell hidden-tile ${(r + c) % 2 === 0 ? 'even' : 'odd'}`;
+          const isVoid = this.grid[r][c].void;
+          el.className = isVoid ? 'ms-cell void-tile' : `ms-cell hidden-tile ${(r + c) % 2 === 0 ? 'even' : 'odd'}`;
+          if (isVoid) el.style.visibility = 'hidden';
           el.dataset.r = r;
           el.dataset.c = c;
           el.setAttribute('role', 'gridcell');
@@ -330,6 +362,7 @@
       for (let r = 0; r < this.rows; r++) {
         for (let c = 0; c < this.cols; c++) {
           // 3x3 guaranteed safe opening around first click (authentic Google Minesweeper!)
+          if (this.grid[r][c].void) continue;
           if (Math.abs(r - safeR) <= 1 && Math.abs(c - safeC) <= 1) continue;
           candidates.push([r, c]);
         }
@@ -383,6 +416,7 @@
       const r = parseInt(cellEl.dataset.r, 10);
       const c = parseInt(cellEl.dataset.c, 10);
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
 
       // Right-click on mouse immediately toggles flag
       if (e.pointerType === 'mouse' && e.button === 2) {
@@ -446,6 +480,7 @@
 
       const { r, c } = ap;
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
 
       if (cell.revealed) {
         // Chording works in both Dig and Flag mode
@@ -491,6 +526,7 @@
     _toggleFlag(r, c) {
       if (this.state === 'won' || this.state === 'lost') return;
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
       if (cell.revealed) return;
 
       cell.flagged = !cell.flagged;
@@ -511,6 +547,7 @@
     _dig(r, c) {
       if (this.state === 'won' || this.state === 'lost') return;
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
       if (cell.revealed || cell.flagged) return;
 
       const isFirstBreak = this.state === 'ready';
@@ -558,6 +595,7 @@
     _chord(r, c) {
       if (this.state !== 'playing') return;
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
       if (!cell.revealed || cell.adj === 0) return;
 
       let adjFlags = 0;
@@ -599,7 +637,8 @@
       while (queue.length > 0) {
         const [r, c] = queue.shift();
         const cell = this.grid[r][c];
-        if (cell.revealed || cell.flagged || cell.mine) continue;
+      if (!cell || cell.void) return;
+        if (cell.revealed || cell.flagged || cell.mine || cell.void) continue;
 
         cell.revealed = true;
         this.revealedCount++;
@@ -609,7 +648,7 @@
         if (cell.adj === 0) {
           this._forEachNeighbor(r, c, (nr, nc) => {
             const n = this.grid[nr][nc];
-            if (!n.revealed && !n.flagged && !n.mine) {
+            if (!n.revealed && !n.flagged && !n.mine && !n.void) {
               queue.push([nr, nc]);
             }
           });
@@ -620,7 +659,7 @@
     }
 
     _checkWin() {
-      const safeTotal = this.rows * this.cols - this.mineCount;
+      const safeTotal = (this.playableCount || (this.rows * this.cols)) - this.mineCount;
       if (this.revealedCount < safeTotal) return;
 
       this.state = 'won';
@@ -689,6 +728,7 @@
       for (let r = 0; r < this.rows; r++) {
         for (let c = 0; c < this.cols; c++) {
           const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
           if (cell.flagged && !cell.mine) {
             cell.wrongFlag = true;
             this._renderCell(r, c);
@@ -746,6 +786,7 @@
 
     _renderCell(r, c) {
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
       const el = this.cellEls[r][c];
       const parity = (r + c) % 2 === 0 ? 'even' : 'odd';
 
@@ -799,6 +840,7 @@
 
     _applyGoogleEdgeClasses(r, c) {
       const cell = this.grid[r][c];
+      if (!cell || cell.void) return;
       const el = this.cellEls[r][c];
       if (!cell.revealed || cell.mine) {
         el.classList.remove('edge-top', 'edge-bottom', 'edge-left', 'edge-right');

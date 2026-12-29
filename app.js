@@ -34,6 +34,7 @@
   const screenBooletsAliens = document.getElementById('screen-boolets-aliens');
   const screenHighwaySpace = document.getElementById('screen-highway-space');
   const screenBowling = document.getElementById('screen-bowling');
+  const screenClawMachine = document.getElementById('screen-claw-machine');
   const installModal = document.getElementById('install-modal');
   const installBtn = document.getElementById('btn-install-help');
   const shopModal = document.getElementById('shop-modal');
@@ -72,6 +73,7 @@
   const booletsAliens = new window.BooletsAliensGame();
   const highwaySpace = new window.HighwaySpaceGame();
   const bowling = new window.BowlingGame();
+  const clawMachine = new window.ClawMachineGame();
 
   const ALL_GAMES = {
     minesweeper, manhole, chef, octopus, parachute, 'fire-attack': fireAttack, lion, vermin,
@@ -81,7 +83,7 @@
     'frost-fog': frostFog, 'velvet-putty': velvetPutty,
     agriculture, 'lawn-mowing': lawnMowing, 'snow-box': snowBox,
     'lane-rage': laneRage, 'boolets-aliens': booletsAliens, 'highway-space': highwaySpace,
-    bowling
+    bowling, 'claw-machine': clawMachine
   };
   const ALL_SCREENS = {
     menu: screenMenu,
@@ -110,7 +112,8 @@
     'lane-rage': screenLaneRage,
     'boolets-aliens': screenBooletsAliens,
     'highway-space': screenHighwaySpace,
-    bowling: screenBowling
+    bowling: screenBowling,
+    'claw-machine': screenClawMachine
   };
 
   let activeScreen = 'menu';
@@ -449,7 +452,8 @@
     ['card-lane-rage', 'lane-rage'],
     ['card-boolets-aliens', 'boolets-aliens'],
     ['card-highway-space', 'highway-space'],
-    ['card-bowling', 'bowling']
+    ['card-bowling', 'bowling'],
+    ['card-claw-machine', 'claw-machine']
   ].forEach(([id, screen]) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', () => { window.SoundFX.unlock(); showScreen(screen); });
@@ -524,6 +528,8 @@
   if (hsHome) hsHome.addEventListener('click', () => showScreen('menu'));
   const bwHome = document.getElementById('btn-bw-home');
   if (bwHome) bwHome.addEventListener('click', () => showScreen('menu'));
+  const cmHome = document.getElementById('btn-cm-home');
+  if (cmHome) cmHome.addEventListener('click', () => showScreen('menu'));
 
   document.querySelectorAll('.sound-toggle-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

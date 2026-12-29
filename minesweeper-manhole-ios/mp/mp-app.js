@@ -91,6 +91,28 @@
       qrBox.style.display = 'none';
     }
     updateCalUI();
+    renderRoster();
+  }
+
+  function renderRoster() {
+    const el = $('mp-roster');
+    if (!el) return;
+    if (!net.room || net.role === 'solo') {
+      el.innerHTML = `<span class="mp-peer-pill"><span class="mp-dot warn"></span>LOCAL SOLO (1 DEVICE)</span>`;
+      return;
+    }
+    if (!net.peers.length) {
+      el.innerHTML = `<span class="mp-peer-pill"><span class="mp-dot warn"></span>CONNECTING TO ${net.room}...</span>`;
+      return;
+    }
+    const now = Date.now();
+    el.innerHTML = net.peers.map((p) => {
+      const me = p.id === net.myId;
+      const stale = !me && p.lastSeen && (now - p.lastSeen > 9000);
+      const cls = stale ? 'warn' : (p.online === false ? 'off' : 'on');
+      const rtt = !me && p.rtt ? ` · ${p.rtt}ms` : '';
+      return `<span class="mp-peer-pill"><span class="mp-dot ${cls}"></span>${p.name || 'P'}${me ? ' (YOU)' : ''} [S${p.slot}]${rtt}</span>`;
+    }).join('');
   }
 
   function updateCalUI() {
@@ -171,6 +193,28 @@
     setTimeout(() => { $('btn-copy-link').textContent = 'COPY LINK'; }, 1200);
   };
   $('btn-leave-room').onclick = () => { net.disconnect(); updateRoomUI(); };
+  if ($('btn-ping-all')) {
+    $('btn-ping-all').onclick = () => {
+      audio.unlock(); audio.click();
+      net.pingAll();
+      renderRoster();
+    };
+  }
+  if ($('btn-share-ios')) {
+    $('btn-share-ios').onclick = async () => {
+      if (!net.room) return;
+      const url = net.getJoinUrl();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: `Join Room ${net.room}`, text: `Tap to join my Arcade Deck room (${net.room})`, url });
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      $('btn-share-ios').textContent = 'LINK COPIED!';
+      setTimeout(() => { $('btn-share-ios').textContent = 'AIRDROP / SHARE'; }, 1400);
+    };
+  }
 
   // Offline Manual WebRTC Offer/Answer buttons (works on Hotspot OR Bluetooth Tethering!)
   const offOut = $('off-sdp-out');
@@ -182,7 +226,8 @@
         audio.unlock();
         offMsg.textContent = 'Generating offer (wait 1-2s)...';
         offOut.value = await net.createManualOffer();
-        offMsg.textContent = 'Copy & send this OFFER to Phone 2, then paste their ANSWER below.';
+        if (navigator.clipboard) navigator.clipboard.writeText(offOut.value).catch(() => {});
+        offMsg.textContent = 'OFFER copied! AirDrop/text it to Phone 2, then wait for their ANSWER.';
       } catch (err) {
         offMsg.textContent = 'Error: ' + (err.message || err);
       }
@@ -192,9 +237,13 @@
     $('btn-off-answer').onclick = async () => {
       try {
         audio.unlock();
+        if (!offIn.value.trim() && navigator.clipboard && navigator.clipboard.readText) {
+          try { offIn.value = (await navigator.clipboard.readText()).trim(); } catch (_) {}
+        }
         if (!offIn.value.trim()) { offMsg.textContent = 'Paste Host OFFER into input box first.'; return; }
         offOut.value = await net.acceptManualOffer(offIn.value);
-        offMsg.textContent = 'Copy & send this ANSWER back to Host!';
+        if (navigator.clipboard) navigator.clipboard.writeText(offOut.value).catch(() => {});
+        offMsg.textContent = 'ANSWER copied! AirDrop/text it back to Host!';
       } catch (err) {
         offMsg.textContent = 'Error: ' + (err.message || err);
       }
@@ -204,6 +253,9 @@
     $('btn-off-connect').onclick = async () => {
       try {
         audio.unlock();
+        if (!offIn.value.trim() && navigator.clipboard && navigator.clipboard.readText) {
+          try { offIn.value = (await navigator.clipboard.readText()).trim(); } catch (_) {}
+        }
         if (!offIn.value.trim()) { offMsg.textContent = 'Paste Guest ANSWER into input box first.'; return; }
         await net.finishManualAnswer(offIn.value);
         offMsg.textContent = 'Handshake sent! Connecting offline...';

@@ -43,13 +43,21 @@
       this.bleDevice = null;
       this.bleTx = null;
       this.bleBuf = '';
-      this.peers = [];        // [{ id, name, slot, vw, vh, online }]
+      this.peers = [];        // [{ id, name, slot, vw, vh, online, rtt, lastSeen }]
       this.status = 'idle';   // idle | connecting | connected | disconnected | error
       this.statusMsg = 'Offline / Local';
       this.listeners = new Set();
       this.onData = null;
       this.onPeersChange = null;
       this.onStatusChange = null;
+      this._retryTimer = null;
+      this._retryCount = 0;
+
+      // Heartbeat ping/pong every 3s so iOS Safari drops are spotted instantly
+      this._hbTimer = setInterval(() => {
+        if (this.role === 'solo' || !this.room) return;
+        this.pingAll();
+      }, 3000);
 
       // Cross-tab localStorage event fallback (works when BroadcastChannel blocked)
       window.addEventListener('storage', (ev) => {
@@ -105,6 +113,10 @@
         this._emitPeers();
       } else if (d.type === '__bc_leave') {
         this._unregisterPeer(d.from);
+      } else if (d.type === '__ping') {
+        this._postLocalBus({ type: '__pong', from: this.myId, to: d.from, ts: d.ts });
+      } else if (d.type === '__pong' && d.to === this.myId) {
+        this._markPong(d.from, d.ts);
       } else if (d.payload) {
         if (this.role === 'host' || d.to === 'all' || d.to === this.myId) {
           this._emitData(d.payload, d.from);
@@ -122,13 +134,35 @@
       } catch (_) {}
     }
 
+    _markPong(peerId, ts) {
+      const p = this.peers.find((x) => x.id === peerId);
+      if (p) {
+        p.rtt = Math.max(1, Date.now() - (ts || Date.now()));
+        p.lastSeen = Date.now();
+        p.online = true;
+        this._emitPeers();
+      }
+    }
+
+    pingAll() {
+      const now = Date.now();
+      this.conns.forEach((c) => { try { if (c.open) c.send({ type: '__ping', ts: now, from: this.myId }); } catch (_) {} });
+      if (this.hostConn && this.hostConn.open) {
+        try { this.hostConn.send({ type: '__ping', ts: now, from: this.myId }); } catch (_) {}
+      }
+      if (this.manualDC && this.manualDC.readyState === 'open') {
+        try { this.manualDC.send(JSON.stringify({ type: '__ping', ts: now, from: this.myId })); } catch (_) {}
+      }
+      if (this.room) this._postLocalBus({ type: '__ping', ts: now, from: this.myId });
+    }
+
     _registerPeer(id, name, vw, vh) {
       let existing = this.peers.find((p) => p.id === id);
       if (!existing) {
-        existing = { id, name: name || `P${this.peers.length + 1}`, slot: this.peers.length, vw, vh, online: true };
+        existing = { id, name: name || `P${this.peers.length + 1}`, slot: this.peers.length, vw, vh, online: true, rtt: null, lastSeen: Date.now() };
         this.peers.push(existing);
       } else {
-        existing.online = true; existing.vw = vw || existing.vw; existing.vh = vh || existing.vh;
+        existing.online = true; existing.vw = vw || existing.vw; existing.vh = vh || existing.vh; existing.lastSeen = Date.now();
       }
       this._broadcastPeers();
       this._emitPeers();
@@ -182,6 +216,10 @@
             conn.on('data', (data) => {
               if (data && data.type === '__hello') {
                 this._registerPeer(conn.peer, data.name, data.vw, data.vh);
+              } else if (data && data.type === '__ping') {
+                try { conn.send({ type: '__pong', ts: data.ts, from: this.myId }); } catch (_) {}
+              } else if (data && data.type === '__pong') {
+                this._markPong(conn.peer, data.ts);
               } else if (data && data.payload) {
                 this._emitData(data.payload, conn.peer);
               }
@@ -231,6 +269,10 @@
               if (data && data.type === '__peers') {
                 this.peers = data.peers || [];
                 this._emitPeers();
+              } else if (data && data.type === '__ping') {
+                try { conn.send({ type: '__pong', ts: data.ts, from: this.myId }); } catch (_) {}
+              } else if (data && data.type === '__pong') {
+                this._markPong('host', data.ts);
               } else if (data && data.payload) {
                 this._emitData(data.payload, 'host');
               }
@@ -240,6 +282,23 @@
           });
           this.peer.on('error', () => {
             if (this.status === 'connecting') this._emitStatus('connected', `Offline Tab ${this.room}`);
+            // Auto-retry once if host wasn't open yet (helps when Guest taps JOIN first on iOS!)
+            if (!this.hostConn && this._retryCount < 4) {
+              this._retryCount++;
+              clearTimeout(this._retryTimer);
+              this._retryTimer = setTimeout(() => {
+                if (this.role === 'guest' && this.room && (!this.hostConn || !this.hostConn.open)) {
+                  try {
+                    const c2 = this.peer.connect(PEER_PREFIX + this.room + '-host', { reliable: true });
+                    this.hostConn = c2;
+                    c2.on('open', () => {
+                      this._emitStatus('connected', `Joined Online ${this.room}`);
+                      c2.send({ type: '__hello', name: this.myName, vw: window.innerWidth, vh: window.innerHeight });
+                    });
+                  } catch (_) {}
+                }
+              }, 2200);
+            }
           });
         } catch (_) {}
       } else {
@@ -270,6 +329,10 @@
           } else if (data && data.type === '__peers' && !isHost) {
             this.peers = data.peers || [];
             this._emitPeers();
+          } else if (data && data.type === '__ping') {
+            dc.send(JSON.stringify({ type: '__pong', ts: data.ts, from: this.myId }));
+          } else if (data && data.type === '__pong') {
+            this._markPong(isHost ? 'direct-peer' : 'host', data.ts);
           } else if (data && data.payload) {
             this._emitData(data.payload, isHost ? 'direct-peer' : 'host');
           }
@@ -447,6 +510,8 @@
     }
 
     disconnect() {
+      clearTimeout(this._retryTimer);
+      this._retryCount = 0;
       if (this.bc || this.room) {
         try { this._postLocalBus({ type: '__bc_leave', from: this.myId }); } catch (_) {}
       }
