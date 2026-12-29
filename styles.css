@@ -2609,16 +2609,6 @@ html[data-visual-style="modern"] .mh-lcd-bezel {
   cursor: pointer;
 }
 
-/* Safe-area protection so UI ALWAYS sits below iOS time/battery/Dynamic Island */
-.deck-topbar {
-  padding-top: calc(6px + env(safe-area-inset-top, 0px)) !important;
-  padding-left: calc(10px + env(safe-area-inset-left, 0px)) !important;
-  padding-right: calc(10px + env(safe-area-inset-right, 0px)) !important;
-}
-#app {
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
 /* Responsive Bowling HUD fix (prevents crowding/overflow on mobile portrait) */
 #screen-bowling .game-hud {
   flex-wrap: wrap;
